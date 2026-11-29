@@ -91,7 +91,7 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "autoprefixer": "^10.6.2",
-    "browserslist": "^4.29.5",
+    "browserslist": "^4.29.6",
     "browserslist-to-esbuild": "^2.1.1",
     "clsx": "^2.1.1",
     "commit-and-tag-version": "^13.3.0",
