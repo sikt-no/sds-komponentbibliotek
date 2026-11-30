@@ -37,6 +37,7 @@ export default [
       "docs/tutorial/**/*",
       "turbo/generators/**/*",
       "packages/**/figma/*",
+      "packages/codemod/tests/**/*",
     ],
   },
   js.configs.recommended,

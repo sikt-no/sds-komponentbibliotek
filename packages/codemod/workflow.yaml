@@ -1,0 +1,24 @@
+version: "1"
+nodes:
+  - id: tokens
+    name: SDS → SD3 tokens
+    type: automatic
+    steps:
+      - name: CSS
+        js-ast-grep:
+          js_file: scripts/text.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: HTML, Vue, Astro
+        js-ast-grep:
+          js_file: scripts/text.ts
+          language: html
+          include: ["**/*.{html,vue,astro}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: JS/TS
+        js-ast-grep:
+          js_file: scripts/js.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]

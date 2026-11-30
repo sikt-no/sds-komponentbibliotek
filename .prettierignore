@@ -5,3 +5,4 @@ apps/astro/.astro
 apps/storybook/storybook-static
 .cache
 turbo/generators/template
+packages/codemod/tests

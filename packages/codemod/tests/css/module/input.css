@@ -1,0 +1,15 @@
+@import url("@sikt/sds-tokens");
+@value primary: var(--sds-color-text-primary);
+
+.card {
+  composes: base from "./base.module.css";
+  gap: var(--sds-space-gap-small);
+}
+
+:global(.theme-dark) .card {
+  background: var(--sds-color-layout-background-default);
+}
+
+:local(.title) {
+  font-weight: var(--sds-typography-fontweight-semibold);
+}

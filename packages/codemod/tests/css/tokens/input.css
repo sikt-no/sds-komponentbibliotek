@@ -1,0 +1,16 @@
+@import url("@sikt/sds-tokens");
+@import url("@sikt/sds-tokens/dist/css/custom-media.css");
+
+.card {
+  --sds-card-own-property: 1px;
+  padding: var(--sds-space-padding-small) calc(var(--sds-base-size-s1) * 2);
+  color: var(--sds-color-text-primary, black);
+  border-radius: var(--sds-space-border-radius-medium);
+  font-size: var(--sds-typography-fontsize-300);
+}
+
+@media (--sds-base-breakpoint-tablet) {
+  .card {
+    background: var(--sds-color-layout-background-default);
+  }
+}

@@ -1,0 +1,15 @@
+@import url("@sikt/sd3-design-tokens");
+@value primary: var(--sd3-color-text-primary);
+
+.card {
+  composes: base from "./base.module.css";
+  gap: var(--sd3-space-component-300);
+}
+
+:global(.theme-dark) .card {
+  background: var(--sd3-color-surface-default-1);
+}
+
+:local(.title) {
+  font-weight: var(--sd3-typography-weight-semibold);
+}

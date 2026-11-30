@@ -1,0 +1,32 @@
+{
+  "name": "@sikt/sd3-codemod",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "description": "Codemods migrating SDS to SD3, Sikt design system",
+  "homepage": "https://designsystem.sikt.no/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.sikt.no/designsystem/sds-komponentbibliotek.git",
+    "directory": "packages/codemod"
+  },
+  "type": "module",
+  "files": [
+    "codemod.yaml",
+    "workflow.yaml",
+    "scripts",
+    "src/sds-to-sd3.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.mjs && npm run test:css && npm run test:html && npm run test:js",
+    "test:css": "codemod jssg test -l css scripts/text.ts tests/css --disable-analytics",
+    "test:html": "codemod jssg test -l html scripts/text.ts tests/html --disable-analytics",
+    "test:js": "codemod jssg test -l tsx scripts/js.ts tests/js --disable-analytics"
+  },
+  "devDependencies": {
+    "@codemod.com/jssg-types": "^1.6.3",
+    "@sikt/sd3-design-tokens": "^0.4.1",
+    "@sikt/sds-tokens": "^6.2.0",
+    "codemod": "^1.18.7"
+  }
+}

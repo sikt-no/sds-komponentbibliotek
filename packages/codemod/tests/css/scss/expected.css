@@ -1,0 +1,26 @@
+@use "sass:math";
+@import "@sikt/sd3-design-tokens/dist/css/index.css";
+
+$gap: var(--sd3-space-component-300);
+$tokens: (
+  "primary": var(--sd3-color-text-primary),
+);
+
+@mixin elevated($hover: false) {
+  box-shadow: if($hover, var(--sd3-shadow-lg), var(--sd3-shadow-md));
+}
+
+.card {
+  gap: $gap;
+  padding: calc(#{math.div(1, 2)} * var(--sd3-space-component-600));
+  // --sds-base-size-xxl has no SD3 token
+  margin: var(--sds-base-size-xxl);
+
+  &:hover {
+    @include elevated(true);
+  }
+
+  @media (--sd3-breakpoint-lg) {
+    color: map-get($tokens, "primary");
+  }
+}

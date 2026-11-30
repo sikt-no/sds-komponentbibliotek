@@ -78,5 +78,8 @@ export default {
       },
     },
   ],
-  ignoreFiles: ["turbo/generators/template/**/*"],
+  ignoreFiles: [
+    "turbo/generators/template/**/*",
+    "packages/codemod/tests/**/*",
+  ],
 };
