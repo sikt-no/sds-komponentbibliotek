@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.5.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.4.0...@sikt/sd3-design-system@0.5.0) (2026-11-30)
+
+### Features
+
+- **design-system:** add SD3 Popover component ([810313f](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/810313f877c4d377451d0db04a902e6906459c6c))
+- **design-system:** add Spinner component ([b562871](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/b562871693e6b97f0fd75a7a525f424e3ce8eb66))
+- **design-system:** update tabs to match new figma design ([fcc62bc](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/fcc62bc0b4c8c73612bd3a48b6560f33e8cd50e2))
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-icons@5.2.0 ([1b89931](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/1b8993183049a6959216c610a83fca6dc661151f))
+
 ## [0.4.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.3.1...@sikt/sd3-design-system@0.4.0) (2026-11-23)
 
 ### ⚠ BREAKING CHANGES
