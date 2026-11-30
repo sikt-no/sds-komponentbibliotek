@@ -42,11 +42,11 @@ Push tags:
 git push --follow-tags
 ```
 
-The following pipeline will create a release & publish the tagged package to npm.
+The following pipeline will create a release & stage the tagged package to npm.
 
-### Staged publish approval
+### Approval
 
-After January 2027 the release pipeline will no longer be able to publish directly to npmjs.org. Manual approval from a maintainer will be required.
+Manual approval from an [organization](https://www.npmjs.com/org/sikt) maintainer on npm will be required.
 
 ```sh
 npm stage list @sikt/sd3-<package-name>@<package-version>
