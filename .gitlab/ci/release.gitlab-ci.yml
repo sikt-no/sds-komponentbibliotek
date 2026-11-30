@@ -32,6 +32,9 @@ release:
     - release-prepare
   needs:
     - release-prepare
+    - lint
+    - test-unit
+    - test-e2e
 
 publish-npm:
   stage: .post
