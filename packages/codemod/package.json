@@ -15,6 +15,7 @@
     "workflow.yaml",
     "scripts",
     "src/tokens.ts",
+    "src/token-values.ts",
     "README.md"
   ],
   "scripts": {

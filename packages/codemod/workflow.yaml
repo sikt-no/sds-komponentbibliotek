@@ -6,6 +6,11 @@ params:
       description: "Which job to run: all, tokens, components, logo, icons or classes"
       type: string
       default: all
+    unmapped:
+      name: Unmapped tokens
+      description: "Tokens without an SD3 equivalent: keep (warn) or value (inline the SDS value)"
+      type: string
+      default: keep
 nodes:
   - id: tokens
     name: SDS → SD3 tokens

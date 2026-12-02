@@ -1,7 +1,7 @@
 import type { Codemod, Edit, SgNode, SgRoot } from "codemod:ast-grep";
 import type TSX from "codemod:ast-grep/langs/tsx";
 import { location, warn } from "../shared.ts";
-import { leafEdits, map } from "./shared.ts";
+import { leafEdits, map, values } from "./shared.ts";
 
 const SDS_MODULE = { kind: "string", regex: "^.@sikt/sds-tokens.$" } as const;
 
@@ -38,10 +38,10 @@ function unwind(
  * JS/TS: rewrites `tokens.….$value` chains on the imported SDS tokens object,
  * plus tokens and package paths in strings (imports, inline styles, CSS-in-JS).
  */
-function migrate(root: SgRoot<TSX>): string | null {
+function migrate(root: SgRoot<TSX>, inline: boolean): string | null {
   const rootNode = root.root();
   // leafEdits only reads text, so it works on any language
-  const edits: Edit[] = leafEdits(root as unknown as SgRoot);
+  const edits: Edit[] = leafEdits(root as unknown as SgRoot, inline);
 
   // Local names of the SDS tokens object: default/namespace imports and require().
   const names = new Set(
@@ -108,9 +108,17 @@ function migrate(root: SgRoot<TSX>): string | null {
     const to = map[key];
     handled.add(base.range().start.index);
 
+    const value = to === null && inline ? values[key]?.js : undefined;
     if (to)
       edits.push(object.replace(`${base.text()}${prefix}${toAccess(to)}`));
-    else
+    else if (value !== undefined) {
+      // `--param unmapped=value`: the whole `tokens.….$value` becomes the SDS value.
+      edits.push(chain.replace(JSON.stringify(value)));
+      warn(
+        location(root, chain),
+        `${object.text()} has no SD3 equivalent, inlined its SDS value ${value}`,
+      );
+    } else
       warn(
         location(root, chain),
         `${object.text()} ${to === null ? "has no SD3 equivalent" : "is not a known SDS token"}, migrate manually`,
@@ -139,6 +147,7 @@ function migrate(root: SgRoot<TSX>): string | null {
   return edits.length ? rootNode.commitEdits(edits) : null;
 }
 
-const codemod: Codemod<TSX> = (root) => Promise.resolve(migrate(root));
+const codemod: Codemod<TSX> = (root, options) =>
+  Promise.resolve(migrate(root, options.params.unmapped === "value"));
 
 export default codemod;

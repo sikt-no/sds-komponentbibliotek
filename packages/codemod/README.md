@@ -67,6 +67,25 @@ You get a warning for:
 
 It leaves `--sds-*` properties that aren't tokens, such as a component's own custom properties, untouched.
 
+#### Tokens without an SD3 equivalent
+
+By default they stay as they are and you get a warning. Add `--param unmapped=value` to replace them with their SDS value instead, so nothing depends on `@sikt/sds-tokens` any more:
+
+```sh
+npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=tokens --param unmapped=value
+```
+
+| Before                                          | After                                 |
+| ----------------------------------------------- | ------------------------------------- |
+| `font-size: var(--sds-typography-fontsize-100)` | `font-size: 0.75rem`                  |
+| `color: var(--sds-color-brand-neutral-strong)`  | `color: light-dark(#767676, #767676)` |
+| `tokens.typography.fontsize["100"].$value`      | `"12px"`                              |
+
+- CSS gets the CSS value and JS gets the JS tokens object's value, as SDS did: `0.75rem` vs `12px`, and `light-dark()` vs the light color. `light-dark()` needs `color-scheme`, just like the SDS tokens.
+- Each inlined value gives a warning with its `file:line`, so you can review it.
+- `--sds-space-grid-max-width` is never inlined, because its value changes on desktop. Neither are uses outside `var()`, such as a `--sds-*: …` declaration.
+- The values are in [`src/token-values.ts`](./src/token-values.ts).
+
 ### `components`
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue and Astro), because SD3 styles come with the design system. Run Prettier afterwards: rewritten tags are put on one line.
@@ -133,5 +152,5 @@ npm test -w @sikt/sd3-codemod
 
 Each job is a node in [`workflow.yaml`](./workflow.yaml) whose steps run only when `params.job` is `"all"` or the job's name. Its scripts live in `scripts/<job>.ts` or `scripts/<job>/`, and `scripts/shared.ts` holds the helpers every job uses, like `warn()`. A job that replaces SDS packages adds them to `PACKAGES` in [`scripts/dependencies.ts`](./scripts/dependencies.ts) and ends with a `package.json` step running `scripts/<job>/dependencies.ts`.
 
-- `src/*.test.mjs` are unit tests. `src/dependencies.test.mjs` fails when an SD3 package version in `scripts/dependencies.ts` is behind this repo. `src/tokens.test.mjs` checks that every SDS token has an entry and that every target exists in SD3. It fails when either token package changes.
+- `src/*.test.mjs` are unit tests. `src/dependencies.test.mjs` fails when an SD3 package version in `scripts/dependencies.ts` is behind this repo. `src/tokens.test.mjs` checks that every SDS token has an entry and that every target exists in SD3. It also checks `src/token-values.ts` against `@sikt/sds-tokens`. It fails when either token package changes.
 - `tests/<job>/<language>/<case>/{input,expected}.*` are the [jssg](https://docs.codemod.com/jssg/testing) fixtures. They're excluded from lint and Prettier, so keep them byte-exact.
