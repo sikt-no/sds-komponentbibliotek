@@ -22,7 +22,7 @@
 
 @scope (.sd3-button-group) {
   :scope {
-    &[data-position="split"] {
+    &[data-position="split"]:not([data-direction="vertical"]) {
       > :first-child {
         margin-right: auto;
       }
