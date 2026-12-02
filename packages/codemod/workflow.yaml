@@ -32,6 +32,13 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: package.json
+        if: params.job == "all" || params.job == "tokens"
+        js-ast-grep:
+          js_file: scripts/tokens/dependencies.ts
+          language: json
+          include: ["**/package.json"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
   - id: components
     name: SDS → SD3 components
     type: automatic
@@ -65,6 +72,13 @@ nodes:
           language: html
           include: ["**/*.{html,vue,astro}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: package.json
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/dependencies.ts
+          language: json
+          include: ["**/package.json"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
   - id: logo
     name: SDS → SD3 Sikt logo
     type: automatic
@@ -90,6 +104,13 @@ nodes:
           js_file: scripts/logo/js.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: package.json
+        if: params.job == "all" || params.job == "logo"
+        js-ast-grep:
+          js_file: scripts/logo/dependencies.ts
+          language: json
+          include: ["**/package.json"]
           exclude: ["**/node_modules/**", "**/dist/**"]
   - id: icons
     name: Flag SDS icons

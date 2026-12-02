@@ -35,6 +35,18 @@ npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=classes
 
 No job touches Tailwind utility classes or Svelte files.
 
+### `package.json`
+
+The `tokens`, `components` and `logo` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
+
+| Job          | Removes                                      | Adds                      |
+| ------------ | -------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                           | `@sikt/sd3-design-tokens` |
+| `components` | `@sikt/sds-button`, `@sikt/sds-notification` | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                             | `@sikt/sd3-sikt-logo`     |
+
+An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
+
 ### `tokens`
 
 | File types                             | What                                                                                                                   |
@@ -119,7 +131,7 @@ Runs last, so it only flags what the other jobs left. Warns about every `sds-*` 
 npm test -w @sikt/sd3-codemod
 ```
 
-Each job is a node in [`workflow.yaml`](./workflow.yaml) whose steps run only when `params.job` is `"all"` or the job's name. Its scripts live in `scripts/<job>.ts` or `scripts/<job>/`, and `scripts/shared.ts` holds the helpers every job uses, like `warn()`.
+Each job is a node in [`workflow.yaml`](./workflow.yaml) whose steps run only when `params.job` is `"all"` or the job's name. Its scripts live in `scripts/<job>.ts` or `scripts/<job>/`, and `scripts/shared.ts` holds the helpers every job uses, like `warn()`. A job that replaces SDS packages adds them to `PACKAGES` in [`scripts/dependencies.ts`](./scripts/dependencies.ts) and ends with a `package.json` step running `scripts/<job>/dependencies.ts`.
 
-- `src/*.test.mjs` are unit tests. `src/tokens.test.mjs` checks that every SDS token has an entry and that every target exists in SD3. It fails when either token package changes.
+- `src/*.test.mjs` are unit tests. `src/dependencies.test.mjs` fails when an SD3 package version in `scripts/dependencies.ts` is behind this repo. `src/tokens.test.mjs` checks that every SDS token has an entry and that every target exists in SD3. It fails when either token package changes.
 - `tests/<job>/<language>/<case>/{input,expected}.*` are the [jssg](https://docs.codemod.com/jssg/testing) fixtures. They're excluded from lint and Prettier, so keep them byte-exact.
