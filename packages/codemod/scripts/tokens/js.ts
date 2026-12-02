@@ -1,6 +1,7 @@
 import type { Codemod, Edit, SgNode, SgRoot } from "codemod:ast-grep";
 import type TSX from "codemod:ast-grep/langs/tsx";
-import { leafEdits, location, map, warn } from "./shared.ts";
+import { location, warn } from "../shared.ts";
+import { leafEdits, map } from "./shared.ts";
 
 const SDS_MODULE = { kind: "string", regex: "^.@sikt/sds-tokens.$" } as const;
 

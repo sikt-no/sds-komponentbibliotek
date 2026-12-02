@@ -1,5 +1,6 @@
 import type { Codemod, TypesMap } from "codemod:ast-grep";
-import { lineAt, rewriteText } from "./shared.ts";
+import { lineAt } from "../shared.ts";
+import { rewriteText } from "./shared.ts";
 
 /**
  * CSS and HTML: every `--sds-*` is a token reference, so rewrite the whole text.

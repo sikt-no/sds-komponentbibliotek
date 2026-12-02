@@ -1,24 +1,60 @@
 version: "1"
+params:
+  schema:
+    job:
+      name: Job
+      description: "Which job to run: all, tokens or classes"
+      type: string
+      default: all
 nodes:
   - id: tokens
     name: SDS → SD3 tokens
     type: automatic
     steps:
       - name: CSS
+        if: params.job == "all" || params.job == "tokens"
         js-ast-grep:
-          js_file: scripts/text.ts
+          js_file: scripts/tokens/text.ts
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: HTML, Vue, Astro
+        if: params.job == "all" || params.job == "tokens"
         js-ast-grep:
-          js_file: scripts/text.ts
+          js_file: scripts/tokens/text.ts
           language: html
           include: ["**/*.{html,vue,astro}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: JS/TS
+        if: params.job == "all" || params.job == "tokens"
         js-ast-grep:
-          js_file: scripts/js.ts
+          js_file: scripts/tokens/js.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+  - id: classes
+    name: Flag SDS class names
+    type: automatic
+    depends_on: [tokens]
+    steps:
+      - name: CSS
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: HTML, Vue, Astro
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes.ts
+          language: html
+          include: ["**/*.{html,vue,astro}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: JS/TS
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

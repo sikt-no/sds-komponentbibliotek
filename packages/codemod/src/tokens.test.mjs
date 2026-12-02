@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import sds from "@sikt/sds-tokens";
 import sd3 from "@sikt/sd3-design-tokens";
-import map from "./sds-to-sd3.ts";
+import map from "./tokens.ts";
 
 const paths = (tree, out = []) => {
   for (const v of Object.values(tree)) {

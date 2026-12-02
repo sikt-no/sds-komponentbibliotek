@@ -1,8 +1,8 @@
 schema_version: "1.0"
 
-name: "sds-to-sd3-tokens"
+name: "sds-to-sd3"
 version: "1.0.0"
-description: "Migrate @sikt/sds-tokens to @sikt/sd3-design-tokens in CSS, HTML and JS/TS"
+description: "Migrate from SDS to SD3, Sikt designsystem"
 author: "Sikt designsystem"
 license: "UNLICENSED"
 workflow: "workflow.yaml"
@@ -12,4 +12,4 @@ category: "migration"
 targets:
   languages: ["css", "html", "tsx"]
 
-keywords: ["sikt", "sds", "sd3", "design-tokens", "migration"]
+keywords: ["sikt", "sds", "sd3", "design-tokens", "design-system", "migration"]
