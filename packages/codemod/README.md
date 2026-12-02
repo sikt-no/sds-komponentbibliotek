@@ -1,6 +1,26 @@
 # `@sikt/sd3-codemod`
 
-[Codemod CLI](https://docs.codemod.com) package that migrates a project from SDS to SD3, the Sikt design system.
+[Codemod CLI](https://docs.codemod.com) package that migrates a project from SDS to SD3, Sikt designsystem.
+
+<details>
+  <summary>Table of Contents</summary>
+
+- [Usage](#usage)
+  - [Options](#options)
+- [Jobs](#jobs)
+  - [Suggested order](#suggested-order)
+  - [`package.json`](#packagejson)
+  - [`tokens`](#tokens)
+    - [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent)
+  - [`classes`](#classes)
+  - [`icons`](#icons)
+  - [`logo`](#logo)
+  - [`components`](#components)
+    - [Button (`@sikt/sds-button`)](#button-siktsds-button)
+    - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
+- [Contribute](#contribute)
+
+</details>
 
 ## Usage
 
@@ -13,27 +33,47 @@ npx codemod workflow run -w node_modules/@sikt/sd3-codemod
 
 `--no-save` keeps `package.json` and the lockfile untouched, so the tree stays clean (the codemod refuses to run on uncommitted changes). The next `npm install` or `npm ci` removes the package again.
 
-Add `--target <path>` to migrate only part of the project, or `--dry-run` to see which files would change without writing them.
-
 Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line` that needs manual work.
+
+### Options
+
+Add them after `-w node_modules/@sikt/sd3-codemod`:
+
+- `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
+- `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
+- `--target <path>`: migrate only part of the project. Default is the current directory.
+- `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
+- `--allow-dirty`: run on a git tree with uncommitted changes. Leave it out if you can, so you can review and revert the codemod's changes on their own.
+
+For example, only the tokens, with SDS values inlined:
+
+```sh
+npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=tokens --param unmapped=value
+```
 
 ## Jobs
 
-By default every job runs. Add `--param job=<name>` to run just one:
-
-```sh
-npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=classes
-```
+Every job runs by default, in this order. Run just one with [`--param job=<name>`](#options).
 
 | Job                         | What                                                                     |
 | --------------------------- | ------------------------------------------------------------------------ |
 | [`tokens`](#tokens)         | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                 |
-| [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                     |
-| [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
+| [`classes`](#classes)       | Migrates typography and screen reader classes, warns about the rest      |
 | [`icons`](#icons)           | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses  |
-| [`classes`](#classes)       | Warns about every `sds-*` class name. Never writes files                 |
+| [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
+| [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                     |
 
 No job touches Tailwind utility classes or Svelte files.
+
+### Suggested order
+
+To run the jobs one at a time with [`--param job=<name>`](#options), for example to review and commit each one on its own, run them in the same order as the default:
+
+1. [`tokens`](#tokens)
+2. [`classes`](#classes)
+3. [`icons`](#icons)
+4. [`logo`](#logo)
+5. [`components`](#components)
 
 ### `package.json`
 
@@ -69,11 +109,7 @@ It leaves `--sds-*` properties that aren't tokens, such as a component's own cus
 
 #### Tokens without an SD3 equivalent
 
-By default they stay as they are and you get a warning. Add `--param unmapped=value` to replace them with their SDS value instead, so nothing depends on `@sikt/sds-tokens` any more:
-
-```sh
-npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=tokens --param unmapped=value
-```
+By default they stay as they are and you get a warning. With [`--param unmapped=value`](#options) they're replaced with their SDS value instead, so nothing depends on `@sikt/sds-tokens` any more:
 
 | Before                                          | After                                 |
 | ----------------------------------------------- | ------------------------------------- |
@@ -85,6 +121,50 @@ npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=tokens --
 - Each inlined value gives a warning with its `file:line`, so you can review it.
 - `--sds-space-grid-max-width` is never inlined, because its value changes on desktop. Neither are uses outside `var()`, such as a `--sds-*: …` declaration.
 - The values are in [`src/token-values.ts`](./src/token-values.ts).
+
+### `classes`
+
+Runs right after `tokens`. First it migrates the SDS typography and screen reader classes from `@sikt/sds-core` to SD3: one `sd3-typography` class plus data attributes, as `src/Typography` in `@sikt/sd3-design-system` renders them.
+
+| SDS                                                        | SD3                                                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `sds-typography-editorial-headline--{xxs,xs,s,m,l,xl,xxl}` | `sd3-typography` `data-variant="editorial"` `data-size="{xxs,xs,sm,md,lg,xl,xxl}"` |
+| `sds-typography-application-headline--…`                   | same with `data-variant="application"`                                             |
+| `sds-typography-body`, `--s`, `--l`, `--xl`                | `data-variant="body"` `data-size="md"`, `sm`, `lg`, `xl`                           |
+| `sds-typography-label`, `--l`                              | `data-variant="label"`, plus `data-size="lg"`                                      |
+| `sds-typography-overline`                                  | `data-variant="overline"`                                                          |
+| `sds-typography-link`, `--external`, `--no-icon`           | `data-variant="link"`, plus `data-is="external"` or `data-is="hide-icon"`          |
+| `sds-typography-link__icon`, `--left`, `--right`           | `data-part="icon"`, no class. SD3 places the icon by DOM order                     |
+| `sds-screen-reader-only`, `--focusable`                    | `sd3-visually-hidden`, plus `data-focusable`                                       |
+
+- **Markup** (`class="…"` in HTML, Vue and Astro, `className` or `class` in JSX): the classes are replaced and the data attributes added to the same element. `<p class="sds-typography-body--l">` becomes `<p class="sd3-typography" data-variant="body" data-size="lg">`.
+- **Class expressions in JSX** are followed: `className={"…"}`, templates (`` `sds-typography-link ${x}` ``), calls like `clsx(…)` including objects (`{ "sds-…": cond }`), `cond && "…"`, ternaries, and a `const` declared once in the same component (`const classes = clsx(…)` used as `className={classes}`). A class string or object property that ends up empty is removed.
+- **Conditional classes** keep their condition on the data attribute:
+
+  ```tsx
+  className={clsx("sds-typography-link", noIcon && "sds-typography-link--no-icon")}
+  // becomes
+  className={clsx("sd3-typography")} data-variant="link" data-is={noIcon ? "hide-icon" : undefined}
+  ```
+
+- **Class helpers**, functions that return classes, like `const getMenuLinkClassName = (…) => clsx(…, "sds-typography-link")`: the data attributes go on every element that uses it as `className={getMenuLinkClassName(…)}`, in the same file or one that imports it from a relative path. The helper then returns SD3 classes. You get a warning at the helper, because uses the codemod can't see, such as through a package import or another prop, don't get the attributes. Helpers with conditional SDS classes are flagged, since their conditions use the helper's own parameters.
+- **HTML in JS strings**, like `'<a class="sds-typography-link">'`: `class="…"` is migrated and the data attributes are added right after it in the same string.
+- **CSS selectors**, also in `<style>` and strings like `querySelector(".sds-…")`: `.sds-typography-body--s` becomes `.sd3-typography[data-variant="body"][data-size="sm"]`.
+- **Left as they are and flagged**, with the rest of that element's classes: classes from a prop, a `let`, an unknown function or `||`, classes joined to an expression (`` `sds-typography-body--${size}` ``) and Vue `:class`. `sds-screen-reader-only` is still renamed anywhere.
+- **Warnings** for an element whose classes need two different values for one attribute under the same condition, such as `body` and `label`, or that already has one of the data attributes.
+- **No SD3 equivalent**, so flagged: `--strong`, `--code`, `--quote`, `--tabular-nums`, `--color-*`, `sds-typography-blockquote` and `sds-typography-link--navigation`.
+
+Then it warns about every `sds-*` class name left in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
+
+### `icons`
+
+Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro and JS/TS files.
+
+### `logo`
+
+Renames `@sikt/sds-logo` to `@sikt/sd3-sikt-logo` in CSS, HTML/Vue/Astro and JS/TS files: the `Logo` import and asset paths such as `Logo.svg` and `Favicon-Light@180px.png`, whether they're in a `<link rel="icon">`, a `url()` or a build config string. It removes `@sikt/sds-logo` stylesheet imports, because the design system CSS includes the logo styles. Both packages export the same `Logo` component and ship assets with the same file names. The favicons have new artwork.
+
+You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS ignored them, but SD3's `LogoProps` makes them a type error.
 
 ### `components`
 
@@ -130,27 +210,6 @@ You get a warning, and the element is left as is, for:
 
 You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
 
-### `logo`
-
-Renames `@sikt/sds-logo` to `@sikt/sd3-sikt-logo` in CSS, HTML/Vue/Astro and JS/TS files: the `Logo` import and asset paths such as `Logo.svg` and `Favicon-Light@180px.png`, whether they're in a `<link rel="icon">`, a `url()` or a build config string. It removes `@sikt/sds-logo` stylesheet imports, because the design system CSS includes the logo styles. Both packages export the same `Logo` component and ship assets with the same file names. The favicons have new artwork.
-
-You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS ignored them, but SD3's `LogoProps` makes them a type error.
-
-### `icons`
-
-Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro and JS/TS files.
-
-### `classes`
-
-Runs last, so it only flags what the other jobs left. Warns about every `sds-*` class name in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
-
 ## Contribute
 
-```sh
-npm test -w @sikt/sd3-codemod
-```
-
-Each job is a node in [`workflow.yaml`](./workflow.yaml) whose steps run only when `params.job` is `"all"` or the job's name. Its scripts live in `scripts/<job>.ts` or `scripts/<job>/`, and `scripts/shared.ts` holds the helpers every job uses, like `warn()`. A job that replaces SDS packages adds them to `PACKAGES` in [`scripts/dependencies.ts`](./scripts/dependencies.ts) and ends with a `package.json` step running `scripts/<job>/dependencies.ts`.
-
-- `src/*.test.mjs` are unit tests. `src/dependencies.test.mjs` fails when an SD3 package version in `scripts/dependencies.ts` is behind this repo. `src/tokens.test.mjs` checks that every SDS token has an entry and that every target exists in SD3. It also checks `src/token-values.ts` against `@sikt/sds-tokens`. It fails when either token package changes.
-- `tests/<job>/<language>/<case>/{input,expected}.*` are the [jssg](https://docs.codemod.com/jssg/testing) fixtures. They're excluded from lint and Prettier, so keep them byte-exact.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for how the codemod is built and tested, how to add a job, and how to add a component codemod.

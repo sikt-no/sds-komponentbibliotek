@@ -125,6 +125,10 @@ Base CSS on `:root` like `color` and `background-color` can be chosen by you whi
 @import url("@sikt/sd3-design-system");
 ```
 
+### Codemod
+
+Automated migrations scripts can be found and used from the package [@sikt/sd3-codemod](../codemod/README.md).
+
 ## License
 
 [License](LICENSE.md)
