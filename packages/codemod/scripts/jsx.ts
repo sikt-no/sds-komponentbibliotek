@@ -1,9 +1,12 @@
-import type { SgNode, SgRoot } from "codemod:ast-grep";
+import type { Edit, SgNode, SgRoot } from "codemod:ast-grep";
 import type TSX from "codemod:ast-grep/langs/tsx";
+import { location, warn } from "./shared.ts";
 
 /** Helpers shared by the component codemods. */
 
 export type Node = SgNode<TSX>;
+
+export const TO = "@sikt/sd3-design-system";
 
 export interface Attr {
   node: Node;
@@ -22,6 +25,45 @@ export const attrsOf = (tag: Node): Attr[] =>
     ];
   });
 
+/** `"x"` and `{"x"}` → `x`. A bare attribute → `"true"`. Anything else → null. */
+export function literal(value: Node | null): string | null {
+  if (!value) return "true";
+  const inner = value.is("jsx_expression")
+    ? value.children().find((c) => c.isNamed())
+    : value;
+  return inner?.is("string") ? inner.text().slice(1, -1) : null;
+}
+
+/** An attribute value as JSX children: `{<X />}` → `<X />`, `{expr}` → `{expr}`, `"x"` → `x` */
+export function asChild(value: Node): string {
+  if (value.is("string")) return value.text().slice(1, -1);
+  const inner = value.is("jsx_expression")
+    ? value.children().find((c) => c.isNamed())
+    : null;
+  return inner?.is("jsx_element") || inner?.is("jsx_self_closing_element")
+    ? inner.text()
+    : value.text();
+}
+
+export const quoteAttr = (name: string, value: string) =>
+  value.includes('"')
+    ? `${name}={${JSON.stringify(value)}}`
+    : `${name}="${value}"`;
+
+export const openTag = (name: string, attrs: string[], selfClosing = false) =>
+  `<${[name, ...attrs].join(" ")}${selfClosing ? " />" : ">"}`;
+
+/** Children of a `jsx_element`, between its tags. */
+export const childrenOf = (element: Node) =>
+  element
+    .children()
+    .filter(
+      (c) =>
+        !c.is("jsx_opening_element") &&
+        !c.is("jsx_closing_element") &&
+        c.isNamed(),
+    );
+
 /** Opening and self-closing JSX tags named `name`. */
 export const tagsNamed = (root: SgRoot<TSX>, name: string) =>
   root
@@ -35,3 +77,49 @@ export const tagsNamed = (root: SgRoot<TSX>, name: string) =>
       },
     })
     .filter((tag) => tag.field("name")?.text() === name);
+
+/** Removes `import "<pkg>/dist/….css"`: SD3 styles come with the design system. */
+export function removeStylesheetImports(root: SgRoot<TSX>, pkg: string) {
+  const rootNode = root.root();
+  const text = rootNode.text();
+  return rootNode
+    .findAll({
+      rule: {
+        kind: "import_statement",
+        has: { field: "source", regex: `^.${pkg}/dist/` },
+      },
+    })
+    .map((statement): Edit => {
+      const { start, end } = statement.range();
+      const newline = text[end.index] === "\n" ? 1 : 0;
+      return {
+        startPos: start.index,
+        endPos: end.index + newline,
+        insertedText: "",
+      };
+    });
+}
+
+/** Warns about `name` used outside imports and JSX tag names, e.g. passed around or in `typeof`. */
+export function warnOtherUses(
+  root: SgRoot<TSX>,
+  name: string,
+  message: string,
+) {
+  for (const ref of root.root().findAll({
+    rule: {
+      kind: "identifier",
+      regex: `^${name}$`,
+      not: {
+        any: [
+          { inside: { kind: "import_statement", stopBy: "end" } },
+          { inside: { kind: "jsx_opening_element", field: "name" } },
+          { inside: { kind: "jsx_closing_element", field: "name" } },
+          { inside: { kind: "jsx_self_closing_element", field: "name" } },
+        ],
+      },
+    },
+  })) {
+    warn(location(root, ref), message);
+  }
+}

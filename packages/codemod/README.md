@@ -25,12 +25,13 @@ By default every job runs. Add `--param job=<name>` to run just one:
 npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=classes
 ```
 
-| Job                   | What                                                                     |
-| --------------------- | ------------------------------------------------------------------------ |
-| [`tokens`](#tokens)   | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                 |
-| [`logo`](#logo)       | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
-| [`icons`](#icons)     | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses  |
-| [`classes`](#classes) | Warns about every `sds-*` class name. Never writes files                 |
+| Job                         | What                                                                     |
+| --------------------------- | ------------------------------------------------------------------------ |
+| [`tokens`](#tokens)         | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                 |
+| [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                     |
+| [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
+| [`icons`](#icons)           | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses  |
+| [`classes`](#classes)       | Warns about every `sds-*` class name. Never writes files                 |
 
 No job touches Tailwind utility classes or Svelte files.
 
@@ -53,6 +54,39 @@ You get a warning for:
 - Any other use of the JS tokens object: destructuring, passing it around, `keyof typeof tokens…`.
 
 It leaves `--sds-*` properties that aren't tokens, such as a component's own custom properties, untouched.
+
+### `components`
+
+Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue and Astro), because SD3 styles come with the design system. Run Prettier afterwards: rewritten tags are put on one line.
+
+#### Button (`@sikt/sds-button`)
+
+| SDS                                                            | SD3                                                                                                                      |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `import { Button, ButtonGroup, ButtonLink, ButtonProps }`      | `import { Button, ButtonProps } from "@sikt/sd3-design-system"`. Aliases are kept                                        |
+| no `variant`, `variant="subtle"`                               | `variant="secondary"`                                                                                                    |
+| `variant="strong"`                                             | no `variant` (SD3 default `primary`)                                                                                     |
+| `variant="transparent"`                                        | `variant="tertiary"`                                                                                                     |
+| `variant="critical"`                                           | `theme="critical"`                                                                                                       |
+| `variant="neutral"`                                            | `theme="neutral" variant="secondary"`                                                                                    |
+| `variant="neutral-transparent"`                                | `theme="neutral" variant="tertiary"`                                                                                     |
+| `size="default"`, `size="small"`                               | removed, `size="small"`                                                                                                  |
+| `icon={X}`, `iconVariant="right"`                              | `{children}<Button.Icon>X</Button.Icon>`                                                                                 |
+| `icon={X} iconVariant="left"`                                  | `<Button.Icon>X</Button.Icon>{children}`                                                                                 |
+| `icon={X} iconVariant="only"`                                  | `<Button.Icon>X</Button.Icon>` only. Text children become `aria-label`                                                   |
+| `<ButtonGroup>`                                                | `<Button.Group position="split">` (SD3 default is `right`)                                                               |
+| `ButtonGroup variant="…"`                                      | `position="…"`                                                                                                           |
+| `ButtonGroup orientation="vertical"`, `"horizontal"`, `"auto"` | `direction="vertical"`, removed, removed                                                                                 |
+| `<ButtonLink href="…" …>`                                      | `<Button asChild …><a href="…" …>…</a></Button>`. Variant, size and icons map as for Button, other props go on the `<a>` |
+| `<ButtonLink asChild …><Link …/></ButtonLink>`                 | `<Button asChild …><Link …/></Button>`, the child is kept as is                                                          |
+
+You get a warning, and the element is left as is, for:
+
+- `ButtonLink` with both `asChild` and `icon`. Put `<Button.Icon>` inside the child element.
+- `notification`, which has no SD3 equivalent.
+- Dynamic `variant`, `size`, `iconVariant` and `orientation` values, and `{...spread}` props.
+- Icon-only buttons without text children or `aria-label`.
+- Other type imports such as `ButtonGroupProps` and `ButtonLinkProps`, and `ButtonGroup` used outside JSX.
 
 ### `logo`
 

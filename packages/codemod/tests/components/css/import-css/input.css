@@ -1,0 +1,9 @@
+@import "./local.css";
+@import "@sikt/sds-button/dist/index.css";
+@import url("@sikt/sds-button/dist/button.css") layer(sds);
+@import "@sikt/sds-button";
+@import "@sikt/sds-button-group/dist/index.css";
+
+.a {
+  color: red;
+}

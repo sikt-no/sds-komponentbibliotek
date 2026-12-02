@@ -3,7 +3,7 @@ params:
   schema:
     job:
       name: Job
-      description: "Which job to run: all, tokens, logo, icons or classes"
+      description: "Which job to run: all, tokens, components, logo, icons or classes"
       type: string
       default: all
 nodes:
@@ -32,10 +32,36 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+  - id: components
+    name: SDS → SD3 components
+    type: automatic
+    depends_on: [tokens]
+    steps:
+      - name: Button (JS/TS)
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/button.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Remove stylesheet imports (CSS)
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/css.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Remove stylesheet imports (HTML, Vue, Astro)
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/css.ts
+          language: html
+          include: ["**/*.{html,vue,astro}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
   - id: logo
     name: SDS → SD3 Sikt logo
     type: automatic
-    depends_on: [tokens]
+    depends_on: [components]
     steps:
       - name: CSS
         if: params.job == "all" || params.job == "logo"

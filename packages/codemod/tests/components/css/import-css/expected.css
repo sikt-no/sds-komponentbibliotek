@@ -1,0 +1,6 @@
+@import "./local.css";
+@import "@sikt/sds-button-group/dist/index.css";
+
+.a {
+  color: red;
+}
