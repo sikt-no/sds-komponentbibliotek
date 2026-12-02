@@ -25,10 +25,11 @@ By default every job runs. Add `--param job=<name>` to run just one:
 npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=classes
 ```
 
-| Job                   | What                                                     |
-| --------------------- | -------------------------------------------------------- |
-| [`tokens`](#tokens)   | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens` |
-| [`classes`](#classes) | Warns about every `sds-*` class name. Never writes files |
+| Job                   | What                                                                    |
+| --------------------- | ----------------------------------------------------------------------- |
+| [`tokens`](#tokens)   | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                |
+| [`icons`](#icons)     | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses |
+| [`classes`](#classes) | Warns about every `sds-*` class name. Never writes files                |
 
 No job touches Tailwind utility classes or Svelte files.
 
@@ -52,9 +53,13 @@ You get a warning for:
 
 It leaves `--sds-*` properties that aren't tokens, such as a component's own custom properties, untouched.
 
+### `icons`
+
+Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro and JS/TS files.
+
 ### `classes`
 
-Warns about every `sds-*` class name in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
+Runs last, so it only flags what the other jobs left. Warns about every `sds-*` class name in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
 
 ## Contribute
 

@@ -1,0 +1,7 @@
+@import "./local.css";
+@import "@sikt/sds-icons/dist/index.css";
+@use "@sikt/sds-icons/dist/icons.css";
+
+.a {
+  color: red;
+}

@@ -18,10 +18,11 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node --test src/*.test.mjs && npm run test:css && npm run test:html && npm run test:js",
+    "test": "node --test src/*.test.mjs && npm run test:css && npm run test:html && npm run test:js && npm run test:icons",
     "test:css": "codemod jssg test -l css scripts/tokens/text.ts tests/tokens/css --disable-analytics",
     "test:html": "codemod jssg test -l html scripts/tokens/text.ts tests/tokens/html --disable-analytics",
-    "test:js": "codemod jssg test -l tsx scripts/tokens/js.ts tests/tokens/js --disable-analytics"
+    "test:js": "codemod jssg test -l tsx scripts/tokens/js.ts tests/tokens/js --disable-analytics",
+    "test:icons": "codemod jssg test -l css scripts/icons.ts tests/icons/css --disable-analytics && codemod jssg test -l html scripts/icons.ts tests/icons/html --disable-analytics && codemod jssg test -l tsx scripts/icons.ts tests/icons/tsx --disable-analytics"
   },
   "devDependencies": {
     "@codemod.com/jssg-types": "^1.6.3",
