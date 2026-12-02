@@ -14,7 +14,7 @@ export const PACKAGES = {
     version: "^0.4.1",
   },
   components: {
-    from: ["@sikt/sds-button", "@sikt/sds-notification"],
+    from: ["@sikt/sds-button", "@sikt/sds-notification", "@sikt/sds-core"],
     to: "@sikt/sd3-design-system",
     version: "^0.5.0",
   },

@@ -18,6 +18,7 @@
   - [`components`](#components)
     - [Button (`@sikt/sds-button`)](#button-siktsds-button)
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
+    - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
 - [Contribute](#contribute)
 
 </details>
@@ -79,11 +80,11 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `components` and `logo` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                      | Adds                      |
-| ------------ | -------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                           | `@sikt/sd3-design-tokens` |
-| `components` | `@sikt/sds-button`, `@sikt/sds-notification` | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                             | `@sikt/sd3-sikt-logo`     |
+| Job          | Removes                                                        | Adds                      |
+| ------------ | -------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                             | `@sikt/sd3-design-tokens` |
+| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core` | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                               | `@sikt/sd3-sikt-logo`     |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -209,6 +210,39 @@ You get a warning, and the element is left as is, for:
 | `maxCount={n}`            | `maxNumber={n}`                                                           |
 
 You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
+
+#### Typography (`@sikt/sds-core`)
+
+| SDS                                               | SD3                                                                                       |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Heading1`…`Heading6`                             | the same names                                                                            |
+| `<Heading level="2">`                             | `<Heading2>`                                                                              |
+| Heading without `variant`                         | `variant="editorial"` (SD3 default is `application`)                                      |
+| Heading `size="s"`, `"m"`, `"l"`                  | `size="sm"`, `"md"`, `"lg"`. `xxs`, `xs`, `xl` and `xxl` stay                             |
+| `Link` `isExternal`, `asChild`                    | the same                                                                                  |
+| Link `noIcon`                                     | `hideIcon`                                                                                |
+| Link `icon={X}`, `iconVariant="left"`             | `<Link.Icon>X</Link.Icon>` after, or before, the children                                 |
+| `Paragraph`, `size="s"`, `"l"`, `"default"`       | `Paragraph`, `size="sm"`, `"lg"`, removed                                                 |
+| `<Paragraph variant="label">`, `size="l"`         | `<Label asChild><p>…</p></Label>`, `size="lg"`                                            |
+| `<Paragraph variant="overline">`                  | `<Span asChild variant="overline"><p>…</p></Span>`                                        |
+| Paragraph `as="span"`                             | `asChild` with that element as the child: `<Paragraph asChild><span>…</span></Paragraph>` |
+| Paragraph `color="primary"`                       | removed                                                                                   |
+| `<ScreenReaderOnly>`                              | `<span className="sd3-visually-hidden">`, other props kept                                |
+| ScreenReaderOnly `isFocusable`, `isFocusable={x}` | `data-focusable`, `data-focusable={x ? "" : undefined}`                                   |
+| ScreenReaderOnly `className="x"`, `className={x}` | `className="sd3-visually-hidden x"`, ``className={`sd3-visually-hidden ${x ?? ""}`}``     |
+
+Label and overline paragraphs keep SDS' element (`<p>` or `as`) with `asChild`, because SD3's `Label` renders a `<label>` and `Span` a `<span>`. When the file already imports a `Label` or `Span` from elsewhere, SD3's is imported as `Sd3Label` or `Sd3Span`.
+
+You get a warning, and the element is left as is, for:
+
+- `isNavigation` on Link, and `icon` together with `asChild`.
+- `modifier` and a `color` other than `primary` on Paragraph.
+- A dynamic `level`, `variant`, `size`, `iconVariant` or `color`, and `{...spread}` props.
+- `ParagraphProps`, `LabelProps`, `BodyProps` and `OverlineProps`, whose SD3 namesakes have a different API.
+- `ScreenReaderOnlyProps`, which has no SD3 equivalent: use `HTMLAttributes<HTMLSpanElement>`.
+- `Figure` and `FigureProps`, which have no SD3 equivalent. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
+
+`@sikt/sds-core`'s stylesheet import stays as it is.
 
 ## Contribute
 
