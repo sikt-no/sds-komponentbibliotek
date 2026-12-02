@@ -44,6 +44,13 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Notification → Badge (JS/TS)
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/notification.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
       - name: Remove stylesheet imports (CSS)
         if: params.job == "all" || params.job == "components"
         js-ast-grep:

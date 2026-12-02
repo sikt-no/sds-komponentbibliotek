@@ -24,7 +24,7 @@
     "test:js": "codemod jssg test -l tsx scripts/tokens/js.ts tests/tokens/js --disable-analytics",
     "test:logo": "codemod jssg test -l css scripts/logo/text.ts tests/logo/css --disable-analytics && codemod jssg test -l html scripts/logo/text.ts tests/logo/html --disable-analytics && codemod jssg test -l tsx scripts/logo/js.ts tests/logo/tsx --disable-analytics",
     "test:icons": "codemod jssg test -l css scripts/icons.ts tests/icons/css --disable-analytics && codemod jssg test -l html scripts/icons.ts tests/icons/html --disable-analytics && codemod jssg test -l tsx scripts/icons.ts tests/icons/tsx --disable-analytics",
-    "test:components": "codemod jssg test -l tsx scripts/components/button.ts tests/components/button --disable-analytics && codemod jssg test -l css scripts/components/css.ts tests/components/css --disable-analytics && codemod jssg test -l html scripts/components/css.ts tests/components/html --disable-analytics"
+    "test:components": "codemod jssg test -l tsx scripts/components/button.ts tests/components/button --disable-analytics && codemod jssg test -l tsx scripts/components/notification.ts tests/components/notification --disable-analytics && codemod jssg test -l css scripts/components/css.ts tests/components/css --disable-analytics && codemod jssg test -l html scripts/components/css.ts tests/components/html --disable-analytics"
   },
   "devDependencies": {
     "@codemod.com/jssg-types": "^1.6.3",

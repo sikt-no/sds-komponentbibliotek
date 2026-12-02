@@ -1,7 +1,9 @@
 @import "./local.css";
 @import "@sikt/sds-button/dist/index.css";
 @import url("@sikt/sds-button/dist/button.css") layer(sds);
+@import "@sikt/sds-notification/dist/index.css";
 @import "@sikt/sds-button";
+@import url(@sikt/sds-notification) layer(sds);
 @import "@sikt/sds-button-group/dist/index.css";
 
 .a {

@@ -100,6 +100,22 @@ export function removeStylesheetImports(root: SgRoot<TSX>, pkg: string) {
     });
 }
 
+/** Whether the file already imports `name` from SD3. */
+export const importsFromSd3 = (root: SgRoot<TSX>, name: string) =>
+  root
+    .root()
+    .findAll({
+      rule: {
+        kind: "import_statement",
+        has: { field: "source", regex: `^.${TO}.$` },
+      },
+    })
+    .some((statement) =>
+      statement
+        .findAll({ rule: { kind: "import_specifier" } })
+        .some((spec) => spec.field("name")?.text() === name),
+    );
+
 /** Warns about `name` used outside imports and JSX tag names, e.g. passed around or in `typeof`. */
 export function warnOtherUses(
   root: SgRoot<TSX>,

@@ -4,6 +4,7 @@ import {
   asChild,
   attrsOf,
   childrenOf,
+  importsFromSd3,
   literal,
   type Node,
   openTag,
@@ -102,6 +103,7 @@ function migrate(root: SgRoot<TSX>): string | null {
   const button = local.get("Button") ?? "Button";
   const icon = (value: Node) =>
     `<${button}.Icon>${asChild(value)}</${button}.Icon>`;
+  let needsBadge = false;
 
   for (const tag of rootNode.findAll({
     rule: {
@@ -165,14 +167,6 @@ function migrate(root: SgRoot<TSX>): string | null {
       continue;
     }
 
-    const notification = byName.get("notification");
-    if (notification) {
-      warn(
-        where(notification.node),
-        "`notification` has no SD3 equivalent, migrate manually",
-      );
-      continue;
-    }
     const mapped = VARIANTS[value("variant") ?? "subtle"];
     if (!mapped) {
       warn(
@@ -188,7 +182,9 @@ function migrate(root: SgRoot<TSX>): string | null {
     const rest = attrs
       .filter(
         (a) =>
-          !["variant", "size", "icon", "iconVariant"].includes(a.name ?? ""),
+          !["variant", "size", "icon", "iconVariant", "notification"].includes(
+            a.name ?? "",
+          ),
       )
       .map((a) => a.node.text());
     const mappedAttrs = [
@@ -231,17 +227,31 @@ function migrate(root: SgRoot<TSX>): string | null {
       }
     }
 
-    const open = openTag(button, outer) + (inner ? openTag("a", inner) : "");
-    const close = `${inner ? "</a>" : ""}</${button}>`;
+    // `notification={X}` → `<Badge.Position>X<Button …/></Badge.Position>`
+    const notification = byName.get("notification")?.value;
+    const before = notification
+      ? `<Badge.Position>${asChild(notification)}`
+      : "";
+    const after = notification ? "</Badge.Position>" : "";
+    if (notification) needsBadge = true;
+
+    const open =
+      before + openTag(button, outer) + (inner ? openTag("a", inner) : "");
+    const close = `${inner ? "</a>" : ""}</${button}>${after}`;
 
     if (!iconAttr?.value) {
       if (selfClosing)
         edits.push(
-          tag.replace(inner ? open + close : openTag(button, outer, true)),
+          tag.replace(
+            inner
+              ? open + close
+              : before + openTag(button, outer, true) + after,
+          ),
         );
       else {
         edits.push(tag.replace(open));
-        if (isLink && closing) edits.push(closing.replace(close));
+        if ((isLink || notification) && closing)
+          edits.push(closing.replace(close));
       }
       continue;
     }
@@ -257,10 +267,13 @@ function migrate(root: SgRoot<TSX>): string | null {
     }
   }
 
-  imports.forEach(({ statement, keyword, quote, moved, kept }) => {
+  // `Badge.Position` needs `Badge`, unless the file already imports it from SD3.
+  const addBadge = needsBadge && !importsFromSd3(root, "Badge");
+  imports.forEach(({ statement, keyword, quote, moved, kept }, i) => {
     const lines = [
       moved.length &&
         `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
+      i === 0 && addBadge && `import { Badge } from ${quote}${TO}${quote};`,
       kept.length &&
         `${keyword} { ${kept.join(", ")} } from ${quote}${FROM}${quote};`,
     ].filter(Boolean);

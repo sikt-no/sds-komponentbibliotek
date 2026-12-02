@@ -79,14 +79,25 @@ Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files 
 | `ButtonGroup orientation="vertical"`, `"horizontal"`, `"auto"` | `direction="vertical"`, removed, removed                                                                                 |
 | `<ButtonLink href="…" …>`                                      | `<Button asChild …><a href="…" …>…</a></Button>`. Variant, size and icons map as for Button, other props go on the `<a>` |
 | `<ButtonLink asChild …><Link …/></ButtonLink>`                 | `<Button asChild …><Link …/></Button>`, the child is kept as is                                                          |
+| `notification={X}`                                             | `<Badge.Position>X<Button …>…</Button></Badge.Position>`. `X` is migrated by the Notification step                       |
 
 You get a warning, and the element is left as is, for:
 
 - `ButtonLink` with both `asChild` and `icon`. Put `<Button.Icon>` inside the child element.
-- `notification`, which has no SD3 equivalent.
 - Dynamic `variant`, `size`, `iconVariant` and `orientation` values, and `{...spread}` props.
 - Icon-only buttons without text children or `aria-label`.
 - Other type imports such as `ButtonGroupProps` and `ButtonLinkProps`, and `ButtonGroup` used outside JSX.
+
+#### Notification (`@sikt/sds-notification`)
+
+| SDS                       | SD3                                                                       |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `import { Notification }` | `import { Badge } from "@sikt/sd3-design-system"`. Aliases are kept       |
+| no `variant`              | `variant="info"` (SD3 default is `brand`). Other variants keep their name |
+| `count={n}`               | children: `<Badge …>{n}</Badge>`                                          |
+| `maxCount={n}`            | `maxNumber={n}`                                                           |
+
+You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
 
 ### `logo`
 
