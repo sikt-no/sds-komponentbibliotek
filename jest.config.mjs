@@ -10,6 +10,7 @@ export default defineConfig({
     "/dist/",
     "/figma/*",
     ".stories.tsx",
+    "/packages/codemod/",
   ],
   coverageDirectory: "./coverage",
   coverageReporters: ["text", "cobertura"],
