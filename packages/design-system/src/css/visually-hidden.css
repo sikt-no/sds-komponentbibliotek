@@ -10,7 +10,7 @@
     white-space: nowrap;
     border-width: 0;
 
-    &.focusable {
+    &[data-focusable] {
       &:focus,
       &:focus-within {
         position: static;

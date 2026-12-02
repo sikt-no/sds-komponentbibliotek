@@ -30,7 +30,8 @@ export type HeaderContentProps = HTMLAttributes<HTMLDivElement>;
 const HeaderSkipLink = ({ ...rest }: HeaderSkipLinkProps) => {
   return (
     <Link
-      className="sd3-visually-hidden focusable"
+      className="sd3-visually-hidden"
+      data-focusable
       data-part="skip-link"
       {...rest}
     />
