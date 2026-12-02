@@ -1,0 +1,8 @@
+@import "./local.css";
+@import "@sikt/sds-logo/dist/index.css";
+@import url("@sikt/sds-logo");
+@import "@sikt/sds-logo-extra";
+
+.brand {
+  background: url("@sikt/sds-logo/Logo.svg");
+}

@@ -3,7 +3,7 @@ params:
   schema:
     job:
       name: Job
-      description: "Which job to run: all, tokens, icons or classes"
+      description: "Which job to run: all, tokens, logo, icons or classes"
       type: string
       default: all
 nodes:
@@ -32,10 +32,36 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+  - id: logo
+    name: SDS → SD3 Sikt logo
+    type: automatic
+    depends_on: [tokens]
+    steps:
+      - name: CSS
+        if: params.job == "all" || params.job == "logo"
+        js-ast-grep:
+          js_file: scripts/logo/text.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: HTML, Vue, Astro
+        if: params.job == "all" || params.job == "logo"
+        js-ast-grep:
+          js_file: scripts/logo/text.ts
+          language: html
+          include: ["**/*.{html,vue,astro}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: JS/TS
+        if: params.job == "all" || params.job == "logo"
+        js-ast-grep:
+          js_file: scripts/logo/js.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
   - id: icons
     name: Flag SDS icons
     type: automatic
-    depends_on: [tokens]
+    depends_on: [logo]
     steps:
       - name: CSS
         if: params.job == "all" || params.job == "icons"

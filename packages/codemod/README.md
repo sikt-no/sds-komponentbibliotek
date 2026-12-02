@@ -25,11 +25,12 @@ By default every job runs. Add `--param job=<name>` to run just one:
 npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=classes
 ```
 
-| Job                   | What                                                                    |
-| --------------------- | ----------------------------------------------------------------------- |
-| [`tokens`](#tokens)   | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                |
-| [`icons`](#icons)     | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses |
-| [`classes`](#classes) | Warns about every `sds-*` class name. Never writes files                |
+| Job                   | What                                                                     |
+| --------------------- | ------------------------------------------------------------------------ |
+| [`tokens`](#tokens)   | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                 |
+| [`logo`](#logo)       | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
+| [`icons`](#icons)     | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses  |
+| [`classes`](#classes) | Warns about every `sds-*` class name. Never writes files                 |
 
 No job touches Tailwind utility classes or Svelte files.
 
@@ -52,6 +53,12 @@ You get a warning for:
 - Any other use of the JS tokens object: destructuring, passing it around, `keyof typeof tokens…`.
 
 It leaves `--sds-*` properties that aren't tokens, such as a component's own custom properties, untouched.
+
+### `logo`
+
+Renames `@sikt/sds-logo` to `@sikt/sd3-sikt-logo` in CSS, HTML/Vue/Astro and JS/TS files: the `Logo` import and asset paths such as `Logo.svg` and `Favicon-Light@180px.png`, whether they're in a `<link rel="icon">`, a `url()` or a build config string. It removes `@sikt/sds-logo` stylesheet imports, because the design system CSS includes the logo styles. Both packages export the same `Logo` component and ship assets with the same file names. The favicons have new artwork.
+
+You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS ignored them, but SD3's `LogoProps` makes them a type error.
 
 ### `icons`
 
