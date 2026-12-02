@@ -1,5 +1,5 @@
 import type { Codemod, TypesMap } from "codemod:ast-grep";
-import { lineAt, warn } from "./shared.ts";
+import { lineAt, warn } from "../shared.ts";
 
 /** `sds-*` class names. Skips `--sds-*` tokens and `@sikt/sds-*` package paths. */
 export const sdsClasses = (text: string) =>

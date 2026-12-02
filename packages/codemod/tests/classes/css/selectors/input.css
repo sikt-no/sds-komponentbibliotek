@@ -1,0 +1,20 @@
+.sds-typography-body--s {
+  color: red;
+}
+
+.sds-typography-link:hover {
+  color: blue;
+}
+
+.card .sds-typography-application-headline--m,
+.sds-typography-link--external::after {
+  margin: 0;
+}
+
+.sds-screen-reader-only--focusable:focus {
+  outline: none;
+}
+
+.sds-typography--strong {
+  font-weight: 700;
+}

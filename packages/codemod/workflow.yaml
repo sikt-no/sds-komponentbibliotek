@@ -144,28 +144,56 @@ nodes:
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
   - id: classes
-    name: Flag SDS class names
+    name: SDS class names
     type: automatic
     depends_on: [icons]
     steps:
-      - name: CSS
+      - name: Add data attributes for class helpers (JS/TS)
         if: params.job == "all" || params.job == "classes"
         js-ast-grep:
-          js_file: scripts/classes.ts
+          js_file: scripts/classes/helpers.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Migrate typography and screen reader classes (CSS)
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes/migrate.ts
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: HTML, Vue, Astro
+      - name: Migrate typography and screen reader classes (HTML, Vue, Astro)
         if: params.job == "all" || params.job == "classes"
         js-ast-grep:
-          js_file: scripts/classes.ts
+          js_file: scripts/classes/migrate.ts
           language: html
           include: ["**/*.{html,vue,astro}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: JS/TS
+      - name: Migrate typography and screen reader classes (JS/TS)
         if: params.job == "all" || params.job == "classes"
         js-ast-grep:
-          js_file: scripts/classes.ts
+          js_file: scripts/classes/migrate.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag remaining class names (CSS)
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes/flag.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag remaining class names (HTML, Vue, Astro)
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes/flag.ts
+          language: html
+          include: ["**/*.{html,vue,astro}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag remaining class names (JS/TS)
+        if: params.job == "all" || params.job == "classes"
+        js-ast-grep:
+          js_file: scripts/classes/flag.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

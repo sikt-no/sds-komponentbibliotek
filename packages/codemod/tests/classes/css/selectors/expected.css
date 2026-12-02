@@ -1,0 +1,20 @@
+.sd3-typography[data-variant="body"][data-size="sm"] {
+  color: red;
+}
+
+.sd3-typography[data-variant="link"]:hover {
+  color: blue;
+}
+
+.card .sd3-typography[data-variant="application"][data-size="md"],
+.sd3-typography[data-variant="link"][data-is="external"]::after {
+  margin: 0;
+}
+
+.sd3-visually-hidden[data-focusable]:focus {
+  outline: none;
+}
+
+.sds-typography--strong {
+  font-weight: 700;
+}
