@@ -25,6 +25,7 @@
     - [Pagination (`@sikt/sds-pagination`)](#pagination-siktsds-pagination)
     - [Select (`@sikt/sds-select`)](#select-siktsds-select)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
+    - [Toggle (`@sikt/sds-toggle`)](#toggle-siktsds-toggle)
     - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
 - [Contribute](#contribute)
 
@@ -48,7 +49,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `details`, `list`, `message`, `notification`, `pagination`, `select`, `tag` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `details`, `list`, `message`, `notification`, `pagination`, `select`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -88,12 +89,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                   | Adds                      |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                        | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                         | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                          | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-select`, `@sikt/sds-tag` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                       | Adds                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                            | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                             | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                              | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-select`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -182,11 +183,13 @@ Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files 
 
 These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Card, Combobox, Dialog, FilterList, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
 
-To migrate one component at a time, add `--param component=<name>`:
+We recommend migrating one component at a time, with `--param component=<name>`:
 
 ```sh
 npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=components --param component=button
 ```
+
+Several components change their API, not just their name, so each one needs a review: go through the warnings, check the diff, run Prettier, your type checker and tests, and commit before you run the next one. That keeps each change small enough to review, and easy to revert on its own.
 
 #### Button (`@sikt/sds-button`)
 
@@ -345,6 +348,38 @@ Flagged for manual migration, and left on `@sikt/sds-tag`:
 - `{...spread}` props, which may set SDS props.
 
 The `@sikt/sds-tag` stylesheet import is removed.
+
+#### Toggle (`@sikt/sds-toggle`)
+
+`ToggleSwitch` → `Toggle`:
+
+| SDS                          | SD3                                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `<ToggleSwitch label="…" />` | `<Toggle labelPosition="right">…</Toggle>`: SDS put the label after the switch, SD3 defaults to before      |
+| `labelFirst`                 | No `labelPosition`, `left` is the SD3 default. A dynamic one becomes `labelPosition={x ? "left" : "right"}` |
+| `showIcons`                  | Dropped, SD3 `Toggle` has no icons                                                                          |
+| `checked` without `onChange` | `checked readOnly`, as SDS did                                                                              |
+| `ToggleSwitchProps`          | `ToggleProps`, imported under the SDS name                                                                  |
+
+`ToggleSegment` → `ToggleGroup`. SDS options each had `checked` and `onChange(event, value)`, an SD3 group has one `value` and `onChange(value)`, so the codemod derives them from the options:
+
+```tsx
+<ToggleSegment legend="View">
+  <ToggleSegmentOption value="list" label="List" checked={view === "list"} onChange={(_e, v) => setView(v)} />
+</ToggleSegment>
+// →
+<ToggleGroup aria-label="View" value={view} onChange={(v) => setView(v)}>
+  <ToggleGroup.Item value="list">List</ToggleGroup.Item>
+</ToggleGroup>
+```
+
+- It works for options written out and options rendered in a `.map()`, as long as every option has `checked={state === value}` (either way round) against the same `state`, and the same inline `onChange={(event, value) => …}` that doesn't use `event`. Otherwise the segment is left as it is and flagged.
+- A string `legend` becomes `aria-label`, with a warning: SD3 `ToggleGroup` has no visible legend. Any other `legend` is flagged.
+- `variant`, `orientation`, `name`, `helpText` and `errorText` have no SD3 equivalent, and are dropped with a warning.
+- Option values become strings: `value={String(…)}`.
+- `ToggleSegmentProps` and `ToggleSegmentOptionProps` move to `ToggleGroupProps` and `ToggleGroupItemProps` under their SDS names, with a warning.
+
+`{...spread}` props are flagged. The `@sikt/sds-toggle` stylesheet import is removed.
 
 #### Typography (`@sikt/sds-core`)
 

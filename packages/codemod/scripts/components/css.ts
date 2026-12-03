@@ -12,6 +12,7 @@ const PACKAGES: Record<string, string[]> = {
   pagination: ["pagination"],
   select: ["select"],
   tag: ["tag"],
+  toggle: ["toggle"],
   typography: ["core"],
 };
 
@@ -32,6 +33,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "pagination",
     "select",
     "tag",
+    "toggle",
   ];
   const stylesheets = packages.filter((name) => name !== "core");
   const text = root.root().text();

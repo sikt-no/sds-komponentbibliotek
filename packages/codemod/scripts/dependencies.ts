@@ -25,6 +25,7 @@ export const PACKAGES = {
       "@sikt/sds-pagination",
       "@sikt/sds-select",
       "@sikt/sds-tag",
+      "@sikt/sds-toggle",
     ],
     to: "@sikt/sd3-design-system",
     version: "^0.5.0",
