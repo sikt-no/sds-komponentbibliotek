@@ -2,7 +2,7 @@ import type { Codemod, TypesMap } from "codemod:ast-grep";
 import { lineAt, removeStylesheets, warn } from "../shared.ts";
 
 /**
- * Packages per `component` param. Typography is in sds-core and TextArea in sds-input,
+ * Packages per `component` param. Typography is in sds-core and the inputs in sds-input,
  * whose stylesheets stay: their other components still use them.
  */
 const PACKAGES: Record<string, string[]> = {
@@ -12,6 +12,7 @@ const PACKAGES: Record<string, string[]> = {
   details: ["details"],
   footer: ["footer"],
   header: ["header"],
+  input: ["input"],
   list: ["list"],
   message: ["message"],
   notification: ["notification"],
@@ -20,7 +21,6 @@ const PACKAGES: Record<string, string[]> = {
   select: ["select"],
   tabs: ["tabs"],
   tag: ["tag"],
-  textarea: ["input"],
   toggle: ["toggle"],
   typography: ["core"],
 };

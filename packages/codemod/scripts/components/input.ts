@@ -13,15 +13,26 @@ import { FIELD, fieldChildren, nativeOnChange } from "./field.ts";
 
 const FROM = "@sikt/sds-input";
 
+type Sd3Name = "Textarea" | "Input";
+
+/** SDS components → SD3 component, and the `type` the SDS one set. */
+const COMPONENTS: Record<string, { to: Sd3Name; type?: string }> = {
+  TextArea: { to: "Textarea" },
+  TextInput: { to: "Input", type: "text" },
+  EmailInput: { to: "Input", type: "email" },
+  NumberInput: { to: "Input", type: "number" },
+  PasswordInput: { to: "Input", type: "password" },
+  TelInput: { to: "Input", type: "tel" },
+};
+
 /**
- * SDS `<TextArea label helpText errorText onChange={(event, value) => …} />` →
- * `<Field><Field.Label /><Field.Description /><Field.ValidationMessage /><Textarea /></Field>`.
- * The other `@sikt/sds-input` components stay.
+ * SDS `<TextArea>`, `<TextInput>`… with `label helpText errorText onChange={(event, value) => …}` →
+ * `<Field><Field.Label /><Field.Description /><Field.ValidationMessage /><Textarea /></Field>`, or `<Input type="…" />`.
+ * `Input` and `SearchInput` stay on `@sikt/sds-input`, and so does its stylesheet.
  */
 function migrate(root: SgRoot<TSX>): string | null {
   const rootNode = root.root();
   const text = rootNode.text();
-  // The stylesheet stays: the other `@sikt/sds-input` components still use it.
   const edits: Edit[] = [];
   const where = (node: Node) => location(root, node);
 
@@ -39,31 +50,43 @@ function migrate(root: SgRoot<TSX>): string | null {
         (s.field("alias") ?? s.field("name"))?.text() ?? "",
       ]),
   );
-  const taken = (name: string) =>
-    rootNode.find({ rule: { kind: "identifier", regex: `^${name}$` } }) !==
-    null;
-  const field = sd3.get("Field") ?? (taken("Field") ? "Sd3Field" : "Field");
-  const textarea =
-    sd3.get("Textarea") ?? (taken("Textarea") ? "Sd3Textarea" : "Textarea");
-  const state = { needField: false, migrated: false };
-
   const sds = rootNode.findAll({
     rule: {
       kind: "import_statement",
       has: { field: "source", regex: `^.${FROM}.$` },
     },
   });
-  let from: string | null = null;
+  // SDS local name → SDS component name.
+  const components = new Map<string, string>();
   for (const statement of sds)
     for (const spec of statement.findAll({
       rule: { kind: "import_specifier" },
-    }))
-      if (spec.field("name")?.text() === "TextArea")
-        from = (spec.field("alias") ?? spec.field("name"))?.text() ?? null;
+    })) {
+      const name = spec.field("name")?.text() ?? "";
+      if (name in COMPONENTS)
+        components.set(
+          (spec.field("alias") ?? spec.field("name"))?.text() ?? "",
+          name,
+        );
+    }
+  // Taken names, such as SDS `Input`, which stays, get an `Sd3` prefix.
+  const localOf = (name: string) =>
+    sd3.get(name) ??
+    (rootNode.find({ rule: { kind: "identifier", regex: `^${name}$` } })
+      ? `Sd3${name}`
+      : name);
+  const names: Record<Sd3Name | "Field", string> = {
+    Textarea: localOf("Textarea"),
+    Input: localOf("Input"),
+    Field: localOf("Field"),
+  };
+  const used = new Set<Sd3Name | "Field">();
 
-  if (from)
+  for (const [from, name] of components)
     for (const tag of tagsNamed(root, from)) {
-      state.migrated = true;
+      const { to: sd3Name, type } = COMPONENTS[name];
+      const to = names[sd3Name];
+      used.add(sd3Name);
       const selfClosing = tag.is("jsx_self_closing_element");
       const element = selfClosing ? tag : (tag.parent() ?? tag);
       const attrs = attrsOf(tag);
@@ -74,9 +97,9 @@ function migrate(root: SgRoot<TSX>): string | null {
           `\`<${from} {...spread}>\` may set \`label\`, \`helpText\`, \`errorText\`, \`icon\` or \`onChange\`, migrate manually`,
         );
       if (byName.has("icon"))
-        warn(where(tag), "SD3 `Textarea` has no `icon`, dropped it");
+        warn(where(tag), `SD3 \`${sd3Name}\` has no \`icon\`, dropped it`);
 
-      const { label, help, error } = fieldChildren(byName, field);
+      const { label, help, error } = fieldChildren(byName, names.Field);
       const onChange = byName.get("onChange")?.value;
       const handler = onChange?.is("jsx_expression")
         ? onChange.children().find((c) => c.isNamed())
@@ -86,24 +109,30 @@ function migrate(root: SgRoot<TSX>): string | null {
       const fieldAttrs = attrs
         .filter((a) => a.name === "className" || a.name === "id")
         .map((a) => a.node.text());
-      const textareaAttrs = attrs
-        .filter((a) => !FIELD.has(a.name ?? "") && a.name !== "icon")
-        .map((a) =>
-          a.name === "onChange" && onChangeAttr ? onChangeAttr : a.node.text(),
-        );
-      const control = openTag(textarea, textareaAttrs, true);
+      const controlAttrs = [
+        // SDS set it before the props, so a `type` prop wins.
+        ...(type && !byName.has("type") ? [`type="${type}"`] : []),
+        ...attrs
+          .filter((a) => !FIELD.has(a.name ?? "") && a.name !== "icon")
+          .map((a) =>
+            a.name === "onChange" && onChangeAttr
+              ? onChangeAttr
+              : a.node.text(),
+          ),
+      ];
+      const control = openTag(to, controlAttrs, true);
       const wrap = label || help || error || fieldAttrs.length;
-      if (wrap) state.needField = true;
+      if (wrap) used.add("Field");
       edits.push(
         element.replace(
           wrap
-            ? `${openTag(field, fieldAttrs)}${label}${help}${error}${control}</${field}>`
+            ? `${openTag(names.Field, fieldAttrs)}${label}${help}${error}${control}</${names.Field}>`
             : control,
         ),
       );
     }
 
-  // Imports: `TextArea` and `TextAreaProps` move to SD3, the rest stays on `@sikt/sds-input`.
+  // Imports: the migrated components and `TextAreaProps` move to SD3, the rest stays.
   sds.forEach((statement, i) => {
     const named = statement.find({ rule: { kind: "named_imports" } });
     if (!named) return;
@@ -117,7 +146,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       const name = spec.field("name")?.text() ?? "";
       const alias = spec.field("alias")?.text() ?? name;
       const type = spec.text().startsWith("type ") ? "type " : "";
-      if (name === "TextArea") continue;
+      if (name in COMPONENTS) continue;
       if (name === "TextAreaProps") {
         moved.push(`${type}TextareaProps as ${alias}`);
         warn(
@@ -126,14 +155,12 @@ function migrate(root: SgRoot<TSX>): string | null {
         );
       } else kept.push(spec.text());
     }
-    if (i === 0 && state.migrated) {
-      if (!sd3.has("Textarea"))
-        moved.unshift(
-          textarea === "Textarea" ? "Textarea" : `Textarea as ${textarea}`,
-        );
-      if (state.needField && !sd3.has("Field"))
-        moved.push(field === "Field" ? "Field" : `Field as ${field}`);
-    }
+    if (i === 0)
+      for (const name of ["Field", "Input", "Textarea"] as const)
+        if (used.has(name) && !sd3.has(name))
+          moved.unshift(
+            names[name] === name ? name : `${name} as ${names[name]}`,
+          );
     const lines = [
       moved.length &&
         `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
@@ -150,11 +177,11 @@ function migrate(root: SgRoot<TSX>): string | null {
       });
     }
   });
-  if (from)
+  for (const [from, name] of components)
     warnOtherUses(
       root,
       from,
-      `\`${from}\` passed around, it's now \`Textarea\` in a \`Field\`. Migrate manually`,
+      `\`${from}\` passed around, it's now \`${COMPONENTS[name].to}\` in a \`Field\`. Migrate manually`,
     );
 
   edits.sort((a, b) => a.startPos - b.startPos);

@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, checkbox, chip, details, footer, header, list, message, notification, pagination, radio, select, tabs, tag, textarea, toggle or typography"
+      description: "Which component the components job migrates: all, button, checkbox, chip, details, footer, header, input, list, message, notification, pagination, radio, select, tabs, tag, toggle or typography"
       type: string
       default: all
 nodes:
@@ -223,6 +223,13 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Input and TextArea → Field and Input or Textarea (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "input")
+        js-ast-grep:
+          js_file: scripts/components/input.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
       - name: List (JS/TS)
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "list")
         js-ast-grep:
@@ -276,13 +283,6 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "tag")
         js-ast-grep:
           js_file: scripts/components/tag.ts
-          language: tsx
-          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
-          exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: TextArea → Field and Textarea (JS/TS)
-        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "textarea")
-        js-ast-grep:
-          js_file: scripts/components/textarea.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

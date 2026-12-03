@@ -22,6 +22,7 @@
     - [Details (`@sikt/sds-details`)](#details-siktsds-details)
     - [Footer (`@sikt/sds-footer`)](#footer-siktsds-footer)
     - [Header (`@sikt/sds-header`)](#header-siktsds-header)
+    - [Input and TextArea (`@sikt/sds-input`)](#input-and-textarea-siktsds-input)
     - [List (`@sikt/sds-list`)](#list-siktsds-list)
     - [Message (`@sikt/sds-message`)](#message-siktsds-message)
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
@@ -30,7 +31,6 @@
     - [Select (`@sikt/sds-select`)](#select-siktsds-select)
     - [Tabs (`@sikt/sds-tabs`)](#tabs-siktsds-tabs)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
-    - [TextArea (`@sikt/sds-input`)](#textarea-siktsds-input)
     - [Toggle (`@sikt/sds-toggle`)](#toggle-siktsds-toggle)
     - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
 - [Contribute](#contribute)
@@ -55,7 +55,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `checkbox`, `chip`, `details`, `footer`, `header`, `list`, `message`, `notification`, `pagination`, `radio`, `select`, `tabs`, `tag`, `textarea`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `checkbox`, `chip`, `details`, `footer`, `header`, `input`, `list`, `message`, `notification`, `pagination`, `radio`, `select`, `tabs`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -307,6 +307,41 @@ SDS `Header` rendered the skip link, logo and slots from props, SD3 `Header` tak
 
 A `logoLink` that isn't a JSX element and `{...spread}` props are flagged. The `@sikt/sds-header` stylesheet import is removed.
 
+#### Input and TextArea (`@sikt/sds-input`)
+
+`TextInput`, `EmailInput`, `NumberInput`, `PasswordInput` and `TelInput` become a native SD3 `Input` with that `type`, and `TextArea` a native SD3 `Textarea`, each in a `Field`, as for [Select](#select-siktsds-select):
+
+```tsx
+<TextInput label="Name" helpText="As in your passport" errorText={error} className="x"
+  onChange={(event, value) => set(value)} />
+// →
+<Field className="x">
+  <Field.Label>Name</Field.Label>
+  <Field.Description>As in your passport</Field.Description>
+  {error && <Field.ValidationMessage>{error}</Field.ValidationMessage>}
+  <Input type="text" onChange={(event) => { const value = event.target.value; return set(value); }} />
+</Field>
+```
+
+| SDS             | SD3                                                 |
+| --------------- | --------------------------------------------------- |
+| `TextInput`     | `<Input type="text" />`                             |
+| `EmailInput`    | `<Input type="email" />`                            |
+| `NumberInput`   | `<Input type="number" />`                           |
+| `PasswordInput` | `<Input type="password" />`                         |
+| `TelInput`      | `<Input type="tel" />`                              |
+| `TextArea`      | `<Textarea />`                                      |
+| `TextAreaProps` | `TextareaProps`, under the SDS name, with a warning |
+
+- `className` and `id` go on the `Field`, the other props on the `Input` or `Textarea`. Without `label`, `helpText`, `errorText`, `className` and `id` there is no `Field`.
+- A `type` prop wins over the component's, as in SDS.
+- A dynamic `helpText` or `errorText` renders only when it's set, as in SDS.
+- `onChange(event, value)` becomes the native `onChange(event)`, as for Select.
+- SD3 inputs have no icons: `EmailInput`, `PasswordInput` and `TelInput` lose theirs, and an `icon` prop is dropped with a warning.
+- SDS `NumberInput` lost focus on mouse wheel, so scrolling didn't change the value. SD3 `Input` doesn't, so check number inputs in scrollable pages.
+
+SDS `Input` and `SearchInput` aren't migrated yet. Their imports and the `@sikt/sds-input` stylesheet stay, and `@sikt/sds-input` stays in `package.json` while they're used. If a file still has SDS `Input`, the SD3 one is imported as `Sd3Input`. `{...spread}` props are flagged.
+
 #### List (`@sikt/sds-list`)
 
 The SDS list components become subcomponents of SD3 `List`, with the same props. References outside JSX, such as `ordered ? OrderedList : UnorderedList`, are rewritten too. If the file already has a `List`, it's imported as `Sd3List`.
@@ -479,30 +514,6 @@ Flagged for manual migration, and left on `@sikt/sds-tag`:
 - `{...spread}` props, which may set SDS props.
 
 The `@sikt/sds-tag` stylesheet import is removed.
-
-#### TextArea (`@sikt/sds-input`)
-
-`TextArea` becomes a native SD3 `Textarea` in a `Field`, as for [Select](#select-siktsds-select):
-
-```tsx
-<TextArea label="About" helpText="A few words" errorText={error} rows={5} className="x"
-  onChange={(event, value) => set(value)} />
-// →
-<Field className="x">
-  <Field.Label>About</Field.Label>
-  <Field.Description>A few words</Field.Description>
-  {error && <Field.ValidationMessage>{error}</Field.ValidationMessage>}
-  <Textarea rows={5} onChange={(event) => { const value = event.target.value; return set(value); }} />
-</Field>
-```
-
-- `className` and `id` go on the `Field`, the other props on the `Textarea`. Without `label`, `helpText`, `errorText`, `className` and `id` there is no `Field`.
-- A dynamic `helpText` or `errorText` renders only when it's set, as in SDS.
-- `onChange(event, value)` becomes the native `onChange(event)`, as for Select.
-- `icon` is dropped with a warning: SD3 `Textarea` has none.
-- `TextAreaProps` becomes `TextareaProps` under the SDS name, with a warning.
-
-The other `@sikt/sds-input` components (`Input`, `TextInput` and so on) aren't migrated yet, so their imports and the `@sikt/sds-input` stylesheet stay, and `@sikt/sds-input` stays in `package.json` while they're used. `{...spread}` props are flagged.
 
 #### Toggle (`@sikt/sds-toggle`)
 
