@@ -8,6 +8,7 @@ const PACKAGES: Record<string, string[]> = {
   typography: ["core"],
   list: ["list"],
   message: ["message"],
+  tag: ["tag"],
 };
 
 /**
@@ -22,6 +23,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "core",
     "list",
     "message",
+    "tag",
   ];
   const stylesheets = packages.filter((name) => name !== "core");
   const text = root.root().text();

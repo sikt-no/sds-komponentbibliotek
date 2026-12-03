@@ -20,6 +20,7 @@ export const PACKAGES = {
       "@sikt/sds-core",
       "@sikt/sds-list",
       "@sikt/sds-message",
+      "@sikt/sds-tag",
     ],
     to: "@sikt/sd3-design-system",
     version: "^0.5.0",
