@@ -8,6 +8,7 @@ const PACKAGES: Record<string, string[]> = {
   list: ["list"],
   message: ["message"],
   notification: ["notification"],
+  select: ["select"],
   tag: ["tag"],
   typography: ["core"],
 };
@@ -25,6 +26,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "list",
     "message",
     "notification",
+    "select",
     "tag",
   ];
   const stylesheets = packages.filter((name) => name !== "core");

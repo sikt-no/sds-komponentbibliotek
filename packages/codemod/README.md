@@ -21,6 +21,7 @@
     - [List (`@sikt/sds-list`)](#list-siktsds-list)
     - [Message (`@sikt/sds-message`)](#message-siktsds-message)
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
+    - [Select (`@sikt/sds-select`)](#select-siktsds-select)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
     - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
 - [Contribute](#contribute)
@@ -45,7 +46,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `list`, `message`, `notification`, `tag` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `list`, `message`, `notification`, `select`, `tag` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -85,12 +86,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                  | Adds                      |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                       | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                        | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                         | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-tag` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                      | Adds                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                           | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                            | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                             | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-select`, `@sikt/sds-tag` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -274,6 +275,32 @@ The `@sikt/sds-message` stylesheet import is removed.
 | `maxCount={n}`            | `maxNumber={n}`                                                           |
 
 You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
+
+#### Select (`@sikt/sds-select`)
+
+SD3 `Select` is a styled native `<select>`. The label, help text and error text move to a `Field` around it, and the options become `<option>` children:
+
+```tsx
+<Select label="Country" helpText="Where you live" errorText={error} className="x" name="country"
+  onChange={(event, value) => save(value)} options={[{ label: "Norway", value: "no" }]} />
+// →
+<Field className="x">
+  <Field.Label>Country</Field.Label>
+  <Field.Description>Where you live</Field.Description>
+  {error && <Field.ValidationMessage>{error}</Field.ValidationMessage>}
+  <Select name="country" onChange={(event) => { const value = event.target.value; return save(value); }}>
+    <option value="no">Norway</option>
+  </Select>
+</Field>
+```
+
+- `className` and `id` go on the `Field`, the other props on the `Select`. Without `label`, `helpText`, `errorText`, `className` and `id` there is no `Field`, for example with `aria-labelledby`.
+- A dynamic `helpText` or `errorText` renders only when it's set, as in SDS.
+- `options` written as an array of object literals become `<option>`s and `<optgroup>`s. Any other `options` become `{options.map(…)}` of `<option>`s, with a warning to render option groups yourself.
+- SDS called `onChange(event, value)`, SD3 calls the native `onChange(event)`. A handler with two parameters gets `const value = event.target.value`, other handlers are called with `event.target.value` as the second argument.
+- `SelectProps` moves to SD3 with a warning, because SD3 `SelectProps` are the native `<select>` props.
+
+Flagged for manual migration: `size`, which in SD3 is `large`, `medium` or `small`, and `{...spread}` props. The `@sikt/sds-select` stylesheet import is removed.
 
 #### Tag (`@sikt/sds-tag`)
 

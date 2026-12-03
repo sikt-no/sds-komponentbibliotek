@@ -21,6 +21,7 @@ export const PACKAGES = {
       "@sikt/sds-list",
       "@sikt/sds-message",
       "@sikt/sds-notification",
+      "@sikt/sds-select",
       "@sikt/sds-tag",
     ],
     to: "@sikt/sd3-design-system",

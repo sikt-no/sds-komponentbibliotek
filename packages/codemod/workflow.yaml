@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, chip, list, message, notification, tag or typography"
+      description: "Which component the components job migrates: all, button, chip, list, message, notification, select, tag or typography"
       type: string
       default: all
 nodes:
@@ -213,6 +213,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "notification")
         js-ast-grep:
           js_file: scripts/components/notification.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Select (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "select")
+        js-ast-grep:
+          js_file: scripts/components/select.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
