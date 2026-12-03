@@ -3,6 +3,7 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   type Attr,
   attrsOf,
+  literal,
   type Node,
   openTag,
   tagsNamed,
@@ -25,6 +26,8 @@ const COMPONENTS: Record<string, { to: Sd3Name; type?: string }> = {
   PasswordInput: { to: "Input", type: "password" },
   TelInput: { to: "Input", type: "tel" },
   SearchInput: { to: "SearchField" },
+  // Its `type` prop decides: `search` → `SearchField`, anything else → `Input`.
+  Input: { to: "Input" },
 };
 
 /** `expr` inside `{expr}`, or null. */
@@ -102,10 +105,11 @@ function migrate(root: SgRoot<TSX>): string | null {
           name,
         );
     }
-  // Taken names, such as SDS `Input`, which stays, get an `Sd3` prefix.
+  // Taken names get an `Sd3` prefix. Names of migrated SDS components, such as `Input`, are free.
   const localOf = (name: string) =>
     sd3.get(name) ??
-    (rootNode.find({ rule: { kind: "identifier", regex: `^${name}$` } })
+    (!components.has(name) &&
+    rootNode.find({ rule: { kind: "identifier", regex: `^${name}$` } })
       ? `Sd3${name}`
       : name);
   const names: Record<Sd3Name | "Field" | "Button", string> = {
@@ -232,13 +236,24 @@ function migrate(root: SgRoot<TSX>): string | null {
 
   for (const [from, name] of components)
     for (const tag of tagsNamed(root, from)) {
-      const { to: sd3Name, type } = COMPONENTS[name];
-      const to = names[sd3Name];
-      used.add(sd3Name);
       const selfClosing = tag.is("jsx_self_closing_element");
       const element = selfClosing ? tag : (tag.parent() ?? tag);
       const attrs = attrsOf(tag);
       const byName = new Map(attrs.map((a) => [a.name, a]));
+      const { type } = COMPONENTS[name];
+      let sd3Name = COMPONENTS[name].to;
+      if (name === "Input") {
+        const typeAttr = byName.get("type");
+        const typeValue = typeAttr ? literal(typeAttr.value) : "text";
+        if (typeValue === "search") sd3Name = "SearchField";
+        else if (typeValue === null)
+          warn(
+            where(tag),
+            "dynamic `type`: kept it on SD3 `Input`, but `search` needs `SearchField`. Check it",
+          );
+      }
+      const to = names[sd3Name];
+      used.add(sd3Name);
       if (byName.has(null))
         warn(
           where(tag),
@@ -332,6 +347,16 @@ function migrate(root: SgRoot<TSX>): string | null {
         warn(
           where(spec),
           "SD3 `TextareaProps` are the native `<textarea>` props: `label`, `helpText`, `errorText` and `icon` are gone, check its uses",
+        );
+      } else if (name === "InputProps") {
+        moved.push(
+          alias === "InputProps"
+            ? `${type}InputProps`
+            : `${type}InputProps as ${alias}`,
+        );
+        warn(
+          where(spec),
+          "SD3 `InputProps` are the native `<input>` props: `label`, `helpText`, `errorText`, `icon` and the `onChange(event, value)` signature are gone, check its uses",
         );
       } else kept.push(spec.text());
     }

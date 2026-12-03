@@ -230,7 +230,7 @@ nodes:
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: Input, SearchInput and TextArea → Field with Input, SearchField or Textarea (JS/TS)
+      - name: Inputs and TextArea → Field with Input, SearchField or Textarea (JS/TS)
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "input")
         js-ast-grep:
           js_file: scripts/components/input.ts
@@ -304,6 +304,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "typography")
         js-ast-grep:
           js_file: scripts/components/typography.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Remove stylesheet imports (JS/TS)
+        if: params.job == "all" || params.job == "components"
+        js-ast-grep:
+          js_file: scripts/components/css.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

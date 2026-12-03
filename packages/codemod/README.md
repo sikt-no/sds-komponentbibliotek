@@ -188,7 +188,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each `@sikt/sds-button`, `@sikt/sds-notification` or `@sikt/sds-core` import there so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Card, Combobox, Dialog, FilterList, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
+These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Card, Combobox, Dialog, FilterList, InputDatepicker, InputDaterangepicker, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 
@@ -344,15 +344,16 @@ A `logoLink` that isn't a JSX element and `{...spread}` props are flagged. The `
 </Field>
 ```
 
-| SDS             | SD3                                                 |
-| --------------- | --------------------------------------------------- |
-| `TextInput`     | `<Input type="text" />`                             |
-| `EmailInput`    | `<Input type="email" />`                            |
-| `NumberInput`   | `<Input type="number" />`                           |
-| `PasswordInput` | `<Input type="password" />`                         |
-| `TelInput`      | `<Input type="tel" />`                              |
-| `TextArea`      | `<Textarea />`                                      |
-| `TextAreaProps` | `TextareaProps`, under the SDS name, with a warning |
+| SDS             | SD3                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `TextInput`     | `<Input type="text" />`                                                                                                                          |
+| `EmailInput`    | `<Input type="email" />`                                                                                                                         |
+| `NumberInput`   | `<Input type="number" />`                                                                                                                        |
+| `PasswordInput` | `<Input type="password" />`                                                                                                                      |
+| `TelInput`      | `<Input type="tel" />`                                                                                                                           |
+| `Input`         | `<Input type="…" />` with its own `type`, or a `SearchField` as for `SearchInput` with `type="search"`. A dynamic `type` is kept, with a warning |
+| `TextArea`      | `<Textarea />`                                                                                                                                   |
+| `TextAreaProps` | `TextareaProps`, under the SDS name, with a warning                                                                                              |
 
 - `className` and `id` go on the `Field`, the other props on the `Input` or `Textarea`. Without `label`, `helpText`, `errorText`, `className` and `id` there is no `Field`.
 - A `type` prop wins over the component's, as in SDS.
@@ -382,7 +383,7 @@ A `logoLink` that isn't a JSX element and `{...spread}` props are flagged. The `
 - The clear button is only there when the input has a `value`, as in SDS. `type`, `aria-label` and `onClick` come from `clearActionProps` and `actionProps`, with the SDS defaults `type="button"`, "Tøm søketekst" and "Søk". `CloseIcon` and `SearchIcon` are imported from `@sikt/sds-icons`.
 - SD3 `SearchField` renders a `<form>`. A `SearchInput` inside a `<form>` is flagged, since forms can't be nested.
 
-SDS `Input` isn't migrated yet. Its import and the `@sikt/sds-input` stylesheet stay, and `@sikt/sds-input` stays in `package.json` while it's used. If a file still has SDS `Input`, the SD3 one is imported as `Sd3Input`. `{...spread}` props are flagged.
+`InputProps` becomes SD3 `InputProps` under the same name, with a warning: the SD3 props are the native `<input>` props. The `@sikt/sds-input` stylesheet import is removed once no file in the project imports a component from `@sikt/sds-input`, and the package stays in `package.json` while it's used. `{...spread}` props are flagged.
 
 #### List (`@sikt/sds-list`)
 
@@ -620,7 +621,7 @@ You get a warning, and the element is left as is, for:
 - `ScreenReaderOnlyProps`, which has no SD3 equivalent: use `HTMLAttributes<HTMLSpanElement>`.
 - `Figure` and `FigureProps`, which have no SD3 equivalent. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
 
-`@sikt/sds-core`'s stylesheet import stays as it is.
+`@sikt/sds-core`'s stylesheet import is removed once no file in the project imports a component from `@sikt/sds-core`, such as `Figure`.
 
 ## Contribute
 

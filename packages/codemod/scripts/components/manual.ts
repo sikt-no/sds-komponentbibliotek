@@ -8,6 +8,7 @@ const MANUAL: Record<string, string> = {
   combobox: "Combobox",
   dialog: "Dialog",
   "filter-list": "FilterList",
+  "input-datepicker": "InputDatepicker and InputDaterangepicker",
   "input-file": "InputFile",
   popover: "Popover",
   "progress-indicator": "ProgressIndicator",
@@ -25,7 +26,7 @@ const codemod: Codemod<TypesMap> = (root) => {
   for (const { index, 0: pkg, 1: name } of text.matchAll(pattern))
     warn(
       `${root.filename()}:${lineAt(text, index)}`,
-      `${MANUAL[name]} (\`${pkg}\`) has no codemod, migrate it to SD3 manually`,
+      `${MANUAL[name]} (\`${pkg}\`) ${MANUAL[name].includes(" and ") ? "have no codemod, migrate them" : "has no codemod, migrate it"} to SD3 manually`,
     );
   return Promise.resolve(null);
 };

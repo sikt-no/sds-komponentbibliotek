@@ -1,16 +1,18 @@
-import { SearchField, Input as Sd3Input, Field, Button } from "@sikt/sd3-design-system";
-import { Input } from "@sikt/sds-input";
+import { SearchField, Input, Field, Button } from "@sikt/sd3-design-system";
 import { SearchIcon } from "@sikt/sds-icons";
 
-export const A = ({ error, set }: { error?: string; set: (v: string) => void }) => (
+export const A = ({ error, set, kind }: { error?: string; set: (v: string) => void; kind: "date" | "time" }) => (
   <>
-    <Field><Field.Label>Name</Field.Label>{error && <Field.ValidationMessage>{error}</Field.ValidationMessage>}<Sd3Input type="text" onChange={(event) => { const value = event.target.value; return set(value); }} /></Field>
-    <Field><Field.Label>Email</Field.Label><Field.Description>We won't share it</Field.Description><Sd3Input type="email" /></Field>
-    <Field className="x"><Field.Label>Age</Field.Label><Sd3Input type="number" min={0} /></Field>
-    <Field><Field.Label>Password</Field.Label><Sd3Input type="password" /></Field>
-    <Sd3Input type="tel" aria-labelledby="phone" />
-    <Field><Field.Label>Url</Field.Label><Sd3Input type="url" /></Field>
-    <Input label="Generic" type="date" />
-    <Field id="search-12"><Field.Label>Search</Field.Label><SearchField><input type="search" id="search-12" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField></Field>
+    <Field><Field.Label>Name</Field.Label>{error && <Field.ValidationMessage>{error}</Field.ValidationMessage>}<Input type="text" onChange={(event) => { const value = event.target.value; return set(value); }} /></Field>
+    <Field><Field.Label>Email</Field.Label><Field.Description>We won't share it</Field.Description><Input type="email" /></Field>
+    <Field className="x"><Field.Label>Age</Field.Label><Input type="number" min={0} /></Field>
+    <Field><Field.Label>Password</Field.Label><Input type="password" /></Field>
+    <Input type="tel" aria-labelledby="phone" />
+    <Field><Field.Label>Url</Field.Label><Input type="url" /></Field>
+    <Field><Field.Label>Generic</Field.Label><Input type="date" /></Field>
+    <Field><Field.Label>Plain</Field.Label><Input /></Field>
+    <Field><Field.Label>Kind</Field.Label><Input type={kind} /></Field>
+    <SearchField><input type="search" aria-labelledby="s" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField>
+    <Field id="search-15"><Field.Label>Search</Field.Label><SearchField><input type="search" id="search-15" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField></Field>
   </>
 );

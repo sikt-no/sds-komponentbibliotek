@@ -58,7 +58,8 @@ const SECTIONS = [
   "peerDependencies",
   "optionalDependencies",
 ];
-const SOURCE = /\.(css|pcss|scss|sass|html|vue|astro|js|jsx|mjs|cjs|ts|tsx)$/;
+const SOURCE =
+  /\.(css|pcss|scss|sass|html|vue|astro|svelte|js|jsx|mjs|cjs|ts|tsx)$/;
 const SKIP = new Set(["node_modules", "dist", ".git"]);
 
 /** Swaps SDS dependencies for SD3 ones. `usedIn(name)` returns a file still using `name`, which then stays. */
@@ -106,14 +107,13 @@ export function rewrite(
   return { text: JSON.stringify(json, null, indent) + newline, kept };
 }
 
-/** First source file under `dir` mentioning `name`, skipping `node_modules`, `dist` and `.git`. */
-function findUse(dir: string, name: string): string | null {
-  const pattern = new RegExp(`${name.replace("/", "\\/")}(?![\\w-])`);
+/** First source file under `dir` matching `pattern`, skipping `node_modules`, `dist` and `.git`. */
+export function findUse(dir: string, pattern: RegExp): string | null {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(entry.name)) continue;
     const path = `${dir}/${entry.name}`;
     if (entry.isDirectory()) {
-      const found = findUse(path, name);
+      const found = findUse(path, pattern);
       if (found) return found;
     } else if (
       SOURCE.test(entry.name) &&
@@ -134,7 +134,9 @@ export const swapDependencies =
     const text = root.root().text();
     // ponytail: a dry run hasn't written the migrated files, so it shows the swap as if every use was migrated.
     const result = rewrite(text, PACKAGES[job], (name) =>
-      options.dryRun ? null : findUse(dir, name),
+      options.dryRun
+        ? null
+        : findUse(dir, new RegExp(`${name.replace("/", "\\/")}(?![\\w-])`)),
     );
     for (const { name, file: user } of result.kept)
       warn(
