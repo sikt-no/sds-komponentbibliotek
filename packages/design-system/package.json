@@ -31,6 +31,8 @@
   "files": [
     "CHANGELOG.md",
     "dist",
+    "LICENSE.md",
+    "MIGRATION-sds-to-sd3.md",
     "README.md"
   ],
   "sideEffects": [

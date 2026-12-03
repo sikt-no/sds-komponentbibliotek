@@ -69,6 +69,8 @@ const config = defineMain({
         [
           "Readme",
           "Design System",
+          "Migration from SDS",
+          ["Readme", "*", ["Readme", "Changelog"]],
           "Design Tokens",
           ["Readme", "Changelog", "Color", "Typography", "Size", "*"],
           "Sikt Logo",
