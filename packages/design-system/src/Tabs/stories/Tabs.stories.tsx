@@ -98,3 +98,39 @@ export const WithIconAndSlot: Story = {
     },
   },
 };
+
+export const HorizontalScroll: Story = {
+  args: {
+    defaultValue: "overview",
+  },
+  render: (args) => (
+    <div style={{ maxWidth: "30rem" }}>
+      <Tabs {...args}>
+        <div style={{ overflowX: "auto" }}>
+          <Tabs.List aria-label="Project sections">
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="specifications">Specifications</Tabs.Tab>
+            <Tabs.Tab value="documentation">Documentation</Tabs.Tab>
+            <Tabs.Tab value="integrations">Integrations</Tabs.Tab>
+            <Tabs.Tab value="history">History</Tabs.Tab>
+          </Tabs.List>
+        </div>
+        <Tabs.Panel value="overview">Project overview.</Tabs.Panel>
+        <Tabs.Panel value="specifications">
+          Technical specifications.
+        </Tabs.Panel>
+        <Tabs.Panel value="documentation">Reference documentation.</Tabs.Panel>
+        <Tabs.Panel value="integrations">Connected integrations.</Tabs.Panel>
+        <Tabs.Panel value="history">Change history.</Tabs.Panel>
+      </Tabs>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Prefer few tabs with short labels to avoid overflow. When it can't be avoided, wrap `Tabs.List` in a container with `overflow-x: auto` so users can scroll horizontally.",
+      },
+    },
+  },
+};
