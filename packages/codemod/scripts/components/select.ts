@@ -1,7 +1,6 @@
 import type { Codemod, Edit, SgRoot } from "codemod:ast-grep";
 import type TSX from "codemod:ast-grep/langs/tsx";
 import {
-  asChild,
   attrsOf,
   type Node,
   openTag,
@@ -11,11 +10,9 @@ import {
   warnOtherUses,
 } from "../jsx.ts";
 import { location, warn } from "../shared.ts";
+import { FIELD, fieldChildren, nativeOnChange } from "./field.ts";
 
 const FROM = "@sikt/sds-select";
-
-/** Props that go on the `Field` wrapper, or become its children. */
-const FIELD = new Set(["label", "helpText", "errorText", "className", "id"]);
 
 /** The value of an object literal property as JSX attribute value, or null if it isn't a plain one. */
 function attrValue(value: Node): string | null {
@@ -63,42 +60,6 @@ function staticOptions(array: Node): string | null {
     else out.push(`${openTag("option", attrs)}${labelChild ?? ""}</option>`);
   }
   return out.join("");
-}
-
-/**
- * SDS `onChange(event, value)` as a native `onChange(event)`, or null if it already is one.
- * `(e, v) => body` → `(e) => { const v = e.target.value; … }`, anything else is called with `event.target.value`.
- */
-function nativeOnChange(handler: Node): string | null {
-  const fn = handler.is("arrow_function") || handler.is("function_expression");
-  const params = fn
-    ? (handler.field("parameters") as Node | null)
-        ?.children()
-        .filter((c) => c.isNamed())
-    : null;
-  if (fn && (params?.length ?? 1) < 2) return null;
-  const [event, value] = (params ?? []).map((p) =>
-    p.is("required_parameter") ? (p.field("pattern") as Node | null) : p,
-  );
-  const body: Node | null = handler.field("body");
-  if (
-    handler.is("arrow_function") &&
-    params?.length === 2 &&
-    event?.is("identifier") &&
-    value?.is("identifier") &&
-    body
-  ) {
-    const declare = `const ${value.text()} = ${event.text()}.target.value;`;
-    const block = body.is("statement_block")
-      ? `{ ${declare} ${body.text().slice(1).trim()}`
-      : `{ ${declare} return ${body.text()}; }`;
-    return `onChange={(${event.text()}) => ${block}}`;
-  }
-  const call =
-    handler.is("identifier") || handler.is("member_expression")
-      ? handler.text()
-      : `(${handler.text()})`;
-  return `onChange={(event) => ${call}(event, event.target.value)}`;
 }
 
 /**
@@ -198,20 +159,7 @@ function migrate(root: SgRoot<TSX>): string | null {
         );
 
       const value = (key: string) => byName.get(key)?.value ?? null;
-      // Field children: label, help text, error text.
-      const child = (key: string, part: string, always: boolean) => {
-        const v = value(key);
-        if (!v) return "";
-        const content = asChild(v);
-        const inner = `<${field}.${part}>${content}</${field}.${part}>`;
-        // An expression may be empty: SDS rendered nothing then.
-        return always || v.is("string") || !content.startsWith("{")
-          ? inner
-          : `{${content.slice(1, -1)} && ${inner}}`;
-      };
-      const label = child("label", "Label", true);
-      const help = child("helpText", "Description", false);
-      const error = child("errorText", "ValidationMessage", false);
+      const { label, help, error } = fieldChildren(byName, field);
 
       // Options as children.
       const optionsValue = value("options");

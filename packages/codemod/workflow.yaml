@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, chip, details, footer, header, list, message, notification, pagination, select, tabs, tag, toggle or typography"
+      description: "Which component the components job migrates: all, button, chip, details, footer, header, list, message, notification, pagination, select, tabs, tag, textarea, toggle or typography"
       type: string
       default: all
 nodes:
@@ -262,6 +262,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "tag")
         js-ast-grep:
           js_file: scripts/components/tag.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: TextArea → Field and Textarea (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "textarea")
+        js-ast-grep:
+          js_file: scripts/components/textarea.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

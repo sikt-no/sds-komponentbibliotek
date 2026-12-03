@@ -1,7 +1,10 @@
 import type { Codemod, TypesMap } from "codemod:ast-grep";
 import { lineAt, removeStylesheets, warn } from "../shared.ts";
 
-/** Packages per `component` param. Typography is in sds-core, whose stylesheet stays until the whole migration is done. */
+/**
+ * Packages per `component` param. Typography is in sds-core and TextArea in sds-input,
+ * whose stylesheets stay: their other components still use them.
+ */
 const PACKAGES: Record<string, string[]> = {
   button: ["button"],
   chip: ["chip"],
@@ -15,6 +18,7 @@ const PACKAGES: Record<string, string[]> = {
   select: ["select"],
   tabs: ["tabs"],
   tag: ["tag"],
+  textarea: ["input"],
   toggle: ["toggle"],
   typography: ["core"],
 };
@@ -39,9 +43,12 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "select",
     "tabs",
     "tag",
+    "input",
     "toggle",
   ];
-  const stylesheets = packages.filter((name) => name !== "core");
+  const stylesheets = packages.filter(
+    (name) => name !== "core" && name !== "input",
+  );
   const text = root.root().text();
   const next = stylesheets.length
     ? removeStylesheets(text, stylesheets.join("|"))
