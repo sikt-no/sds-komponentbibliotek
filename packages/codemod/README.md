@@ -17,11 +17,12 @@
   - [`logo`](#logo)
   - [`components`](#components)
     - [Button (`@sikt/sds-button`)](#button-siktsds-button)
-    - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
-    - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
+    - [Chip (`@sikt/sds-chip`)](#chip-siktsds-chip)
     - [List (`@sikt/sds-list`)](#list-siktsds-list)
     - [Message (`@sikt/sds-message`)](#message-siktsds-message)
+    - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
+    - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
 - [Contribute](#contribute)
 
 </details>
@@ -44,7 +45,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `notification`, `typography`, `list`, `message` or `tag`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `list`, `message`, `notification`, `tag` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -84,12 +85,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                | Adds                      |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                     | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                      | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                       | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-tag` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                  | Adds                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                       | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                        | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                         | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-tag` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -213,49 +214,16 @@ You get a warning, and the element is left as is, for:
 - Icon-only buttons without text children or `aria-label`.
 - Other type imports such as `ButtonGroupProps` and `ButtonLinkProps`, and `ButtonGroup` used outside JSX.
 
-#### Notification (`@sikt/sds-notification`)
+#### Chip (`@sikt/sds-chip`)
 
-| SDS                       | SD3                                                                       |
-| ------------------------- | ------------------------------------------------------------------------- |
-| `import { Notification }` | `import { Badge } from "@sikt/sd3-design-system"`. Aliases are kept       |
-| no `variant`              | `variant="info"` (SD3 default is `brand`). Other variants keep their name |
-| `count={n}`               | children: `<Badge …>{n}</Badge>`                                          |
-| `maxCount={n}`            | `maxNumber={n}`                                                           |
+| SDS                    | SD3                                            |
+| ---------------------- | ---------------------------------------------- |
+| `<ChipToggle checked>` | `<FilterChip pressed>`                         |
+| `<ChipButton>`         | `<InputChip>`                                  |
+| `ChipToggleProps`      | `FilterChipProps`, imported under the SDS name |
+| `ChipButtonProps`      | `InputChipProps`, imported under the SDS name  |
 
-You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
-
-#### Typography (`@sikt/sds-core`)
-
-| SDS                                               | SD3                                                                                       |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Heading1`…`Heading6`                             | the same names                                                                            |
-| `<Heading level="2">`                             | `<Heading2>`                                                                              |
-| Heading without `variant`                         | `variant="editorial"` (SD3 default is `application`)                                      |
-| Heading `size="s"`, `"m"`, `"l"`                  | `size="sm"`, `"md"`, `"lg"`. `xxs`, `xs`, `xl` and `xxl` stay                             |
-| `Link` `isExternal`, `asChild`                    | the same                                                                                  |
-| Link `noIcon`                                     | `hideIcon`                                                                                |
-| Link `icon={X}`, `iconVariant="left"`             | `<Link.Icon>X</Link.Icon>` after, or before, the children                                 |
-| `Paragraph`, `size="s"`, `"l"`, `"default"`       | `Paragraph`, `size="sm"`, `"lg"`, removed                                                 |
-| `<Paragraph variant="label">`, `size="l"`         | `<Label asChild><p>…</p></Label>`, `size="lg"`                                            |
-| `<Paragraph variant="overline">`                  | `<Span asChild variant="overline"><p>…</p></Span>`                                        |
-| Paragraph `as="span"`                             | `asChild` with that element as the child: `<Paragraph asChild><span>…</span></Paragraph>` |
-| Paragraph `color="primary"`                       | removed                                                                                   |
-| `<ScreenReaderOnly>`                              | `<span className="sd3-visually-hidden">`, other props kept                                |
-| ScreenReaderOnly `isFocusable`, `isFocusable={x}` | `data-focusable`, `data-focusable={x ? "" : undefined}`                                   |
-| ScreenReaderOnly `className="x"`, `className={x}` | `className="sd3-visually-hidden x"`, ``className={`sd3-visually-hidden ${x ?? ""}`}``     |
-
-Label and overline paragraphs keep SDS' element (`<p>` or `as`) with `asChild`, because SD3's `Label` renders a `<label>` and `Span` a `<span>`. When the file already imports a `Label` or `Span` from elsewhere, SD3's is imported as `Sd3Label` or `Sd3Span`.
-
-You get a warning, and the element is left as is, for:
-
-- `isNavigation` on Link, and `icon` together with `asChild`.
-- `modifier` and a `color` other than `primary` on Paragraph.
-- A dynamic `level`, `variant`, `size`, `iconVariant` or `color`, and `{...spread}` props.
-- `ParagraphProps`, `LabelProps`, `BodyProps` and `OverlineProps`, whose SD3 namesakes have a different API.
-- `ScreenReaderOnlyProps`, which has no SD3 equivalent: use `HTMLAttributes<HTMLSpanElement>`.
-- `Figure` and `FigureProps`, which have no SD3 equivalent. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
-
-`@sikt/sds-core`'s stylesheet import stays as it is.
+The other props are kept. `InputChip` shows a close icon where `ChipButton` showed a plus. A `type` prop is flagged, because the SD3 chips are always `type="button"` and don't take one, and so are `{...spread}` props. The `@sikt/sds-chip` stylesheet import is removed.
 
 #### List (`@sikt/sds-list`)
 
@@ -296,6 +264,17 @@ Flagged for manual migration:
 
 The `@sikt/sds-message` stylesheet import is removed.
 
+#### Notification (`@sikt/sds-notification`)
+
+| SDS                       | SD3                                                                       |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `import { Notification }` | `import { Badge } from "@sikt/sd3-design-system"`. Aliases are kept       |
+| no `variant`              | `variant="info"` (SD3 default is `brand`). Other variants keep their name |
+| `count={n}`               | children: `<Badge …>{n}</Badge>`                                          |
+| `maxCount={n}`            | `maxNumber={n}`                                                           |
+
+You get a warning for `{...spread}` props that may set `count` or `maxCount`, `NotificationProps`, and `Notification` used outside JSX.
+
 #### Tag (`@sikt/sds-tag`)
 
 | SDS                                                         | SD3                                                                  |
@@ -317,6 +296,39 @@ Flagged for manual migration, and left on `@sikt/sds-tag`:
 - `{...spread}` props, which may set SDS props.
 
 The `@sikt/sds-tag` stylesheet import is removed.
+
+#### Typography (`@sikt/sds-core`)
+
+| SDS                                               | SD3                                                                                       |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Heading1`…`Heading6`                             | the same names                                                                            |
+| `<Heading level="2">`                             | `<Heading2>`                                                                              |
+| Heading without `variant`                         | `variant="editorial"` (SD3 default is `application`)                                      |
+| Heading `size="s"`, `"m"`, `"l"`                  | `size="sm"`, `"md"`, `"lg"`. `xxs`, `xs`, `xl` and `xxl` stay                             |
+| `Link` `isExternal`, `asChild`                    | the same                                                                                  |
+| Link `noIcon`                                     | `hideIcon`                                                                                |
+| Link `icon={X}`, `iconVariant="left"`             | `<Link.Icon>X</Link.Icon>` after, or before, the children                                 |
+| `Paragraph`, `size="s"`, `"l"`, `"default"`       | `Paragraph`, `size="sm"`, `"lg"`, removed                                                 |
+| `<Paragraph variant="label">`, `size="l"`         | `<Label asChild><p>…</p></Label>`, `size="lg"`                                            |
+| `<Paragraph variant="overline">`                  | `<Span asChild variant="overline"><p>…</p></Span>`                                        |
+| Paragraph `as="span"`                             | `asChild` with that element as the child: `<Paragraph asChild><span>…</span></Paragraph>` |
+| Paragraph `color="primary"`                       | removed                                                                                   |
+| `<ScreenReaderOnly>`                              | `<span className="sd3-visually-hidden">`, other props kept                                |
+| ScreenReaderOnly `isFocusable`, `isFocusable={x}` | `data-focusable`, `data-focusable={x ? "" : undefined}`                                   |
+| ScreenReaderOnly `className="x"`, `className={x}` | `className="sd3-visually-hidden x"`, ``className={`sd3-visually-hidden ${x ?? ""}`}``     |
+
+Label and overline paragraphs keep SDS' element (`<p>` or `as`) with `asChild`, because SD3's `Label` renders a `<label>` and `Span` a `<span>`. When the file already imports a `Label` or `Span` from elsewhere, SD3's is imported as `Sd3Label` or `Sd3Span`.
+
+You get a warning, and the element is left as is, for:
+
+- `isNavigation` on Link, and `icon` together with `asChild`.
+- `modifier` and a `color` other than `primary` on Paragraph.
+- A dynamic `level`, `variant`, `size`, `iconVariant` or `color`, and `{...spread}` props.
+- `ParagraphProps`, `LabelProps`, `BodyProps` and `OverlineProps`, whose SD3 namesakes have a different API.
+- `ScreenReaderOnlyProps`, which has no SD3 equivalent: use `HTMLAttributes<HTMLSpanElement>`.
+- `Figure` and `FigureProps`, which have no SD3 equivalent. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
+
+`@sikt/sds-core`'s stylesheet import stays as it is.
 
 ## Contribute
 

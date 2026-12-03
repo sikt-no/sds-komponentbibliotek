@@ -16,10 +16,11 @@ export const PACKAGES = {
   components: {
     from: [
       "@sikt/sds-button",
-      "@sikt/sds-notification",
+      "@sikt/sds-chip",
       "@sikt/sds-core",
       "@sikt/sds-list",
       "@sikt/sds-message",
+      "@sikt/sds-notification",
       "@sikt/sds-tag",
     ],
     to: "@sikt/sd3-design-system",

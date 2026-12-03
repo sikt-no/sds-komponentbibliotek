@@ -4,11 +4,12 @@ import { lineAt, removeStylesheets, warn } from "../shared.ts";
 /** Packages per `component` param. Typography is in sds-core, whose stylesheet stays until the whole migration is done. */
 const PACKAGES: Record<string, string[]> = {
   button: ["button"],
-  notification: ["notification"],
-  typography: ["core"],
+  chip: ["chip"],
   list: ["list"],
   message: ["message"],
+  notification: ["notification"],
   tag: ["tag"],
+  typography: ["core"],
 };
 
 /**
@@ -19,10 +20,11 @@ const PACKAGES: Record<string, string[]> = {
 const codemod: Codemod<TypesMap> = (root, options) => {
   const packages = PACKAGES[options.params.component] ?? [
     "button",
-    "notification",
+    "chip",
     "core",
     "list",
     "message",
+    "notification",
     "tag",
   ];
   const stylesheets = packages.filter((name) => name !== "core");
