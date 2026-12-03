@@ -5,6 +5,7 @@ import { lineAt, removeStylesheets, warn } from "../shared.ts";
 const PACKAGES: Record<string, string[]> = {
   button: ["button"],
   chip: ["chip"],
+  details: ["details"],
   list: ["list"],
   message: ["message"],
   notification: ["notification"],
@@ -23,6 +24,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "button",
     "chip",
     "core",
+    "details",
     "list",
     "message",
     "notification",

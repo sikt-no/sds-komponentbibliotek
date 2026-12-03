@@ -18,6 +18,7 @@ export const PACKAGES = {
       "@sikt/sds-button",
       "@sikt/sds-chip",
       "@sikt/sds-core",
+      "@sikt/sds-details",
       "@sikt/sds-list",
       "@sikt/sds-message",
       "@sikt/sds-notification",
