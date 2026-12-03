@@ -202,6 +202,27 @@ nodes:
           language: html
           include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag components that need manual migration (JS/TS)
+        if: (params.job == "all" || params.job == "components") && params.component == "all"
+        js-ast-grep:
+          js_file: scripts/components/manual.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag components that need manual migration (CSS)
+        if: (params.job == "all" || params.job == "components") && params.component == "all"
+        js-ast-grep:
+          js_file: scripts/components/manual.ts
+          language: css
+          include: ["**/*.{css,pcss,scss,sass}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Flag components that need manual migration (HTML, Vue, Astro, Svelte)
+        if: (params.job == "all" || params.job == "components") && params.component == "all"
+        js-ast-grep:
+          js_file: scripts/components/manual.ts
+          language: html
+          include: ["**/*.{html,vue,astro,svelte}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
       - name: package.json
         if: params.job == "all" || params.job == "components"
         js-ast-grep:
