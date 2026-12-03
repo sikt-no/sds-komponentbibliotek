@@ -26,6 +26,7 @@
     - [Message (`@sikt/sds-message`)](#message-siktsds-message)
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
     - [Pagination (`@sikt/sds-pagination`)](#pagination-siktsds-pagination)
+    - [Radio (`@sikt/sds-radio`)](#radio-siktsds-radio)
     - [Select (`@sikt/sds-select`)](#select-siktsds-select)
     - [Tabs (`@sikt/sds-tabs`)](#tabs-siktsds-tabs)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
@@ -54,7 +55,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `checkbox`, `chip`, `details`, `footer`, `header`, `list`, `message`, `notification`, `pagination`, `select`, `tabs`, `tag`, `textarea`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `checkbox`, `chip`, `details`, `footer`, `header`, `list`, `message`, `notification`, `pagination`, `radio`, `select`, `tabs`, `tag`, `textarea`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -94,12 +95,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                                                                                                                                          | Adds                      |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                               | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                 | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                                                                                                                                             | Adds                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                  | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                   | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                    | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -365,6 +366,35 @@ You get a warning for `{...spread}` props that may set `count` or `maxCount`, `N
 | `PaginationProps`                                     | `PaginationProps`, with a warning                                                        |
 
 `aria-label`, `count`, `currentIndex`, `limit` and `className` are kept. An `onClick` that uses `event` or isn't an inline function, such as `onClick={handlePage}`, is left as it is and flagged, and so are `{...spread}` props. The `@sikt/sds-pagination` stylesheet import is removed.
+
+#### Radio (`@sikt/sds-radio`)
+
+SDS `RadioFieldset` passed `name`, `value` and `onChange` to its `RadioInput`s through context. SD3 `Fieldset` and `Radio` are native, so each `Radio` gets them itself:
+
+```tsx
+<RadioFieldset legend="City" helpText="Where you live" errorText={error} name="city" value={city}
+  onChange={(event) => setCity(event.target.value)}>
+  <RadioInput label="Oslo" value="oslo" />
+</RadioFieldset>
+// →
+<Fieldset>
+  <Fieldset.Legend>City</Fieldset.Legend>
+  <Fieldset.Description>Where you live</Fieldset.Description>
+  {error && <Fieldset.ValidationMessage>{error}</Fieldset.ValidationMessage>}
+  <Fieldset.Content>
+    <Radio name="city" checked={city === "oslo"} onChange={(event) => setCity(event.target.value)}
+      aria-invalid={Boolean(error)} value="oslo">Oslo</Radio>
+  </Fieldset.Content>
+</Fieldset>
+```
+
+- This works for radios written out and radios rendered in a `.map()` inside the fieldset. A radio's own props win over the fieldset's, as in SDS.
+- SDS generated a `name` when the fieldset had none. The codemod adds `name="radio-<line>"` and warns: use `useId()` if the component can render more than once.
+- `errorText` on the fieldset makes each radio `aria-invalid`, as SDS did.
+- On a `RadioInput`, `label` becomes the children, `error` becomes `aria-invalid`, and its own `onChange(event, value)` becomes the native `onChange(event)`, as for Select.
+- `RadioInputProps` and `RadioFieldsetProps` become `RadioProps` and `FieldsetProps` under their SDS names, with a warning.
+
+A `RadioInput` without `label` and `{...spread}` props are flagged. The `@sikt/sds-radio` stylesheet import is removed.
 
 #### Select (`@sikt/sds-select`)
 

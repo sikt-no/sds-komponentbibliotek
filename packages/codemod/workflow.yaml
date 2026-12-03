@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, checkbox, chip, details, footer, header, list, message, notification, pagination, select, tabs, tag, textarea, toggle or typography"
+      description: "Which component the components job migrates: all, button, checkbox, chip, details, footer, header, list, message, notification, pagination, radio, select, tabs, tag, textarea, toggle or typography"
       type: string
       default: all
 nodes:
@@ -248,6 +248,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "pagination")
         js-ast-grep:
           js_file: scripts/components/pagination.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Radio (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "radio")
+        js-ast-grep:
+          js_file: scripts/components/radio.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
