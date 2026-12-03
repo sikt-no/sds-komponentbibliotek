@@ -57,13 +57,13 @@ npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=tokens --
 
 Every job runs by default, in this order. Run just one with [`--param job=<name>`](#options).
 
-| Job                         | What                                                                     |
-| --------------------------- | ------------------------------------------------------------------------ |
-| [`tokens`](#tokens)         | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                 |
-| [`classes`](#classes)       | Migrates typography and screen reader classes, warns about the rest      |
-| [`icons`](#icons)           | Removes `@sikt/sds-icons` stylesheet imports and warns about other uses  |
-| [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets |
-| [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                     |
+| Job                         | What                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [`tokens`](#tokens)         | Rewrites `@sikt/sds-tokens` to `@sikt/sd3-design-tokens`                                                     |
+| [`classes`](#classes)       | Migrates typography and screen reader classes, warns about the rest                                          |
+| [`icons`](#icons)           | Migrates `SpinnerIcon` to `Spinner`, removes `@sikt/sds-icons` stylesheet imports and warns about other uses |
+| [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets                                     |
+| [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                                                         |
 
 No job touches Tailwind utility classes or Svelte files.
 
@@ -79,13 +79,14 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 ### `package.json`
 
-The `tokens`, `components` and `logo` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
+The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
 | Job          | Removes                                                        | Adds                      |
 | ------------ | -------------------------------------------------------------- | ------------------------- |
 | `tokens`     | `@sikt/sds-tokens`                                             | `@sikt/sd3-design-tokens` |
-| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core` | `@sikt/sd3-design-system` |
+| `icons`      | `@sikt/sds-icons`                                              | `@sikt/sd3-design-system` |
 | `logo`       | `@sikt/sds-logo`                                               | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -160,7 +161,7 @@ Then it warns about every `sds-*` class name left in `css`, `pcss`, `scss`, `sas
 
 ### `icons`
 
-Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro/Svelte and JS/TS files.
+Rewrites `SpinnerIcon` from `@sikt/sds-icons` to `Spinner` from `@sikt/sd3-design-system` in JS/TS files. The props are the same, so only the import and the name change (`Sd3Spinner` if the file already has a `Spinner`). The rest of the job is a placeholder until SD3 has an icon package: it removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro/Svelte and JS/TS files.
 
 ### `logo`
 

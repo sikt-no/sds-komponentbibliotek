@@ -18,6 +18,11 @@ export const PACKAGES = {
     to: "@sikt/sd3-design-system",
     version: "^0.5.0",
   },
+  icons: {
+    from: ["@sikt/sds-icons"],
+    to: "@sikt/sd3-design-system",
+    version: "^0.5.0",
+  },
   logo: {
     from: ["@sikt/sds-logo"],
     to: "@sikt/sd3-sikt-logo",

@@ -1,5 +1,5 @@
 import type { Codemod, TypesMap } from "codemod:ast-grep";
-import { lineAt, removeStylesheets, warn } from "./shared.ts";
+import { lineAt, removeStylesheets, warn } from "../shared.ts";
 
 /**
  * Placeholder: removes `@sikt/sds-icons` stylesheet imports and flags every other use.
