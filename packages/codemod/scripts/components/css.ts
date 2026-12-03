@@ -9,6 +9,7 @@ const PACKAGES: Record<string, string[]> = {
   list: ["list"],
   message: ["message"],
   notification: ["notification"],
+  pagination: ["pagination"],
   select: ["select"],
   tag: ["tag"],
   typography: ["core"],
@@ -28,6 +29,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "list",
     "message",
     "notification",
+    "pagination",
     "select",
     "tag",
   ];
