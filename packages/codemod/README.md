@@ -24,6 +24,7 @@
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
     - [Pagination (`@sikt/sds-pagination`)](#pagination-siktsds-pagination)
     - [Select (`@sikt/sds-select`)](#select-siktsds-select)
+    - [Tabs (`@sikt/sds-tabs`)](#tabs-siktsds-tabs)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
     - [Toggle (`@sikt/sds-toggle`)](#toggle-siktsds-toggle)
     - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
@@ -49,7 +50,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `details`, `list`, `message`, `notification`, `pagination`, `select`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `chip`, `details`, `list`, `message`, `notification`, `pagination`, `select`, `tabs`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -89,12 +90,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                                       | Adds                      |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                            | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                             | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                              | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-select`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                                         | Adds                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                              | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                               | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -326,6 +327,42 @@ SD3 `Select` is a styled native `<select>`. The label, help text and error text 
 - `SelectProps` moves to SD3 with a warning, because SD3 `SelectProps` are the native `<select>` props.
 
 Flagged for manual migration: `size`, which in SD3 is `large`, `medium` or `small`, and `{...spread}` props. The `@sikt/sds-select` stylesheet import is removed.
+
+#### Tabs (`@sikt/sds-tabs`)
+
+SDS `Tabs` pairs tabs and panels by position, SD3 `Tabs` by a string `value`. The codemod gives them `value="0"`, `value="1"` and so on, and converts the index props:
+
+```tsx
+<Tabs controlledIndex={index} onValueChange={(i) => setIndex(i)} isSelectOnFocus>
+  <TabList aria-label="Sections">
+    <Tab icon={<StarIcon />}>One</Tab>
+  </TabList>
+  <TabPanel>First</TabPanel>
+</Tabs>
+// →
+<Tabs value={String(index)} onValueChange={(value) => { const i = Number(value); return setIndex(i); }} activationMode="automatic">
+  <Tabs.List aria-label="Sections">
+    <Tabs.Tab value="0"><Tabs.Tab.Icon><StarIcon /></Tabs.Tab.Icon>One</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="0">First</Tabs.Panel>
+</Tabs>
+```
+
+| SDS                                                      | SD3                                                                                                             |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `defaultIndex={1}`                                       | `defaultValue="1"`                                                                                              |
+| `controlledIndex={index}`                                | `value={String(index)}`                                                                                         |
+| `onValueChange={(index) => …}`                           | `onValueChange={(value) => { const index = Number(value); … }}`, other handlers are called with `Number(value)` |
+| `isSelectOnFocus`                                        | `activationMode="automatic"`                                                                                    |
+| `<TabList>`, `<Tab icon>`, `<TabPanel>`                  | `<Tabs.List>`, `<Tabs.Tab value>` with `<Tabs.Tab.Icon>`, `<Tabs.Panel value>`                                  |
+| `TabsProps`, `TabListProps`, `TabProps`, `TabPanelProps` | `TabsProps`, `TabsListProps`, `TabsTabProps`, `TabsPanelProps`, under the SDS names, with a warning             |
+
+- Tabs and panels written out one by one are numbered in order. Tabs or panels rendered with one `.map()` get `value={String(index)}`, and the map callback gets an `index` parameter if it has none.
+- A `<Tabs>` whose first child isn't a `<TabList>`, whose tabs or panels are conditional or mixed with other content, or that has `{...spread}` props, is left as it is and flagged.
+- SDS moved tabs that didn't fit into an overflow menu. SD3 `Tabs` doesn't, so check narrow screens.
+- `TabLink` stays on `@sikt/sds-tabs` and is flagged: SD3 `Tabs` has no link tabs.
+
+The `@sikt/sds-tabs` stylesheet import is removed.
 
 #### Tag (`@sikt/sds-tag`)
 

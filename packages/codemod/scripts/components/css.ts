@@ -11,6 +11,7 @@ const PACKAGES: Record<string, string[]> = {
   notification: ["notification"],
   pagination: ["pagination"],
   select: ["select"],
+  tabs: ["tabs"],
   tag: ["tag"],
   toggle: ["toggle"],
   typography: ["core"],
@@ -32,6 +33,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "notification",
     "pagination",
     "select",
+    "tabs",
     "tag",
     "toggle",
   ];

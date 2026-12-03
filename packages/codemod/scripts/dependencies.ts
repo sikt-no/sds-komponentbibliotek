@@ -24,6 +24,7 @@ export const PACKAGES = {
       "@sikt/sds-notification",
       "@sikt/sds-pagination",
       "@sikt/sds-select",
+      "@sikt/sds-tabs",
       "@sikt/sds-tag",
       "@sikt/sds-toggle",
     ],
