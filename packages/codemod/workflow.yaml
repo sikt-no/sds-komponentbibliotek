@@ -11,6 +11,11 @@ params:
       description: "Tokens without an SD3 equivalent: keep (warn) or value (inline the SDS value)"
       type: string
       default: keep
+    component:
+      name: Component
+      description: "Which component the components job migrates: all, button, notification or typography"
+      type: string
+      default: all
 nodes:
   - id: tokens
     name: SDS → SD3 tokens
@@ -163,21 +168,21 @@ nodes:
     depends_on: [logo]
     steps:
       - name: Button (JS/TS)
-        if: params.job == "all" || params.job == "components"
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "button")
         js-ast-grep:
           js_file: scripts/components/button.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: Notification → Badge (JS/TS)
-        if: params.job == "all" || params.job == "components"
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "notification")
         js-ast-grep:
           js_file: scripts/components/notification.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: Typography (JS/TS)
-        if: params.job == "all" || params.job == "components"
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "typography")
         js-ast-grep:
           js_file: scripts/components/typography.ts
           language: tsx

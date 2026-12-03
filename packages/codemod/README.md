@@ -41,6 +41,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `notification` or `typography`. Default `all`. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -170,6 +171,12 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 ### `components`
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each `@sikt/sds-button`, `@sikt/sds-notification` or `@sikt/sds-core` import there so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
+
+To migrate one component at a time, add `--param component=<name>`:
+
+```sh
+npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=components --param component=button
+```
 
 #### Button (`@sikt/sds-button`)
 
