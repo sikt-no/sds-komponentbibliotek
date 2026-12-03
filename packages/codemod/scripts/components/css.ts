@@ -7,6 +7,7 @@ import { lineAt, removeStylesheets, warn } from "../shared.ts";
  */
 const PACKAGES: Record<string, string[]> = {
   button: ["button"],
+  checkbox: ["checkbox"],
   chip: ["chip"],
   details: ["details"],
   footer: ["footer"],
@@ -31,6 +32,7 @@ const PACKAGES: Record<string, string[]> = {
 const codemod: Codemod<TypesMap> = (root, options) => {
   const packages = PACKAGES[options.params.component] ?? [
     "button",
+    "checkbox",
     "chip",
     "core",
     "details",

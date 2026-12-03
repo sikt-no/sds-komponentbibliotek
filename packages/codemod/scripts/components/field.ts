@@ -37,7 +37,10 @@ export function fieldChildren(byName: Map<string | null, Attr>, field: string) {
  * SDS `onChange(event, value)` as a native `onChange(event)`, or null if it already is one.
  * `(e, v) => body` → `(e) => { const v = e.target.value; … }`, anything else is called with `event.target.value`.
  */
-export function nativeOnChange(handler: Node): string | null {
+export function nativeOnChange(
+  handler: Node,
+  property: "value" | "checked" = "value",
+): string | null {
   const fn = handler.is("arrow_function") || handler.is("function_expression");
   const params = fn
     ? (handler.field("parameters") as Node | null)
@@ -56,7 +59,7 @@ export function nativeOnChange(handler: Node): string | null {
     value?.is("identifier") &&
     body
   ) {
-    const declare = `const ${value.text()} = ${event.text()}.target.value;`;
+    const declare = `const ${value.text()} = ${event.text()}.target.${property};`;
     const block = body.is("statement_block")
       ? `{ ${declare} ${body.text().slice(1).trim()}`
       : `{ ${declare} return ${body.text()}; }`;
@@ -66,5 +69,5 @@ export function nativeOnChange(handler: Node): string | null {
     handler.is("identifier") || handler.is("member_expression")
       ? handler.text()
       : `(${handler.text()})`;
-  return `onChange={(event) => ${call}(event, event.target.value)}`;
+  return `onChange={(event) => ${call}(event, event.target.${property})}`;
 }
