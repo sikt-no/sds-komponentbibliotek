@@ -1,11 +1,14 @@
 import { clsx } from "clsx/lite";
 import { useContext, type TextareaHTMLAttributes } from "react";
+import type { Size } from "../../../types";
 import { FieldContext } from "../../Field/src/FieldContext";
 import "./textarea.css";
 
-export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
+export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  size?: Size;
+}
 
-export const Textarea = ({ className, ...rest }: TextareaProps) => {
+export const Textarea = ({ size, className, ...rest }: TextareaProps) => {
   const field = useContext(FieldContext);
   return (
     <textarea
@@ -15,6 +18,7 @@ export const Textarea = ({ className, ...rest }: TextareaProps) => {
       aria-invalid={field?.["aria-invalid"]}
       disabled={field?.disabled}
       readOnly={field?.readOnly}
+      data-size={size ?? field?.size ?? "medium"}
       {...rest}
       className={clsx("sd3-textarea", className)}
     />

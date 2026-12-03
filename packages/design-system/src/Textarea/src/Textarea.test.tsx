@@ -1,13 +1,20 @@
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
+import type { Size } from "../../../types";
 import { Field } from "../../Field";
 import { Textarea } from "./Textarea";
 
+const sizes: Size[] = ["large", "medium", "small"];
+
 describe("Textarea", () => {
   describe("a11y", () => {
-    it("should be accessible", async () => {
-      const { container } = render(<Textarea aria-label="Kommentar" />);
-      expect(await axe(container)).toHaveNoViolations();
+    sizes.forEach((size) => {
+      it(`should be accessible at size="${size}"`, async () => {
+        const { container } = render(
+          <Textarea size={size} aria-label="Kommentar" />,
+        );
+        expect(await axe(container)).toHaveNoViolations();
+      });
     });
 
     it("should be accessible when disabled", async () => {
@@ -37,6 +44,26 @@ describe("Textarea", () => {
       render(<Textarea aria-label="Kommentar" className="custom" />);
       expect(screen.getByRole("textbox")).toHaveClass("sd3-textarea custom");
     });
+
+    describe("size", () => {
+      it("should default data-size to 'medium'", () => {
+        render(<Textarea aria-label="Kommentar" />);
+        expect(screen.getByRole("textbox")).toHaveAttribute(
+          "data-size",
+          "medium",
+        );
+      });
+
+      sizes.forEach((size) => {
+        it(`should set data-size="${size}"`, () => {
+          render(<Textarea aria-label="Kommentar" size={size} />);
+          expect(screen.getByRole("textbox")).toHaveAttribute(
+            "data-size",
+            size,
+          );
+        });
+      });
+    });
   });
 
   describe("inside Field", () => {
@@ -50,6 +77,18 @@ describe("Textarea", () => {
       expect(
         screen.getByRole("textbox", { name: "Kommentar" }),
       ).toHaveAttribute("id", "comment");
+    });
+
+    it("should inherit size from Field", () => {
+      render(
+        <Field size="large">
+          <Field.Label>Kommentar</Field.Label>
+          <Textarea />
+        </Field>,
+      );
+      expect(
+        screen.getByRole("textbox", { name: "Kommentar" }),
+      ).toHaveAttribute("data-size", "large");
     });
 
     it("should inherit disabled from Field", () => {
@@ -84,6 +123,18 @@ describe("Textarea", () => {
       const textarea = screen.getByRole("textbox", { name: "Override" });
       expect(textarea).toHaveAttribute("id", "override");
       expect(textarea).not.toBeDisabled();
+    });
+
+    it("should let explicit size override Field size", () => {
+      render(
+        <Field size="large">
+          <Field.Label>Kommentar</Field.Label>
+          <Textarea size="small" />
+        </Field>,
+      );
+      expect(
+        screen.getByRole("textbox", { name: "Kommentar" }),
+      ).toHaveAttribute("data-size", "small");
     });
   });
 });

@@ -1,17 +1,24 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import type { Size } from "../../../types";
 
 const componentSelector = ".sd3-textarea";
 
+const sizes: Size[] = ["large", "medium", "small"];
+
 test.describe("Textarea", () => {
   test.describe("a11y", () => {
-    test("default should be accessible", async ({ page }) => {
-      await page.goto("/iframe.html?viewMode=story&id=sd3-textarea--default");
-      await page.locator(componentSelector).waitFor();
-      const results = await new AxeBuilder({ page })
-        .include(componentSelector)
-        .analyze();
-      expect(results.violations).toEqual([]);
+    sizes.forEach((size) => {
+      test(`size=${size} should be accessible`, async ({ page }) => {
+        await page.goto(
+          `/iframe.html?viewMode=story&id=sd3-textarea--default&args=size:${size}`,
+        );
+        await page.locator(componentSelector).waitFor();
+        const results = await new AxeBuilder({ page })
+          .include(componentSelector)
+          .analyze();
+        expect(results.violations).toEqual([]);
+      });
     });
 
     test("disabled should be accessible", async ({ page }) => {
@@ -34,9 +41,13 @@ test.describe("Textarea", () => {
   });
 
   test.describe("visual", () => {
-    test("default screenshot", async ({ page }) => {
-      await page.goto("/iframe.html?viewMode=story&id=sd3-textarea--default");
-      await expect(page.locator(componentSelector)).toHaveScreenshot();
+    sizes.forEach((size) => {
+      test(`size=${size} screenshot`, async ({ page }) => {
+        await page.goto(
+          `/iframe.html?viewMode=story&id=sd3-textarea--default&args=size:${size}`,
+        );
+        await expect(page.locator(componentSelector)).toHaveScreenshot();
+      });
     });
 
     test("hover screenshot", async ({ page }) => {
