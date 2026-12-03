@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, checkbox, chip, details, footer, form, header, input, list, message, notification, pagination, radio, select, tabs, tag, toggle or typography"
+      description: "Which component the components job migrates: all, button, card, checkbox, chip, details, footer, form, header, input, list, message, notification, pagination, radio, select, tabs, tag, toggle or typography"
       type: string
       default: all
 nodes:
@@ -185,6 +185,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "button")
         js-ast-grep:
           js_file: scripts/components/button.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: Card (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "card")
+        js-ast-grep:
+          js_file: scripts/components/card.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]

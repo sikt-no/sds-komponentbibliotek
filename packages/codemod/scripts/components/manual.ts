@@ -4,7 +4,6 @@ import { lineAt, warn } from "../shared.ts";
 /** SDS component packages without a codemod, by package name. */
 const MANUAL: Record<string, string> = {
   breadcrumbs: "Breadcrumbs",
-  card: "Card",
   combobox: "Combobox",
   dialog: "Dialog",
   "filter-list": "FilterList",

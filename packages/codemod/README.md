@@ -17,6 +17,7 @@
   - [`logo`](#logo)
   - [`components`](#components)
     - [Button (`@sikt/sds-button`)](#button-siktsds-button)
+    - [Card (`@sikt/sds-card`)](#card-siktsds-card)
     - [Checkbox (`@sikt/sds-checkbox`)](#checkbox-siktsds-checkbox)
     - [Chip (`@sikt/sds-chip`)](#chip-siktsds-chip)
     - [Details (`@sikt/sds-details`)](#details-siktsds-details)
@@ -56,7 +57,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `checkbox`, `chip`, `details`, `footer`, `form`, `header`, `input`, `list`, `message`, `notification`, `pagination`, `radio`, `select`, `tabs`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `card`, `checkbox`, `chip`, `details`, `footer`, `form`, `header`, `input`, `list`, `message`, `notification`, `pagination`, `radio`, `select`, `tabs`, `tag`, `toggle` or `typography`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -96,12 +97,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                                                                                                                                                                               | Adds                      |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                    | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                     | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                      | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                                                                                                                                                                                 | Adds                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                                      | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                                       | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                                        | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-card`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -188,7 +189,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each `@sikt/sds-button`, `@sikt/sds-notification` or `@sikt/sds-core` import there so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Card, Combobox, Dialog, FilterList, InputDatepicker, InputDaterangepicker, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
+These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Combobox, Dialog, FilterList, InputDatepicker, InputDaterangepicker, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 
@@ -226,6 +227,35 @@ You get a warning, and the element is left as is, for:
 - Dynamic `variant`, `size`, `iconVariant` and `orientation` values, and `{...spread}` props.
 - Icon-only buttons without text children or `aria-label`.
 - Other type imports such as `ButtonGroupProps` and `ButtonLinkProps`, and `ButtonGroup` used outside JSX.
+
+#### Card (`@sikt/sds-card`)
+
+SDS `Card` rendered its image, texts and call to action from props, SD3 `Card` takes them as children. The texts get the SD3 typography of the SDS classes:
+
+```tsx
+<Card image={<img src="/a.jpg" alt="" />} overlineText="News" headingLevel="h2" headingText="Title"
+  leadText="Lead" callToAction={<a href="/more">Read more</a>}>
+  <p>Body</p>
+</Card>
+// →
+<Card>
+  <Card.Image><img src="/a.jpg" alt="" /></Card.Image>
+  <Card.Content>
+    <Span variant="overline">News</Span>
+    <Heading2 variant="editorial" size="xs">Title</Heading2>
+    <Paragraph size="xl">Lead</Paragraph>
+    <p>Body</p>
+    <a href="/more">Read more</a>
+  </Card.Content>
+</Card>
+```
+
+- `headingLevel` picks `Heading1` to `Heading6`, `Heading3` without it as in SDS. A dynamic `headingLevel` becomes `Heading3`, with a warning.
+- A dynamic `overlineText` or `leadText` renders only when it's set, as in SDS.
+- SDS `Card` was a `<section>` labelled by its heading, SD3 `Card` is a `<div>`. Wrap it in a `<section>` if it should stay a landmark.
+- `CardProps` moves to SD3 with a warning.
+
+`{...spread}` props are flagged. The `@sikt/sds-card` stylesheet import is removed.
 
 #### Checkbox (`@sikt/sds-checkbox`)
 
