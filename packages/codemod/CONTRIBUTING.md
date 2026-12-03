@@ -34,7 +34,7 @@ npm test -w @sikt/sd3-codemod
 ## How it's built
 
 - [`workflow.yaml`](./workflow.yaml) has one node per job: `tokens` → `classes` → `icons` → `logo` → `components`. Each node's steps only run when `params.job` is `"all"` or the job's name. Steps in a node run in order, and each step sees what the steps before it wrote.
-- A step runs one script on one language: `css`, `html` (also Vue and Astro) or `tsx` (all JS/TS). A script exports a jssg `Codemod` that gets one file and returns the new text, or `null` for no change.
+- A step runs one script on one language: `css`, `html` (also Vue, Astro and Svelte) or `tsx` (all JS/TS). A script exports a jssg `Codemod` that gets one file and returns the new text, or `null` for no change.
 - `scripts/<job>.ts` or `scripts/<job>/` hold a job's scripts.
 - `scripts/shared.ts` has helpers for every job: `warn()` for `[sd3-codemod] file:line` warnings, `lineAt()`, `location()`, and `removeStylesheets()`.
 - `scripts/jsx.ts` has the JSX helpers: `attrsOf()`, `literal()`, `asChild()`, `openTag()`, `quoteAttr()`, `tagsNamed()`, `removeStylesheetImports()`, `importsFromSd3()` and `warnOtherUses()`.

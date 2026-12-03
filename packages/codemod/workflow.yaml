@@ -23,12 +23,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: HTML, Vue, Astro
+      - name: HTML, Vue, Astro, Svelte
         if: params.job == "all" || params.job == "tokens"
         js-ast-grep:
           js_file: scripts/tokens/text.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: JS/TS
         if: params.job == "all" || params.job == "tokens"
@@ -63,12 +63,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: Migrate typography and screen reader classes (HTML, Vue, Astro)
+      - name: Migrate typography and screen reader classes (HTML, Vue, Astro, Svelte)
         if: params.job == "all" || params.job == "classes"
         js-ast-grep:
           js_file: scripts/classes/migrate.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: Migrate typography and screen reader classes (JS/TS)
         if: params.job == "all" || params.job == "classes"
@@ -84,12 +84,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: Flag remaining class names (HTML, Vue, Astro)
+      - name: Flag remaining class names (HTML, Vue, Astro, Svelte)
         if: params.job == "all" || params.job == "classes"
         js-ast-grep:
           js_file: scripts/classes/flag.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: Flag remaining class names (JS/TS)
         if: params.job == "all" || params.job == "classes"
@@ -110,12 +110,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: HTML, Vue, Astro
+      - name: HTML, Vue, Astro, Svelte
         if: params.job == "all" || params.job == "icons"
         js-ast-grep:
           js_file: scripts/icons.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: JS/TS
         if: params.job == "all" || params.job == "icons"
@@ -136,12 +136,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: HTML, Vue, Astro
+      - name: HTML, Vue, Astro, Svelte
         if: params.job == "all" || params.job == "logo"
         js-ast-grep:
           js_file: scripts/logo/text.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: JS/TS
         if: params.job == "all" || params.job == "logo"
@@ -190,12 +190,12 @@ nodes:
           language: css
           include: ["**/*.{css,pcss,scss,sass}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
-      - name: Remove stylesheet imports (HTML, Vue, Astro)
+      - name: Remove stylesheet imports (HTML, Vue, Astro, Svelte)
         if: params.job == "all" || params.job == "components"
         js-ast-grep:
           js_file: scripts/components/css.ts
           language: html
-          include: ["**/*.{html,vue,astro}"]
+          include: ["**/*.{html,vue,astro,svelte}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
       - name: package.json
         if: params.job == "all" || params.job == "components"

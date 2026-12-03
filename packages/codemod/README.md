@@ -93,7 +93,7 @@ An SDS package that's still used by a source file next to that `package.json` st
 | File types                             | What                                                                                                                   |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `css`, `pcss`, `scss`, `sass`          | `var(--sds-*)`, `--sds-*: …`, `@media (--sds-*)`, `@import`/`@use` paths, including in CSS Modules and comments        |
-| `html`, `vue`, `astro`                 | Same as CSS inside `<style>`, `style=""` and other attributes                                                          |
+| `html`, `vue`, `astro`, `svelte`       | Same as CSS inside `<style>`, `style=""` and other attributes                                                          |
 | `js`, `jsx`, `mjs`, `cjs`, `ts`, `tsx` | Import/require paths, tokens inside strings and template literals, and `tokens.color.text.primary.$value` style chains |
 
 `@sikt/sds-tokens/dist/css/tokens.css` becomes `@sikt/sd3-design-tokens/dist/css/index.css`. Other paths keep their file name.
@@ -138,7 +138,7 @@ Runs right after `tokens`. First it migrates the SDS typography and screen reade
 | `sds-typography-link__icon`, `--left`, `--right`           | `data-part="icon"`, no class. SD3 places the icon by DOM order                     |
 | `sds-screen-reader-only`, `--focusable`                    | `sd3-visually-hidden`, plus `data-focusable`                                       |
 
-- **Markup** (`class="…"` in HTML, Vue and Astro, `className` or `class` in JSX): the classes are replaced and the data attributes added to the same element. `<p class="sds-typography-body--l">` becomes `<p class="sd3-typography" data-variant="body" data-size="lg">`.
+- **Markup** (`class="…"` in HTML, Vue, Astro and Svelte, `className` or `class` in JSX): the classes are replaced and the data attributes added to the same element. `<p class="sds-typography-body--l">` becomes `<p class="sd3-typography" data-variant="body" data-size="lg">`.
 - **Class expressions in JSX** are followed: `className={"…"}`, templates (`` `sds-typography-link ${x}` ``), calls like `clsx(…)` including objects (`{ "sds-…": cond }`), `cond && "…"`, ternaries, and a `const` declared once in the same component (`const classes = clsx(…)` used as `className={classes}`). A class string or object property that ends up empty is removed.
 - **Conditional classes** keep their condition on the data attribute:
 
@@ -155,21 +155,21 @@ Runs right after `tokens`. First it migrates the SDS typography and screen reade
 - **Warnings** for an element whose classes need two different values for one attribute under the same condition, such as `body` and `label`, or that already has one of the data attributes.
 - **No SD3 equivalent**, so flagged: `--strong`, `--code`, `--quote`, `--tabular-nums`, `--color-*`, `sds-typography-blockquote` and `sds-typography-link--navigation`.
 
-Then it warns about every `sds-*` class name left in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
+Then it warns about every `sds-*` class name left in `css`, `pcss`, `scss`, `sass`, `html`, `vue`, `astro`, `svelte`, `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files: in selectors, `class`/`className` and any other string. SDS components have no one-to-one SD3 replacement, so migrate each one manually.
 
 ### `icons`
 
-Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro and JS/TS files.
+Placeholder until SD3 has an icon package. Removes `@sikt/sds-icons` stylesheet imports (`import`, `@import`/`@use` and `<link>`) and warns about every other `@sikt/sds-icons` import or path in CSS, HTML/Vue/Astro/Svelte and JS/TS files.
 
 ### `logo`
 
-Renames `@sikt/sds-logo` to `@sikt/sd3-sikt-logo` in CSS, HTML/Vue/Astro and JS/TS files: the `Logo` import and asset paths such as `Logo.svg` and `Favicon-Light@180px.png`, whether they're in a `<link rel="icon">`, a `url()` or a build config string. It removes `@sikt/sds-logo` stylesheet imports, because the design system CSS includes the logo styles. Both packages export the same `Logo` component and ship assets with the same file names. The favicons have new artwork.
+Renames `@sikt/sds-logo` to `@sikt/sd3-sikt-logo` in CSS, HTML/Vue/Astro/Svelte and JS/TS files: the `Logo` import and asset paths such as `Logo.svg` and `Favicon-Light@180px.png`, whether they're in a `<link rel="icon">`, a `url()` or a build config string. It removes `@sikt/sds-logo` stylesheet imports, because the design system CSS includes the logo styles. Both packages export the same `Logo` component and ship assets with the same file names. The favicons have new artwork.
 
 You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS ignored them, but SD3's `LogoProps` makes them a type error.
 
 ### `components`
 
-Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue and Astro), because SD3 styles come with the design system. Run Prettier afterwards: rewritten tags are put on one line.
+Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each `@sikt/sds-button`, `@sikt/sds-notification` or `@sikt/sds-core` import there so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
 #### Button (`@sikt/sds-button`)
 
