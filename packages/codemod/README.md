@@ -81,7 +81,7 @@ Every job runs by default, in this order. Run just one with [`--param job=<name>
 | [`logo`](#logo)             | Rewrites `@sikt/sds-logo` to `@sikt/sd3-sikt-logo`, component and assets                                     |
 | [`components`](#components) | Rewrites SDS components to `@sikt/sd3-design-system`                                                         |
 
-No job touches Tailwind utility classes or Svelte files.
+No job touches Tailwind utility classes.
 
 ### Suggested order
 
@@ -187,7 +187,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 ### `components`
 
-Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each `@sikt/sds-button`, `@sikt/sds-notification` or `@sikt/sds-core` import there so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
+Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each import from a migrated SDS package there (see the list below) so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
 These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Combobox, Dialog, FilterList, InputDatepicker, InputDaterangepicker, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
 
@@ -616,6 +616,7 @@ The `@sikt/sds-tag` stylesheet import is removed.
 - A string `legend` becomes `aria-label`, with a warning: SD3 `ToggleGroup` has no visible legend. Any other `legend` is flagged.
 - `variant`, `orientation`, `name`, `helpText` and `errorText` have no SD3 equivalent, and are dropped with a warning.
 - Option values become strings: `value={String(…)}`.
+- `ref` is kept, with a warning: on `ToggleGroup` it's a `<div>` (was the `<fieldset>`) and replaces the group's own ref, which breaks arrow-key navigation. On `ToggleGroup.Item` it's a `<button>` (was the `<input>`).
 - `ToggleSegmentProps` and `ToggleSegmentOptionProps` move to `ToggleGroupProps` and `ToggleGroupItemProps` under their SDS names, with a warning.
 
 `{...spread}` props are flagged. The `@sikt/sds-toggle` stylesheet import is removed.

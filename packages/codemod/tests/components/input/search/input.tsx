@@ -15,3 +15,9 @@ export const A = ({ q, setQ, clear, search }: { q: string; setQ: (v: string) => 
     <StarIcon />
   </>
 );
+
+export const B = ({ q, help, err }: { q?: string; help?: string; err?: string }) => (
+  <>
+    <SearchInput aria-label="Søk" helpText={help} errorText={err} value={q ?? ""} onChange={async (e, v) => { await Promise.resolve(v); }} />
+  </>
+);

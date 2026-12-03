@@ -100,11 +100,11 @@ Rules the existing scripts follow:
 
 ### 3. Register it
 
-1. `workflow.yaml`: add a JS/TS step to the `components` node, before the "Remove stylesheet imports" steps:
+1. `workflow.yaml`: add a JS/TS step to the `components` node, in alphabetical order among the component steps, before the "Remove stylesheet imports" steps. Add `<component>` to the `component` param's description too:
 
    ```yaml
    - name: <Component> (JS/TS)
-     if: params.job == "all" || params.job == "components"
+     if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "<component>")
      js-ast-grep:
        js_file: scripts/components/<component>.ts
        language: tsx
@@ -114,8 +114,9 @@ Rules the existing scripts follow:
 
    When a step builds on another component's output, order matters: Notification runs after Button because it migrates the `<Notification>` that Button moved into `Badge.Position`.
 
-2. `scripts/components/css.ts`: add the component to `removeStylesheets(text, "button|notification|<component>")`, so CSS `@import`/`@use` and HTML `<link>` of its stylesheet are removed too.
-3. `scripts/dependencies.ts`: add `@sikt/sds-<component>` to `PACKAGES.components.from`, so the `package.json` step swaps it for `@sikt/sd3-design-system`. It stays, with a warning, while any file still uses it.
+2. `scripts/components/css.ts`: add `<component>: ["<package>"]` to `PACKAGES` and the package to the default list, so its stylesheet imports are removed and markup files flag its imports. A package with components the codemod leaves goes in `SHARED` too: its stylesheet then stays while anything still imports from it.
+3. `scripts/dependencies.ts`: add `@sikt/sds-<package>` to `PACKAGES.components.from`, so the `package.json` step swaps it for `@sikt/sd3-design-system`. It stays, with a warning, while any file still uses it.
+4. `scripts/components/manual.ts`: if the package is in `MANUAL`, remove it, so it's no longer flagged as having no codemod.
 
 ### 4. Test it
 

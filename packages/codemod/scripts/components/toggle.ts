@@ -3,12 +3,14 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   asChild,
   attrsOf,
+  asyncOf,
   literal,
   type Node,
   openTag,
   quoteAttr,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -72,7 +74,7 @@ function groupOnChange(handler: Node): string | null {
     body.find({ rule: { kind: "identifier", regex: `^${params[0].text()}$` } })
   )
     return null;
-  return `(${params[1].text()}) => ${body.text()}`;
+  return `${asyncOf(handler)}(${params[1].text()}) => ${body.text()}`;
 }
 
 /**
@@ -286,6 +288,11 @@ function migrate(root: SgRoot<TSX>): string | null {
         where(tag),
         `SD3 \`ToggleGroup\` has no ${dropped.map((a) => `\`${a.name ?? ""}\``).join(", ")}, dropped`,
       );
+    if (plan.attrs.some((a) => a.name === "ref"))
+      warn(
+        where(tag),
+        "`ref` pointed to the SDS `<fieldset>`, on SD3 `ToggleGroup` it's a `<div>` and replaces the group's own ref, which breaks arrow-key navigation. Migrate manually",
+      );
     if (plan.legendText !== null)
       warn(
         where(tag),
@@ -308,6 +315,11 @@ function migrate(root: SgRoot<TSX>): string | null {
     if (close) edits.push(close.replace(`</${group}>`));
     for (const option of plan.options) {
       const o = attrsOf(option);
+      if (o.some((a) => a.name === "ref"))
+        warn(
+          where(option),
+          "`ref` pointed to the SDS `<input>`, on SD3 `ToggleGroup.Item` it's a `<button>`. Check its uses",
+        );
       const label = o.find((a) => a.name === "label")?.value;
       const value = o.find((a) => a.name === "value")?.value;
       const valueAttr = value?.is("string")
@@ -352,6 +364,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       ? "import type"
       : "import";
     const moved: string[] = [];
+    const values: string[] = [];
     const kept: string[] = [];
     for (const spec of named.findAll({ rule: { kind: "import_specifier" } })) {
       const name = spec.field("name")?.text() ?? "";
@@ -375,10 +388,10 @@ function migrate(root: SgRoot<TSX>): string | null {
         ["ToggleGroup", group],
       ])
         if (used.has(name) && !sd3.has(name))
-          moved.unshift(localName === name ? name : `${name} as ${localName}`);
+          values.unshift(localName === name ? name : `${name} as ${localName}`);
     const lines = [
-      moved.length &&
-        `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
+      (values.length || moved.length) &&
+        sd3Import(keyword, quote, values, moved),
       kept.length &&
         `${keyword} { ${kept.join(", ")} } from ${quote}${FROM}${quote};`,
     ].filter(Boolean);

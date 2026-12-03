@@ -47,12 +47,14 @@ const codemod: Codemod<TSX> = (root) => {
     (taken ? "Sd3Spinner" : "Spinner");
   const specifier = local === "Spinner" ? "Spinner" : `Spinner as ${local}`;
 
-  // Rename uses of the unaliased `SpinnerIcon`.
-  if (!alias && local !== "SpinnerIcon")
+  // Rename uses of the old name, `SpinnerIcon` or its alias, when the SD3 one differs,
+  // e.g. when the file already imports SD3 `Spinner`.
+  const oldName = alias ?? "SpinnerIcon";
+  if (oldName !== local)
     for (const id of rootNode.findAll({
       rule: {
         kind: "identifier",
-        regex: "^SpinnerIcon$",
+        regex: `^${oldName}$`,
         not: { inside: { kind: "import_statement", stopBy: "end" } },
       },
     }))

@@ -3,10 +3,12 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   type Attr,
   attrsOf,
+  condition,
   literal,
   type Node,
   openTag,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -153,24 +155,47 @@ function migrate(root: SgRoot<TSX>): string | null {
     const idAttr = byName.get("id")?.value;
     const wrap = label || help || error || byName.has("className") || idAttr;
     const line = tag.range().start.line + 1;
-    const id = idAttr ? idAttr.text() : label ? `"search-${line}"` : null;
-    if (label && !idAttr)
+    // The label, help and error text point at the input through its `id`.
+    const needsId = Boolean(label || help || error);
+    const id = idAttr ? idAttr.text() : needsId ? `"search-${line}"` : null;
+    if (needsId && !idAttr)
       warn(
         where(tag),
-        `the label needs the search input's \`id\`, added \`id="search-${line}"\`. Use \`useId()\` if the component can render more than once`,
+        `the label and texts need the search input's \`id\`, added \`id="search-${line}"\`. Use \`useId()\` if the component can render more than once`,
       );
     const idExpr = id?.startsWith("{") ? id.slice(1, -1) : id;
+    // The id of a `Field` part, as an expression.
     const ref = (suffix: string) =>
       id?.startsWith("{")
-        ? `{\`\${${idExpr ?? ""}}-${suffix}\`}`
+        ? `\`\${${idExpr ?? ""}}-${suffix}\``
         : `"${(idExpr ?? "").slice(1, -1)}-${suffix}"`;
+    // An attribute pointing at a part, only while a dynamic text renders it.
+    const pointer = (attr: string, key: string, suffix: string) => {
+      const v = byName.get(key)?.value;
+      if (!v || !id) return [];
+      const expr = expressionOf(v);
+      if (
+        v.is("string") ||
+        !expr ||
+        expr.is("jsx_element") ||
+        expr.is("jsx_self_closing_element")
+      )
+        return [
+          ref(suffix).startsWith('"')
+            ? `${attr}=${ref(suffix)}`
+            : `${attr}={${ref(suffix)}}`,
+        ];
+      return [
+        `${attr}={${condition(expr.text())} ? ${ref(suffix)} : undefined}`,
+      ];
+    };
     const errorText = byName.get("errorText")?.value;
     const aria = [
       ...(id ? [`id=${id}`] : []),
-      ...(help && id ? [`aria-describedby=${ref("description")}`] : []),
-      ...(error && id
+      ...pointer("aria-describedby", "helpText", "description"),
+      ...pointer("aria-errormessage", "errorText", "validation"),
+      ...(error
         ? [
-            `aria-errormessage=${ref("validation")}`,
             errorText?.is("string")
               ? "aria-invalid"
               : `aria-invalid={Boolean(${expressionOf(errorText)?.text() ?? ""})}`,
@@ -220,10 +245,10 @@ function migrate(root: SgRoot<TSX>): string | null {
     const value = expressionOf(byName.get("value")?.value);
     if (value) icons.add("CloseIcon");
     const clear = value
-      ? `{${value.text()} && ${openTag(button, buttonAttrs("clearActionProps", "Tøm søketekst"))}<${button}.Icon><CloseIcon /></${button}.Icon></${button}>}`
+      ? `{${condition(value.text())} && ${openTag(button, buttonAttrs("clearActionProps", "Tøm søketekst"))}<${button}.Icon><CloseIcon /></${button}.Icon></${button}>}`
       : "";
     const submit = `${openTag(button, buttonAttrs("actionProps", "Søk"))}<${button}.Icon><SearchIcon /></${button}.Icon></${button}>`;
-    const searchField = `<${names.SearchField}>${openTag("input", inputAttrs, true)}${clear}<${names.SearchField}.Divider />${submit}</${names.SearchField}>`;
+    const searchField = `<${names.SearchField} onSubmit={(event) => event.preventDefault()}>${openTag("input", inputAttrs, true)}${clear}<${names.SearchField}.Divider />${submit}</${names.SearchField}>`;
     if (!wrap) return searchField;
     used.add("Field");
     const fieldAttrs = [
@@ -336,6 +361,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       ? "import type"
       : "import";
     const moved: string[] = [];
+    const values: string[] = [];
     const kept: string[] = [];
     for (const spec of named.findAll({ rule: { kind: "import_specifier" } })) {
       const name = spec.field("name")?.text() ?? "";
@@ -369,12 +395,12 @@ function migrate(root: SgRoot<TSX>): string | null {
         "Textarea",
       ] as const)
         if (used.has(name) && !sd3.has(name))
-          moved.unshift(
+          values.unshift(
             names[name] === name ? name : `${name} as ${names[name]}`,
           );
     const lines = [
-      moved.length &&
-        `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
+      (values.length || moved.length) &&
+        sd3Import(keyword, quote, values, moved),
       kept.length &&
         `${keyword} { ${kept.join(", ")} } from ${quote}${FROM}${quote};`,
     ].filter(Boolean);

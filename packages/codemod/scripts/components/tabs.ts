@@ -3,12 +3,14 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   asChild,
   attrsOf,
+  asyncOf,
   childrenOf,
   literal,
   type Node,
   openTag,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -291,7 +293,7 @@ function migrate(root: SgRoot<TSX>): string | null {
         ) {
           const declare = `const ${param.text()} = Number(value);`;
           next.push(
-            `onValueChange={(value) => ${
+            `onValueChange={${asyncOf(handler)}(value) => ${
               body.is("statement_block")
                 ? `{ ${declare} ${body.text().slice(1).trim()}`
                 : `{ ${declare} return ${body.text()}; }`
@@ -354,6 +356,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       ? "import type"
       : "import";
     const moved: string[] = [];
+    const values: string[] = [];
     const kept: string[] = [];
     for (const spec of named.findAll({ rule: { kind: "import_specifier" } })) {
       const name = spec.field("name")?.text() ?? "";
@@ -380,10 +383,10 @@ function migrate(root: SgRoot<TSX>): string | null {
         kept.push(spec.text());
     }
     if (i === 0 && anyMigrated && !sd3.has("Tabs"))
-      moved.unshift(tabs === "Tabs" ? "Tabs" : `Tabs as ${tabs}`);
+      values.unshift(tabs === "Tabs" ? "Tabs" : `Tabs as ${tabs}`);
     const lines = [
-      moved.length &&
-        `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
+      (values.length || moved.length) &&
+        sd3Import(keyword, quote, values, moved),
       kept.length &&
         `${keyword} { ${kept.join(", ")} } from ${quote}${FROM}${quote};`,
     ].filter(Boolean);

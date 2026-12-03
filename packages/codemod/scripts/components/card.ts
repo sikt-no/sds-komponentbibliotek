@@ -3,11 +3,13 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   asChild,
   attrsOf,
+  condition,
   literal,
   type Node,
   openTag,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -108,7 +110,7 @@ function migrate(root: SgRoot<TSX>): string | null {
         const inner = `${open}${content}${close}`;
         return v.is("string") || !content.startsWith("{")
           ? inner
-          : `{${content.slice(1, -1)} && ${inner}}`;
+          : `{${condition(content.slice(1, -1))} && ${inner}}`;
       };
       const overline = value("overlineText")
         ? part(
@@ -170,6 +172,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       ? "import type"
       : "import";
     const moved: string[] = [];
+    const values: string[] = [];
     for (const spec of named.findAll({ rule: { kind: "import_specifier" } }))
       if (spec.field("name")?.text() === "CardProps") {
         moved.push(spec.text());
@@ -182,14 +185,10 @@ function migrate(root: SgRoot<TSX>): string | null {
       for (const name of [...used].sort().reverse())
         if (!sd3.has(name)) {
           const l = localOf(name);
-          moved.unshift(l === name ? name : `${name} as ${l}`);
+          values.unshift(l === name ? name : `${name} as ${l}`);
         }
-    if (moved.length)
-      edits.push(
-        statement.replace(
-          `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
-        ),
-      );
+    if (values.length || moved.length)
+      edits.push(statement.replace(sd3Import(keyword, quote, values, moved)));
     else {
       const { start, end } = statement.range();
       edits.push({

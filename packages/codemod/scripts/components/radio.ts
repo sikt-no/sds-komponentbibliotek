@@ -3,11 +3,13 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import {
   asChild,
   attrsOf,
+  condition,
   literal,
   type Node,
   openTag,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -159,7 +161,7 @@ function migrate(root: SgRoot<TSX>): string | null {
         const inner = `<${fieldset}.${part}>${content}</${fieldset}.${part}>`;
         return always || v.is("string") || !content.startsWith("{")
           ? inner
-          : `{${content.slice(1, -1)} && ${inner}}`;
+          : `{${condition(content.slice(1, -1))} && ${inner}}`;
       };
       const head = [
         child("legend", "Legend", true),
@@ -253,6 +255,7 @@ function migrate(root: SgRoot<TSX>): string | null {
       ? "import type"
       : "import";
     const moved: string[] = [];
+    const values: string[] = [];
     for (const spec of named.findAll({ rule: { kind: "import_specifier" } })) {
       const name = spec.field("name")?.text() ?? "";
       const alias = spec.field("alias")?.text() ?? name;
@@ -271,13 +274,9 @@ function migrate(root: SgRoot<TSX>): string | null {
         ["Radio", radio],
       ])
         if (used.has(name) && !sd3.has(name))
-          moved.unshift(localName === name ? name : `${name} as ${localName}`);
-    if (moved.length)
-      edits.push(
-        statement.replace(
-          `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
-        ),
-      );
+          values.unshift(localName === name ? name : `${name} as ${localName}`);
+    if (values.length || moved.length)
+      edits.push(statement.replace(sd3Import(keyword, quote, values, moved)));
     else {
       const { start, end } = statement.range();
       edits.push({

@@ -32,14 +32,15 @@ const PACKAGES: Record<string, string[]> = {
  */
 const SHARED = new Set(["core", "input"]);
 
-/** The nearest folder above `file` with a `package.json`, the project to search. */
-function projectOf(file: string): string {
-  let dir = file.slice(0, file.lastIndexOf("/")) || ".";
-  while (dir.includes("/") && !readdirSync(dir).includes("package.json"))
+/** The nearest folder above `file` with a `package.json`, the project to search, or null if there is none. */
+function projectOf(file: string): string | null {
+  let dir = file.includes("/") ? file.slice(0, file.lastIndexOf("/")) : ".";
+  for (;;) {
+    if (readdirSync(dir || "/").includes("package.json")) return dir || "/";
+    if (!dir.includes("/")) return null;
     dir = dir.slice(0, dir.lastIndexOf("/"));
-  return dir || "/";
+  }
 }
-
 // ponytail: scans the project once per package and run, a cache is enough for one workflow step.
 const stillImported = new Map<string, boolean>();
 const isImported = (file: string, name: string) => {
@@ -52,6 +53,8 @@ const isImported = (file: string, name: string) => {
 };
 const searchImports = (file: string, name: string) => {
   const dir = projectOf(file);
+  // No project to search: keep the stylesheet rather than scan the whole disk.
+  if (dir === null) return true;
   const key = `${dir}:${name}`;
   if (!stillImported.has(key))
     stillImported.set(

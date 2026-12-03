@@ -6,6 +6,7 @@ import {
   openTag,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -207,17 +208,11 @@ function migrate(root: SgRoot<TSX>): string | null {
 
   // Imports: `Select` (and `Field`) from SD3, `SelectProps` too.
   imports.forEach(({ statement, keyword, quote, specs }, i) => {
-    const names = [
-      ...specs,
-      ...(i === 0 && state.needField && !sd3.has("Field")
+    const fieldName =
+      i === 0 && state.needField && !sd3.has("Field")
         ? [field === "Field" ? "Field" : `Field as ${field}`]
-        : []),
-    ];
-    edits.push(
-      statement.replace(
-        `${keyword} { ${names.join(", ")} } from ${quote}${TO}${quote};`,
-      ),
-    );
+        : [];
+    edits.push(statement.replace(sd3Import(keyword, quote, fieldName, specs)));
   });
   if (from)
     warnOtherUses(

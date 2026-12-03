@@ -1,4 +1,4 @@
-import { Select, type SelectProps, Field } from "@sikt/sd3-design-system";
+import { Field, Select, type SelectProps } from "@sikt/sd3-design-system";
 
 export const A = ({ options, onChange }: Pick<SelectProps, "options" | "onChange">) => (
   <>

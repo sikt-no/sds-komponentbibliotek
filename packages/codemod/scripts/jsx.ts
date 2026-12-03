@@ -4,9 +4,37 @@ import { location, warn } from "./shared.ts";
 
 /** Helpers shared by the component codemods. */
 
+/** `async ` when `fn` is an async function, for rebuilding it. */
+export const asyncOf = (fn: Node) =>
+  /^async\b/.test(fn.text()) ? "async " : "";
+
+/** `expr` as the left side of `expr && <X />`: in parentheses unless it's a plain name or property chain. */
+export const condition = (expr: string) =>
+  /^[\w$]+(\??\.[\w$]+)*$/.test(expr.trim()) ? expr.trim() : `(${expr.trim()})`;
+
 export type Node = SgNode<TSX>;
 
 export const TO = "@sikt/sd3-design-system";
+
+/**
+ * The SD3 import replacing an SDS one: `values` are components, `types` the specifiers moved as they were.
+ * Components can't go in an `import type`, so they get their own `import` then.
+ */
+export function sd3Import(
+  keyword: string,
+  quote: string,
+  values: string[],
+  types: string[],
+): string {
+  const line = (k: string, names: string[]) =>
+    names.length
+      ? `${k} { ${names.join(", ")} } from ${quote}${TO}${quote};`
+      : "";
+  if (keyword === "import") return line("import", [...values, ...types]);
+  return [line("import", values), line(keyword, types)]
+    .filter(Boolean)
+    .join("\n");
+}
 
 export interface Attr {
   node: Node;

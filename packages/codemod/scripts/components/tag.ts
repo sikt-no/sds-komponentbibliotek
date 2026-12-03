@@ -9,6 +9,7 @@ import {
   quoteAttr,
   removeStylesheetImports,
   tagsNamed,
+  sd3Import,
   TO,
   warnOtherUses,
 } from "../jsx.ts";
@@ -226,10 +227,9 @@ function migrate(root: SgRoot<TSX>): string | null {
         return !(n in TYPES) && (!components.has(local) || left.has(local));
       })
       .map((spec) => spec.text());
-    const moved = [...sd3Names, ...specs];
     const lines = [
-      moved.length &&
-        `${keyword} { ${moved.join(", ")} } from ${quote}${TO}${quote};`,
+      (sd3Names.length || specs.length) &&
+        sd3Import(keyword, quote, sd3Names, specs),
       kept.length &&
         `${keyword} { ${kept.join(", ")} } from ${quote}${FROM}${quote};`,
     ].filter(Boolean);

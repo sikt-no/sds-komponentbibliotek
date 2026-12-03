@@ -1,5 +1,5 @@
 import type { Attr, Node } from "../jsx.ts";
-import { asChild } from "../jsx.ts";
+import { asChild, asyncOf, condition } from "../jsx.ts";
 
 /** Helpers for SDS form components whose label, help and error text move to an SD3 `Field`. */
 
@@ -24,7 +24,7 @@ export function fieldChildren(byName: Map<string | null, Attr>, field: string) {
     const inner = `<${field}.${part}>${content}</${field}.${part}>`;
     return always || v.is("string") || !content.startsWith("{")
       ? inner
-      : `{${content.slice(1, -1)} && ${inner}}`;
+      : `{${condition(content.slice(1, -1))} && ${inner}}`;
   };
   return {
     label: child("label", "Label", true),
@@ -63,7 +63,7 @@ export function nativeOnChange(
     const block = body.is("statement_block")
       ? `{ ${declare} ${body.text().slice(1).trim()}`
       : `{ ${declare} return ${body.text()}; }`;
-    return `onChange={(${event.text()}) => ${block}}`;
+    return `onChange={${asyncOf(handler)}(${event.text()}) => ${block}}`;
   }
   const call =
     handler.is("identifier") || handler.is("member_expression")

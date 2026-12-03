@@ -12,7 +12,7 @@ export const A = ({ error, set, kind }: { error?: string; set: (v: string) => vo
     <Field><Field.Label>Generic</Field.Label><Input type="date" /></Field>
     <Field><Field.Label>Plain</Field.Label><Input /></Field>
     <Field><Field.Label>Kind</Field.Label><Input type={kind} /></Field>
-    <SearchField><input type="search" aria-labelledby="s" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField>
-    <Field id="search-15"><Field.Label>Search</Field.Label><SearchField><input type="search" id="search-15" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField></Field>
+    <SearchField onSubmit={(event) => event.preventDefault()}><input type="search" aria-labelledby="s" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField>
+    <Field id="search-15"><Field.Label>Search</Field.Label><SearchField onSubmit={(event) => event.preventDefault()}><input type="search" id="search-15" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField></Field>
   </>
 );
