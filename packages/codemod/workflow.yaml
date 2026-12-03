@@ -13,7 +13,7 @@ params:
       default: keep
     component:
       name: Component
-      description: "Which component the components job migrates: all, button, notification or typography"
+      description: "Which component the components job migrates: all, button, notification, typography or list"
       type: string
       default: all
 nodes:
@@ -199,6 +199,13 @@ nodes:
         if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "typography")
         js-ast-grep:
           js_file: scripts/components/typography.ts
+          language: tsx
+          include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
+          exclude: ["**/node_modules/**", "**/dist/**"]
+      - name: List (JS/TS)
+        if: (params.job == "all" || params.job == "components") && (params.component == "all" || params.component == "list")
+        js-ast-grep:
+          js_file: scripts/components/list.ts
           language: tsx
           include: ["**/*.{js,jsx,mjs,cjs,ts,tsx}"]
           exclude: ["**/node_modules/**", "**/dist/**"]
