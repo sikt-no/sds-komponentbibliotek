@@ -53,7 +53,6 @@ Copy the shape, don't re-derive it.
 | Jest ordering (a11y → api, dimensions grouped)                            | `Badge/src/Badge.test.tsx`                                                                                                                                  |
 | Playwright slice pattern                                                  | `Button/playwright/Button.spec.ts`                                                                                                                          |
 | Code Connect 2.0 (`selectedInstance`, `renderProp`)                       | `Button/figma/Button.figma.ts`, `StatusMessage/figma/StatusMessage.figma.ts`                                                                                |
-| Astro `.mdx` docs (bokmål)                                                | `StatusMessage/astro/status-message.mdx`                                                                                                                    |
 | Shared union types (`Variant`, `Size`, `Category`, `State`)               | `packages/design-system/types/index.ts`                                                                                                                     |
 | Shared runtime utilities (child-of-type detection, …)                     | `packages/design-system/utils/` (e.g. `has-child-of-type.ts`)                                                                                               |
 | i18n for user-facing strings (`locale \| labels` prop, nb default)        | `Pagination/src/Pagination.tsx` (`resolveI18n`, `PaginationLocale`, `PaginationI18n`)                                                                       |
@@ -124,7 +123,6 @@ If `--args` fails, ask user to run `!npm run init`. Never scaffold manually.
 Generator output under `packages/design-system/src/<PascalCase>/`:
 
 ```
-astro/<kebab>.mdx
 figma/<PascalCase>.figma.ts
 playwright/<PascalCase>.spec.ts
 src/<PascalCase>.tsx
@@ -243,8 +241,6 @@ Once tsx + CSS are stable, dispatch the four artifacts below as parallel sub-age
 | Storybook stories | `stories/<PascalCase>.stories.tsx` | `.claude/skills/sd3-builder/stories.md`      |
 | Playwright e2e    | `playwright/<PascalCase>.spec.ts`  | `.claude/skills/sd3-builder/playwright.md`   |
 | Code Connect 2.0  | `figma/<PascalCase>.figma.ts`      | `.claude/skills/sd3-builder/code-connect.md` |
-
-**`astro/<kebab>.mdx` is left empty for now** — populated by a separate pass. Don't touch it here.
 
 Sub-agent prompt shape:
 

@@ -4,7 +4,7 @@ Reference: `packages/design-system/src/StatusMessage/stories/StatusMessage.stori
 
 ## Rules
 
-- **All text is English** — story names, descriptions, `args` strings, `aria-*` values. Norwegian lives in `astro/<kebab>.mdx`.
+- **All text is English** — story names, descriptions, `args` strings, `aria-*` values.
 - Title `SD3/<Display Name With Spaces>` (e.g. `SD3/Status Message`). File stays PascalCase. Renaming after ship breaks Playwright story-ID refs.
 - `parameters.docs.description.component` — one sentence what + one sentence when.
 - `argTypes` — only override what `react-docgen-typescript` can't infer (e.g. `children: { control: { type: "text" }, table: { type: { summary: "ReactNode" } } }`).

@@ -21,7 +21,7 @@ Scan JSDoc, CSS comments, and Storybook `description.component` / `description.s
 - **"Reach for it when X; for Y, use Z."** Any variant of this construction.
 - **"Replaces X."** Story descriptions must not name the legacy `@sikt/sds-*` package they replace.
 - **Meta demo text.** Prose about the demo itself ("This story shows…") rather than the component.
-- **Norwegian in Storybook descriptions.** Both `description.component` and `description.story` are English; Norwegian bokmål stays in `astro/*.mdx`.
+- **Norwegian in Storybook descriptions.** Both `description.component` and `description.story` are English.
 - **Multi-paragraph JSDoc.** One short line per prop. Multi-paragraph is drift.
 
 ## Storybook conventions
@@ -92,6 +92,5 @@ Applies to `src/<PascalCase>.tsx`, any colocated hook/helper, **and** `stories/<
 ## Documentation hygiene
 
 - **No per-component `README.md`, `stories/Readme.mdx`, `stories/Changelog.mdx`, or `CHANGELOG.md`.** The shared package owns one changelog.
-- **`astro/<kebab>.mdx` filled** (not the empty stub) if present, in Norwegian bokmål.
 
 Report in the shape from `REPORT.md`.
