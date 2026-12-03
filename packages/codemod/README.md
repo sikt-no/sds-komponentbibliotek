@@ -340,7 +340,28 @@ A `logoLink` that isn't a JSX element and `{...spread}` props are flagged. The `
 - SD3 inputs have no icons: `EmailInput`, `PasswordInput` and `TelInput` lose theirs, and an `icon` prop is dropped with a warning.
 - SDS `NumberInput` lost focus on mouse wheel, so scrolling didn't change the value. SD3 `Input` doesn't, so check number inputs in scrollable pages.
 
-SDS `Input` and `SearchInput` aren't migrated yet. Their imports and the `@sikt/sds-input` stylesheet stay, and `@sikt/sds-input` stays in `package.json` while they're used. If a file still has SDS `Input`, the SD3 one is imported as `Sd3Input`. `{...spread}` props are flagged.
+`SearchInput` becomes a native `<input type="search">` in an SD3 `SearchField`, with its clear and search buttons:
+
+```tsx
+<SearchInput label="Search" value={q} onChange={(event, value) => setQ(value)}
+  clearActionProps={{ onClick: clear, "aria-label": "Clear" }} actionProps={{ onClick: search, "aria-label": "Search" }} />
+// →
+<Field id="search-6">
+  <Field.Label>Search</Field.Label>
+  <SearchField>
+    <input type="search" id="search-6" value={q} onChange={(event) => { const value = event.target.value; return setQ(value); }} />
+    {q && <Button type="button" size="small" variant="tertiary" theme="neutral" aria-label="Clear" onClick={clear}><Button.Icon><CloseIcon /></Button.Icon></Button>}
+    <SearchField.Divider />
+    <Button type="button" size="small" variant="tertiary" aria-label="Search" onClick={search}><Button.Icon><SearchIcon /></Button.Icon></Button>
+  </SearchField>
+</Field>
+```
+
+- `SearchField` styles a native `<input>`, not SD3 `Input`, so the codemod links it to the `Field` itself: the same `id` on both, and `aria-describedby`, `aria-errormessage` and `aria-invalid` for the help and error text. Without an `id`, it adds `id="search-<line>"` and warns: use `useId()` if the component can render more than once.
+- The clear button is only there when the input has a `value`, as in SDS. `type`, `aria-label` and `onClick` come from `clearActionProps` and `actionProps`, with the SDS defaults `type="button"`, "Tøm søketekst" and "Søk". `CloseIcon` and `SearchIcon` are imported from `@sikt/sds-icons`.
+- SD3 `SearchField` renders a `<form>`. A `SearchInput` inside a `<form>` is flagged, since forms can't be nested.
+
+SDS `Input` isn't migrated yet. Its import and the `@sikt/sds-input` stylesheet stay, and `@sikt/sds-input` stays in `package.json` while it's used. If a file still has SDS `Input`, the SD3 one is imported as `Sd3Input`. `{...spread}` props are flagged.
 
 #### List (`@sikt/sds-list`)
 

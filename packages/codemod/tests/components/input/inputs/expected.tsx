@@ -1,5 +1,6 @@
-import { Input as Sd3Input, Field } from "@sikt/sd3-design-system";
-import { Input, SearchInput } from "@sikt/sds-input";
+import { SearchField, Input as Sd3Input, Field, Button } from "@sikt/sd3-design-system";
+import { Input } from "@sikt/sds-input";
+import { SearchIcon } from "@sikt/sds-icons";
 
 export const A = ({ error, set }: { error?: string; set: (v: string) => void }) => (
   <>
@@ -10,6 +11,6 @@ export const A = ({ error, set }: { error?: string; set: (v: string) => void }) 
     <Sd3Input type="tel" aria-labelledby="phone" />
     <Field><Field.Label>Url</Field.Label><Sd3Input type="url" /></Field>
     <Input label="Generic" type="date" />
-    <SearchInput label="Search" />
+    <Field id="search-12"><Field.Label>Search</Field.Label><SearchField><input type="search" id="search-12" /><SearchField.Divider /><Button type="button" size="small" variant="tertiary" aria-label="Søk"><Button.Icon><SearchIcon /></Button.Icon></Button></SearchField></Field>
   </>
 );
