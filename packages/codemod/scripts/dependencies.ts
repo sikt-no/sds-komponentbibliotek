@@ -21,6 +21,7 @@ export const PACKAGES = {
       "@sikt/sds-core",
       "@sikt/sds-details",
       "@sikt/sds-footer",
+      "@sikt/sds-form",
       "@sikt/sds-header",
       "@sikt/sds-input",
       "@sikt/sds-list",
