@@ -20,6 +20,7 @@
     - [Notification (`@sikt/sds-notification`)](#notification-siktsds-notification)
     - [Typography (`@sikt/sds-core`)](#typography-siktsds-core)
     - [List (`@sikt/sds-list`)](#list-siktsds-list)
+    - [Message (`@sikt/sds-message`)](#message-siktsds-message)
 - [Contribute](#contribute)
 
 </details>
@@ -42,7 +43,7 @@ Read the `[sd3-codemod]` warnings in the output. Each one points to a `file:line
 Add them after `-w node_modules/@sikt/sd3-codemod`:
 
 - `--param job=<name>`: run only one job: `tokens`, `classes`, `icons`, `logo` or `components`. Default `all`. See [Jobs](#jobs).
-- `--param component=<name>`: let the `components` job migrate only one component: `button`, `notification`, `typography` or `list`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
+- `--param component=<name>`: let the `components` job migrate only one component: `button`, `notification`, `typography`, `list` or `message`. Default `all`, which also warns about the components that need manual migration. Stylesheet imports are only removed for that component, and `package.json` keeps the SDS packages that are still in use. See [`components`](#components).
 - `--param unmapped=value`: let the `tokens` job replace tokens that have no SD3 equivalent with their SDS value. Default `keep`, which leaves them and warns. See [Tokens without an SD3 equivalent](#tokens-without-an-sd3-equivalent).
 - `--target <path>`: migrate only part of the project. Default is the current directory.
 - `--dry-run`: show which files would change without writing them. The `package.json` step can't see what the jobs would have migrated, see [`package.json`](#packagejson).
@@ -82,12 +83,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                          | Adds                      |
-| ------------ | -------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                               | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                 | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core`, `@sikt/sds-list` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                               | Adds                      |
+| ------------ | ----------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                    | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                     | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                      | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-notification`, `@sikt/sds-core`, `@sikt/sds-list`, `@sikt/sds-message` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -271,6 +272,28 @@ The SDS list components become subcomponents of SD3 `List`, with the same props.
 | `DescriptionTermProps`, `DescriptionDetailsProps` | `DescriptionProps`, imported under the SDS name |
 
 `ListProps` stays on `@sikt/sds-list` and is flagged: use `UnorderedListProps`, `OrderedListProps` or `DescriptionProps`. The `@sikt/sds-list` stylesheet import is removed.
+
+#### Message (`@sikt/sds-message`)
+
+| SDS                                                  | SD3                                                                                                                |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `<ApplicationStatus variant callToAction>…</…>`      | `<ApplicationStatus variant><ApplicationStatus.Message>…</…><ApplicationStatus.Description>{callToAction}</…></…>` |
+| `<Alert variant callToAction>…</…>`                  | `<StatusMessage role="alert" variant>…</StatusMessage>`                                                            |
+| `<ErrorSummary>…</…>`                                | `<StatusMessage aria-live="polite" tabIndex={-1} variant="critical">…</StatusMessage>`                             |
+| `<GuidePanel variant callToAction>…</…>`             | `<StatusMessage variant>…</StatusMessage>`                                                                         |
+| `ApplicationStatusProps`                             | `ApplicationStatusProps`                                                                                           |
+| `AlertProps`, `ErrorSummaryProps`, `GuidePanelProps` | `StatusMessageProps`, imported under the SDS name                                                                  |
+
+- The children of a `StatusMessage` go in `StatusMessage.Description` (a `<p>`) when they're text, `{expressions}` or inline elements such as `<a>`, `<strong>` and `<Link>`, and in `StatusMessage.Body` (a `<div>`) otherwise. `callToAction` goes in `StatusMessage.Body` after them.
+- The attributes SDS set by default (`role="alert"` on Alert, `aria-live` and `tabIndex` on ErrorSummary) are added unless the element sets them itself. SD3 `StatusMessage` sets no `role`.
+
+Flagged for manual migration:
+
+- `MessageButton` and `MessageButtonLink`, which stay on `@sikt/sds-message`: use SD3 `Button`.
+- Elements whose only child is an `{expression}`, such as `<Alert>{error}</Alert>`. SDS rendered nothing when it was empty, SD3 always renders, so render it conditionally.
+- `{...spread}` props, which may set `callToAction`.
+
+The `@sikt/sds-message` stylesheet import is removed.
 
 ## Contribute
 

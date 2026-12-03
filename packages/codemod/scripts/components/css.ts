@@ -7,6 +7,7 @@ const PACKAGES: Record<string, string[]> = {
   notification: ["notification"],
   typography: ["core"],
   list: ["list"],
+  message: ["message"],
 };
 
 /**
@@ -20,6 +21,7 @@ const codemod: Codemod<TypesMap> = (root, options) => {
     "notification",
     "core",
     "list",
+    "message",
   ];
   const stylesheets = packages.filter((name) => name !== "core");
   const text = root.root().text();
