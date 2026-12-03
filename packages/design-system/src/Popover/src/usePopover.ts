@@ -109,6 +109,7 @@ export const usePopover = (
       } else if (e.newState === "closed") {
         cleanup?.();
         cleanup = undefined;
+        el.removeAttribute("data-placement");
       }
     };
 

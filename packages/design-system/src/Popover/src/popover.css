@@ -6,11 +6,12 @@
     --popover-background: var(--sd3-color-surface-default-1);
     --popover-border-color: var(--sd3-color-border-subtle);
     --popover-max-inline-size: 18.75rem;
+    --popover-padding: var(--sd3-space-component-400);
 
     position: fixed;
     inset: 0 auto auto 0;
     margin: 0;
-    padding: var(--sd3-space-component-400);
+    padding: var(--popover-padding);
     border: var(--popover-border-width) solid var(--popover-border-color);
     border-radius: var(--popover-border-radius);
     background: var(--popover-background);
@@ -18,6 +19,10 @@
     overflow: visible;
     box-sizing: border-box;
     max-inline-size: var(--popover-max-inline-size);
+
+    &:not([data-placement]) {
+      visibility: hidden;
+    }
 
     &::before {
       content: "";
