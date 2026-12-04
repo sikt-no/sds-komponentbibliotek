@@ -17,7 +17,13 @@ import { location, warn } from "../shared.ts";
 
 const FROM = "@sikt/sds-button";
 /** Exports that move to SD3. `ButtonGroup` becomes `Button.Group`. */
-const MOVED = new Set(["Button", "ButtonGroup", "ButtonLink", "ButtonProps"]);
+const MOVED = new Set([
+  "Button",
+  "ButtonGroup",
+  "ButtonLink",
+  "ButtonProps",
+  "ButtonLinkProps",
+]);
 /** Exports replaced by `Button`, not imported themselves. */
 const REPLACED = new Set(["ButtonGroup", "ButtonLink"]);
 
@@ -80,7 +86,15 @@ function migrate(root: SgRoot<TSX>): string | null {
       const name = spec.field("name")?.text() ?? "";
       const alias = spec.field("alias")?.text();
       local.set(name, alias ?? name);
-      if (MOVED.has(name)) {
+      if (name === "ButtonLinkProps") {
+        // SD3 `<Button asChild>` takes the link as its child, its props are `ButtonProps`.
+        const type = /^type\s/.test(spec.text()) ? "type " : "";
+        entry.moved.push(`${type}ButtonProps as ${alias ?? name}`);
+        warn(
+          where(spec),
+          `\`ButtonLinkProps\` is now SD3 \`ButtonProps\`, which has no \`href\` or other anchor props, check its uses`,
+        );
+      } else if (MOVED.has(name)) {
         if (!REPLACED.has(name)) entry.moved.push(spec.text());
       } else {
         entry.kept.push(spec.text());
@@ -127,6 +141,13 @@ function migrate(root: SgRoot<TSX>): string | null {
     const attrs = attrsOf(tag);
     const byName = new Map(attrs.map((a) => [a.name, a]));
     if (byName.has(null)) {
+      // The SDS name is no longer imported: rename the tag, leave the props alone.
+      const to = isGroup ? `${button}.Group` : isLink ? button : null;
+      const tagName = tag.field("name");
+      if (to && tagName) {
+        edits.push(tagName.replace(to));
+        if (closing) edits.push(closing.replace(`</${to}>`));
+      }
       warn(
         where(tag),
         `\`<${name} {...spread}>\` may set SDS props, migrate manually`,

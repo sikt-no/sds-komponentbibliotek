@@ -104,10 +104,7 @@ function migrate(root: SgRoot<TSX>): string | null {
           "`ScreenReaderOnlyProps` has no SD3 equivalent, use `HTMLAttributes<HTMLSpanElement>`",
         );
       if (UNMIGRATED.has(name))
-        warn(
-          where(spec),
-          `\`${name}\` has no SD3 equivalent, migrate manually`,
-        );
+        warn(where(spec), `\`${name}\` has no SD3 migration yet`);
       if (CHANGED.has(name))
         warn(
           where(spec),
@@ -121,10 +118,7 @@ function migrate(root: SgRoot<TSX>): string | null {
   const figure = local.get("Figure");
   if (figure)
     for (const tag of tagsNamed(root, figure))
-      warn(
-        where(tag),
-        `\`<${figure}>\` has no SD3 equivalent, migrate manually`,
-      );
+      warn(where(tag), `\`<${figure}>\` has no SD3 migration yet`);
 
   // SD3 names this file needs but didn't import: `Label`, `Span`, `HeadingN` for `<Heading level>`.
   const taken = new Set(
@@ -141,7 +135,7 @@ function migrate(root: SgRoot<TSX>): string | null {
     return needed.get(name) ?? name;
   };
   // An object, so TypeScript sees the updates from the closures below.
-  const state = { keep: new Set<string>() };
+  const state = { keep: new Set<string>(), createElement: false };
 
   for (const tag of rootNode.findAll({
     rule: {
@@ -200,7 +194,14 @@ function migrate(root: SgRoot<TSX>): string | null {
     };
 
     if (exported === "Heading" || HEADINGS.includes(exported)) {
-      const changing = dynamic(["level", "variant", "size"]);
+      const changing = dynamic(["variant", "size"]);
+      // `level={expr}` → `<Heading1 asChild>{createElement(`h${expr}`, …)}</Heading1>`
+      const levelExpr =
+        exported === "Heading" ? dynamic(["level"])?.value : undefined;
+      const tagExpr = levelExpr
+        ?.children()
+        .find((c) => c.isNamed())
+        ?.text();
       if (changing) {
         skip(
           changing.node,
@@ -209,7 +210,8 @@ function migrate(root: SgRoot<TSX>): string | null {
         continue;
       }
       let to = name;
-      if (exported === "Heading") {
+      if (tagExpr) to = need("Heading1");
+      else if (exported === "Heading") {
         const level = value("level");
         if (!level || !/^[1-6]$/.test(level)) {
           skip(tag, "`<Heading>` without a `level` of 1–6, migrate manually");
@@ -223,17 +225,25 @@ function migrate(root: SgRoot<TSX>): string | null {
         skip(tag, `unknown heading size \`${size}\`, migrate manually`);
         continue;
       }
-      write(to, [
-        // SDS defaulted to `editorial`, SD3 to `application`.
-        ...(byName.has("variant") ? [] : ['variant="editorial"']),
-        ...attrs
-          .filter((a) => a.name !== "level")
-          .map((a) =>
-            a.name === "size" && sd3Size
-              ? quoteAttr("size", sd3Size)
-              : a.node.text(),
-          ),
-      ]);
+      const element = tagExpr ? "createElement(`h${" + tagExpr + "}`" : "";
+      if (element) state.createElement = true;
+      write(
+        to,
+        [
+          ...(element ? ["asChild"] : []),
+          // SDS defaulted to `editorial`, SD3 to `application`.
+          ...(byName.has("variant") ? [] : ['variant="editorial"']),
+          ...attrs
+            .filter((a) => a.name !== "level")
+            .map((a) =>
+              a.name === "size" && sd3Size
+                ? quoteAttr("size", sd3Size)
+                : a.node.text(),
+            ),
+        ],
+        element && (selfClosing ? `{${element})}` : `{${element}, null, <>`),
+        element && (selfClosing ? "" : "</>)}"),
+      );
       continue;
     }
 
@@ -379,6 +389,35 @@ function migrate(root: SgRoot<TSX>): string | null {
     );
   }
 
+  // `createElement` for headings with a dynamic level: add it to the `react` import, or import it.
+  let reactImport = "";
+  if (state.createElement) {
+    const react = rootNode.find({
+      rule: {
+        kind: "named_imports",
+        inside: {
+          kind: "import_statement",
+          has: { field: "source", regex: "^.react.$" },
+          stopBy: "end",
+        },
+      },
+    });
+    const specs = react?.findAll({ rule: { kind: "import_specifier" } });
+    if (!react || !specs?.length)
+      reactImport = `import { createElement } from ${imports[0]?.quote ?? '"'}react${imports[0]?.quote ?? '"'};`;
+    else if (
+      !specs.some((sp) => sp.field("name")?.text() === "createElement")
+    ) {
+      const last = specs[specs.length - 1];
+      const end = last.range().end.index;
+      edits.push({
+        startPos: end,
+        endPos: end,
+        insertedText: ", createElement",
+      });
+    }
+  }
+
   imports.forEach(({ statement, keyword, quote, moved, kept }, i) => {
     const add =
       i === 0 && keyword === "import"
@@ -395,6 +434,7 @@ function migrate(root: SgRoot<TSX>): string | null {
           ]
         : kept;
     const lines = [
+      i === 0 && reactImport,
       (moved.length || add.length) &&
         `${keyword} { ${[...moved, ...add].join(", ")} } from ${quote}${TO}${quote};`,
       keptAll.length &&

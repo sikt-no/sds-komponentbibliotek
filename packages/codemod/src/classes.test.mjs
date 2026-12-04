@@ -8,7 +8,7 @@ test("sdsClasses flags class names, not tokens or packages", () => {
   assert.deepEqual(names(".sds-button {"), ["sds-button"]);
   assert.deepEqual(names(".sds-card__title"), ["sds-card__title"]);
   assert.deepEqual(names('class="a sds-button"'), ["sds-button"]);
-  assert.deepEqual(names('clsx("sds-icon")'), ["sds-icon"]);
+  assert.deepEqual(names('clsx("sds-icon sds-icon--spinner")'), []);
   assert.deepEqual(names('querySelector(".sds-figure")'), ["sds-figure"]);
   assert.deepEqual(names("var(--sds-color-x)"), []);
   assert.deepEqual(names('import "@sikt/sds-button"'), []);

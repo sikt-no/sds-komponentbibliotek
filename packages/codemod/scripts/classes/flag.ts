@@ -1,9 +1,9 @@
 import type { Codemod, TypesMap } from "codemod:ast-grep";
 import { lineAt, warn } from "../shared.ts";
 
-/** `sds-*` class names. Skips `--sds-*` tokens and `@sikt/sds-*` package paths. */
+/** `sds-*` class names. Skips `--sds-*` tokens, `@sikt/sds-*` package paths and `@sikt/sds-icons` classes (`sds-icon*`). */
 export const sdsClasses = (text: string) =>
-  [...text.matchAll(/(?<![\w/@-])sds-[a-z0-9_-]+/g)].map((m) => ({
+  [...text.matchAll(/(?<![\w/@-])sds-(?!icon)[a-z0-9_-]+/g)].map((m) => ({
     name: m[0],
     index: m.index,
   }));

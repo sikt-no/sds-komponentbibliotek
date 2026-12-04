@@ -189,7 +189,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each import from a migrated SDS package there (see the list below) so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no codemod yet. The job warns about every import or path of their packages in JS/TS, CSS and markup files, so you can migrate them manually: Breadcrumbs, Combobox, Dialog, FilterList, InputDatepicker, InputDaterangepicker, InputFile, Popover, ProgressIndicator, Section and Table. Their packages are left in `package.json`.
+These SDS components have no SD3 migration yet: Breadcrumbs, Combobox, FilterList, Section and Table. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 
@@ -224,9 +224,11 @@ Several components change their API, not just their name, so each one needs a re
 You get a warning, and the element is left as is, for:
 
 - `ButtonLink` with both `asChild` and `icon`. Put `<Button.Icon>` inside the child element.
-- Dynamic `variant`, `size`, `iconVariant` and `orientation` values, and `{...spread}` props.
+- Dynamic `variant`, `size`, `iconVariant` and `orientation` values, and `{...spread}` props. A `ButtonLink` or `ButtonGroup` with `{...spread}` is renamed to `Button` or `Button.Group`, its props are left as they are.
 - Icon-only buttons without text children or `aria-label`.
-- Other type imports such as `ButtonGroupProps` and `ButtonLinkProps`, and `ButtonGroup` used outside JSX.
+- Other type imports such as `ButtonGroupProps`, and `ButtonGroup` used outside JSX.
+
+`ButtonLinkProps` becomes SD3 `ButtonProps` under the same name, with a warning: SD3 `ButtonProps` has no `href` or other anchor props.
 
 #### Card (`@sikt/sds-card`)
 
@@ -623,23 +625,24 @@ The `@sikt/sds-tag` stylesheet import is removed.
 
 #### Typography (`@sikt/sds-core`)
 
-| SDS                                               | SD3                                                                                       |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Heading1`…`Heading6`                             | the same names                                                                            |
-| `<Heading level="2">`                             | `<Heading2>`                                                                              |
-| Heading without `variant`                         | `variant="editorial"` (SD3 default is `application`)                                      |
-| Heading `size="s"`, `"m"`, `"l"`                  | `size="sm"`, `"md"`, `"lg"`. `xxs`, `xs`, `xl` and `xxl` stay                             |
-| `Link` `isExternal`, `asChild`                    | the same                                                                                  |
-| Link `noIcon`                                     | `hideIcon`                                                                                |
-| Link `icon={X}`, `iconVariant="left"`             | `<Link.Icon>X</Link.Icon>` after, or before, the children                                 |
-| `Paragraph`, `size="s"`, `"l"`, `"default"`       | `Paragraph`, `size="sm"`, `"lg"`, removed                                                 |
-| `<Paragraph variant="label">`, `size="l"`         | `<Label asChild><p>…</p></Label>`, `size="lg"`                                            |
-| `<Paragraph variant="overline">`                  | `<Span asChild variant="overline"><p>…</p></Span>`                                        |
-| Paragraph `as="span"`                             | `asChild` with that element as the child: `<Paragraph asChild><span>…</span></Paragraph>` |
-| Paragraph `color="primary"`                       | removed                                                                                   |
-| `<ScreenReaderOnly>`                              | `<span className="sd3-visually-hidden">`, other props kept                                |
-| ScreenReaderOnly `isFocusable`, `isFocusable={x}` | `data-focusable`, `data-focusable={x ? "" : undefined}`                                   |
-| ScreenReaderOnly `className="x"`, `className={x}` | `className="sd3-visually-hidden x"`, ``className={`sd3-visually-hidden ${x ?? ""}`}``     |
+| SDS                                               | SD3                                                                                                            |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Heading1`…`Heading6`                             | the same names                                                                                                 |
+| `<Heading level="2">`                             | `<Heading2>`                                                                                                   |
+| `<Heading level={x}>`                             | ``<Heading1 asChild>{createElement(`h${x}`, null, <>…</>)}</Heading1>``, `createElement` imported from `react` |
+| Heading without `variant`                         | `variant="editorial"` (SD3 default is `application`)                                                           |
+| Heading `size="s"`, `"m"`, `"l"`                  | `size="sm"`, `"md"`, `"lg"`. `xxs`, `xs`, `xl` and `xxl` stay                                                  |
+| `Link` `isExternal`, `asChild`                    | the same                                                                                                       |
+| Link `noIcon`                                     | `hideIcon`                                                                                                     |
+| Link `icon={X}`, `iconVariant="left"`             | `<Link.Icon>X</Link.Icon>` after, or before, the children                                                      |
+| `Paragraph`, `size="s"`, `"l"`, `"default"`       | `Paragraph`, `size="sm"`, `"lg"`, removed                                                                      |
+| `<Paragraph variant="label">`, `size="l"`         | `<Label asChild><p>…</p></Label>`, `size="lg"`                                                                 |
+| `<Paragraph variant="overline">`                  | `<Span asChild variant="overline"><p>…</p></Span>`                                                             |
+| Paragraph `as="span"`                             | `asChild` with that element as the child: `<Paragraph asChild><span>…</span></Paragraph>`                      |
+| Paragraph `color="primary"`                       | removed                                                                                                        |
+| `<ScreenReaderOnly>`                              | `<span className="sd3-visually-hidden">`, other props kept                                                     |
+| ScreenReaderOnly `isFocusable`, `isFocusable={x}` | `data-focusable`, `data-focusable={x ? "" : undefined}`                                                        |
+| ScreenReaderOnly `className="x"`, `className={x}` | `className="sd3-visually-hidden x"`, ``className={`sd3-visually-hidden ${x ?? ""}`}``                          |
 
 Label and overline paragraphs keep SDS' element (`<p>` or `as`) with `asChild`, because SD3's `Label` renders a `<label>` and `Span` a `<span>`. When the file already imports a `Label` or `Span` from elsewhere, SD3's is imported as `Sd3Label` or `Sd3Span`.
 
@@ -647,10 +650,10 @@ You get a warning, and the element is left as is, for:
 
 - `isNavigation` on Link, and `icon` together with `asChild`.
 - `modifier` and a `color` other than `primary` on Paragraph.
-- A dynamic `level`, `variant`, `size`, `iconVariant` or `color`, and `{...spread}` props.
+- A dynamic `variant`, `size`, `iconVariant` or `color`, and `{...spread}` props.
 - `ParagraphProps`, `LabelProps`, `BodyProps` and `OverlineProps`, whose SD3 namesakes have a different API.
 - `ScreenReaderOnlyProps`, which has no SD3 equivalent: use `HTMLAttributes<HTMLSpanElement>`.
-- `Figure` and `FigureProps`, which have no SD3 equivalent. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
+- `Figure` and `FigureProps`, which have no SD3 migration yet. They stay on `@sikt/sds-core`, and every `<Figure>` is flagged.
 
 `@sikt/sds-core`'s stylesheet import is removed once no file in the project imports a component from `@sikt/sds-core`, such as `Figure`.
 

@@ -3,7 +3,10 @@ import type TSX from "codemod:ast-grep/langs/tsx";
 import { location, warn } from "../shared.ts";
 import { leafEdits, map, values } from "./shared.ts";
 
-const SDS_MODULE = { kind: "string", regex: "^.@sikt/sds-tokens.$" } as const;
+const SDS_MODULE = {
+  kind: "string",
+  regex: String.raw`^.@sikt/sds-tokens(/dist/js/tokens(\.m?js)?)?.$`,
+} as const;
 
 /** ["space", "component", "600"] → `.space.component["600"]` */
 const toAccess = (sd3Path: string) =>
