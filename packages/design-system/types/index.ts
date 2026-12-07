@@ -33,6 +33,9 @@ export type State = "default" | "disabled" | "busy";
 /** @default "main" */
 export type ThemeButton = "main" | "neutral" | "critical";
 
+/** @default "left" */
+export type TextAlign = "left" | "center" | "right";
+
 /**
  * Requires exactly one of `aria-label` or `aria-labelledby`. Intersect into a
  * component's props to force consumers to supply an accessible name at compile
