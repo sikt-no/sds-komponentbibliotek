@@ -122,7 +122,7 @@
     "rimraf": "^6.1.4",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
-    "syncpack": "^15.3.4",
+    "syncpack": "^15.3.5",
     "tsdown": "^0.23.7",
     "turbo": "^2.11.13",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
