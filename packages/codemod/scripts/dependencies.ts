@@ -31,6 +31,7 @@ export const PACKAGES = {
       "@sikt/sds-pagination",
       "@sikt/sds-radio",
       "@sikt/sds-select",
+      "@sikt/sds-table",
       "@sikt/sds-tabs",
       "@sikt/sds-tag",
       "@sikt/sds-toggle",

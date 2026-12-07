@@ -62,9 +62,12 @@ export function literal(value: Node | null): string | null {
   return inner?.is("string") ? inner.text().slice(1, -1) : null;
 }
 
-/** An attribute value as JSX children: `{<X />}` → `<X />`, `{expr}` → `{expr}`, `"x"` → `x` */
+/** An attribute value as JSX children: `{<X />}` → `<X />`, `{expr}` → `{expr}`, `"x"` → `x`, `"a < b"` → `{"a < b"}` */
 export function asChild(value: Node): string {
-  if (value.is("string")) return value.text().slice(1, -1);
+  if (value.is("string")) {
+    const text = value.text().slice(1, -1);
+    return /[{}<>]/.test(text) ? `{${value.text()}}` : text;
+  }
   const inner = value.is("jsx_expression")
     ? value.children().find((c) => c.isNamed())
     : null;

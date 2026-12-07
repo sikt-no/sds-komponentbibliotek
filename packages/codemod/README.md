@@ -31,6 +31,7 @@
     - [Pagination (`@sikt/sds-pagination`)](#pagination-siktsds-pagination)
     - [Radio (`@sikt/sds-radio`)](#radio-siktsds-radio)
     - [Select (`@sikt/sds-select`)](#select-siktsds-select)
+    - [Table (`@sikt/sds-table`)](#table-siktsds-table)
     - [Tabs (`@sikt/sds-tabs`)](#tabs-siktsds-tabs)
     - [Tag (`@sikt/sds-tag`)](#tag-siktsds-tag)
     - [Toggle (`@sikt/sds-toggle`)](#toggle-siktsds-toggle)
@@ -97,12 +98,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                                                                                                                                                                                                 | Adds                      |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                                      | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                                       | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                                        | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-card`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                                                                                                                                                                                                    | Adds                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                                                         | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                                                          | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                                                           | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-button`, `@sikt/sds-card`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-table`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -189,7 +190,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each import from a migrated SDS package there (see the list below) so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no SD3 migration yet: Breadcrumbs, Combobox, FilterList, Section and Table. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
+These SDS components have no SD3 migration yet: Breadcrumbs, Combobox, FilterList and Section. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 
@@ -531,6 +532,46 @@ SD3 `Select` is a styled native `<select>`. The label, help text and error text 
 - `SelectProps` moves to SD3 with a warning, because SD3 `SelectProps` are the native `<select>` props.
 
 Flagged for manual migration: `size`, which in SD3 is `large`, `medium` or `small`, and `{...spread}` props. The `@sikt/sds-select` stylesheet import is removed.
+
+#### Table (`@sikt/sds-table`)
+
+SDS table parts become SD3 `Table` subcomponents or native elements. If the file already has a `Table` that isn't an SDS one, SD3 `Table` is imported as `Sd3Table`.
+
+```tsx
+<Table caption="People" showCaption>
+  <TableBody>
+    <TableRow>
+      <TableHeader>Bill</TableHeader>
+      <TableCell data-th="Age">37</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+// →
+<Table><Table.Caption variant="under-table">People</Table.Caption>
+  <tbody>
+    <tr>
+      <Table.Header scope="row">Bill</Table.Header>
+      <Table.Cell>37</Table.Cell>
+    </tr>
+  </tbody>
+</Table>
+```
+
+| SDS                                                | SD3                                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------------------- |
+| `<Table caption>`                                  | `<Table>` with `<Table.Caption variant="hidden">` as its first child      |
+| `<Table caption showCaption>`                      | `<Table>` with `<Table.Caption variant="under-table">` as its first child |
+| `TableHead`, `TableBody`, `TableFoot`, `TableRow`  | `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`                                   |
+| `TableHeader`                                      | `Table.Header`, with `scope="row"` in a body or footer row without one    |
+| `TableCell data-th`                                | `Table.Cell`, `data-th` is removed                                        |
+| `TableProps`, `TableHeaderProps`, `TableCellProps` | `TableProps`, `TableHeaderProps`, `TableCellProps`                        |
+
+- SD3 `Table.Header` defaults to `scope="col"`, SDS set no `scope`.
+- SDS wrapped the table in a `<div>` that scrolled horizontally, and showed the rows as cards below 720px. SD3 does neither, so check narrow screens. `className` was on that `<div>`, it's now on the `<table>`, with a warning.
+- A `<Table>` with `{...spread}`, `wrapperProps` or a dynamic `showCaption` is left as it is and flagged.
+- `TableHeadProps`, `TableBodyProps`, `TableFootProps` and `TableRowProps` stay on `@sikt/sds-table` and are flagged: use the native element's props.
+
+The `@sikt/sds-table` stylesheet import is removed.
 
 #### Tabs (`@sikt/sds-tabs`)
 

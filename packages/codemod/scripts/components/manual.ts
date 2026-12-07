@@ -12,7 +12,6 @@ const MANUAL: Record<string, [name: string, noSd3?: true]> = {
   popover: ["Popover"],
   "progress-indicator": ["ProgressIndicator"],
   section: ["Section", true],
-  table: ["Table", true],
 };
 
 /** Warns about every import or path of an SDS component without a codemod. Changes nothing. */
