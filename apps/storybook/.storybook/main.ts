@@ -1,11 +1,11 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { StorybookConfig } from "@storybook/react-vite";
+import { defineMain } from "@storybook/react-vite/node";
 import { Features } from "lightningcss";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const config: StorybookConfig = {
+const config = defineMain({
   framework: "@storybook/react-vite",
   stories: [
     "../stories/**/*.mdx",
@@ -34,6 +34,7 @@ const config: StorybookConfig = {
     },
     "@whitespace/storybook-addon-html",
     "@storybook/addon-mcp",
+    "@storybook-community/storybook-addon-matomo",
   ],
   core: {
     disableTelemetry: true,
@@ -55,6 +56,6 @@ const config: StorybookConfig = {
   features: {
     componentsManifest: true,
   },
-};
+});
 
 export default config;

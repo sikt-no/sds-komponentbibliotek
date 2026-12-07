@@ -11,6 +11,7 @@
     "copy:css:logo": "cpy ../../packages/logo/dist/*.css static/dist/ --flat --rename=logo.css"
   },
   "devDependencies": {
+    "@storybook-community/storybook-addon-matomo": "^3.0.0",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-mcp": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
