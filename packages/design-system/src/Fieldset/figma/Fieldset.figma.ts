@@ -22,7 +22,7 @@ const helper = isLegend ? legend.getString("helper") : "";
 
 const tag =
   isLegend && legend.getBoolean("showTag")
-    ? legend.getSlot("tagStandard")
+    ? (legend.getSlot("tagStandard") ?? legend.getSlot("tagCompact"))
     : undefined;
 
 const content = instance.getSlot("slot");

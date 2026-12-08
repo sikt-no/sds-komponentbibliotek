@@ -1,18 +1,15 @@
-// url=https://www.figma.com/design/0aelUwbn2Ivir3T2JfhdOo/SDS-Komponenter?node-id=26207-2635
+// url=https://www.figma.com/design/0aelUwbn2Ivir3T2JfhdOo/SDS-Komponenter?node-id=35966-2008
 // source=https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/packages/design-system/src/Textarea/index.ts
 // component=Textarea
 import figma from "figma";
 
 const instance = figma.selectedInstance;
 
-/*
-TODO: missing in Figma
 const size = instance.getEnum("size", {
   Large: "large",
   Medium: "medium",
   Small: "small",
 });
-*/
 
 const state = instance.getEnum("state", {
   Default: "default",
@@ -26,23 +23,29 @@ const isDisabled = state === "disabled";
 const isCritical = state === "critical";
 const isReadonly = state === "readonly";
 
-const showLabel = instance.getBoolean("showLabelContainer");
-const label = instance.getString("label");
+const showLabel = instance.getBoolean("showLabel");
+// Label, helper and tag live on the nested "Label" instance
+const labelInstance = instance.findInstance("Label");
+const hasLabel = labelInstance.type === "INSTANCE";
+const label = hasLabel ? labelInstance.getString("label") : "";
 
-const showHelper = instance.getBoolean("showHelper");
-const helper = instance.getString("helper");
+const showHelper = hasLabel && labelInstance.getBoolean("showHelper");
+const helper = hasLabel ? labelInstance.getString("helper") : "";
 
 const showPlaceholder = instance.getBoolean("showPlaceholder");
 const placeholder = instance.getString("placeholder");
 
-const showTag = instance.getBoolean("showTag");
-const tag = instance.getSlot("Tag slot");
+const showTag = hasLabel && labelInstance.getBoolean("showTag");
+const tag = showTag
+  ? (labelInstance.getSlot("tagStandard") ??
+    labelInstance.getSlot("tagCompact"))
+  : undefined;
 
 // TODO: if isCritical get InlineMessage component / labelText
 
 const example = showLabel
   ? figma.code`
-    <Field${isDisabled ? " disabled" : null}${isReadonly ? " readOnly" : null}>
+    <Field size="${size}"${isDisabled ? " disabled" : null}${isReadonly ? " readOnly" : null}>
       <Field.Label>
         ${label}${showTag ? tag : null}
       </Field.Label>${
@@ -53,7 +56,7 @@ const example = showLabel
             </Field.Description>`
           : null
       }
-      <Textarea${showPlaceholder ? figma.code` placeholder="${placeholder}"` : null}${isDisabled ? " disabled" : ""}${isCritical ? " aria-invalid='true'" : ""}${isReadonly ? " readOnly" : ""} />
+      <Textarea size="${size}"${showPlaceholder ? figma.code` placeholder="${placeholder}"` : null}${isDisabled ? " disabled" : ""}${isCritical ? " aria-invalid='true'" : ""}${isReadonly ? " readOnly" : ""} />
       ${
         isCritical
           ? figma.code`<Field.ValidationMessage>
@@ -64,7 +67,7 @@ const example = showLabel
     </Field>
   `
   : figma.code`
-    <Textarea${isDisabled ? " disabled" : ""}${isCritical ? " aria-invalid='true'" : ""}${isReadonly ? " readOnly" : ""} />
+    <Textarea size="${size}"${isDisabled ? " disabled" : ""}${isCritical ? " aria-invalid='true'" : ""}${isReadonly ? " readOnly" : ""} />
   `;
 
 const imports = showLabel

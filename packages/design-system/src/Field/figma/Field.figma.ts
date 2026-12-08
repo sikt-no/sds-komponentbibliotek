@@ -24,7 +24,7 @@ const readOnly = isLegend && legend.getBoolean("showLocked");
 
 const tag =
   isLegend && legend.getBoolean("showTag")
-    ? legend.getSlot("tagStandard")
+    ? (legend.getSlot("tagStandard") ?? legend.getSlot("tagCompact"))
     : undefined;
 
 const content = instance.getSlot("slot");

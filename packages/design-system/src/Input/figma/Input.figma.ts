@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/0aelUwbn2Ivir3T2JfhdOo/SDS-Komponenter?node-id=26132-522
+// url=https://www.figma.com/design/0aelUwbn2Ivir3T2JfhdOo/SDS-Komponenter?node-id=35966-1610
 // source=https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/packages/design-system/src/Input/index.ts
 // component=Input
 import figma from "figma";
@@ -23,19 +23,23 @@ const isDisabled = state === "disabled";
 const isCritical = state === "critical";
 const isReadonly = state === "readonly";
 
-const showLabel = instance.getBoolean("showLabelContainer");
-const label = instance.getString("label");
+const showLabel = instance.getBoolean("showLabel");
 
-const showHelper = instance.getBoolean("showHelper");
-const helper = instance.getString("helper");
+const labelInstance = instance.findInstance("Label");
+const hasLabel = labelInstance.type === "INSTANCE";
+const label = hasLabel ? labelInstance.getString("label") : "";
+
+const showHelper = hasLabel && labelInstance.getBoolean("showHelper");
+const helper = hasLabel ? labelInstance.getString("helper") : "";
 
 const showPlaceholder = instance.getBoolean("showPlaceholder");
 const placeholder = instance.getString("placeholder");
 
-const showTag = instance.getBoolean("showTag");
-const tag = instance.getSlot("Tag slot");
-
-// TODO: if isCritical get InlineMessage component / labelText
+const showTag = hasLabel && labelInstance.getBoolean("showTag");
+const tag = showTag
+  ? (labelInstance.getSlot("tagStandard") ??
+    labelInstance.getSlot("tagCompact"))
+  : undefined;
 
 const example = showLabel
   ? figma.code`

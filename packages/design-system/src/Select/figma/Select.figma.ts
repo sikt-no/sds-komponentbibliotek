@@ -19,10 +19,20 @@ const state = instance.getEnum("state", {
   Critical: "critical",
 });
 
-const showLabel = instance.getBoolean("showLabelContainer");
-const labelText = instance.getString("labelText");
-const showHelper = instance.getBoolean("showHelperText");
-const helperText = instance.getString("helperText");
+const showLabel = instance.getBoolean("showLabel");
+// Label, helper and tag live on the nested "Label" instance
+const labelInstance = instance.findInstance("Label");
+const hasLabel = labelInstance.type === "INSTANCE";
+const labelText = hasLabel ? labelInstance.getString("label") : "";
+
+const showHelper = hasLabel && labelInstance.getBoolean("showHelper");
+const helperText = hasLabel ? labelInstance.getString("helper") : "";
+
+const showTag = hasLabel && labelInstance.getBoolean("showTag");
+const tag = showTag
+  ? (labelInstance.getSlot("tagStandard") ??
+    labelInstance.getSlot("tagCompact"))
+  : undefined;
 const placeholderText = instance.getString("placeholderText");
 
 const isDisabled = state === "disabled";
@@ -30,7 +40,9 @@ const isCritical = state === "critical";
 
 const labelSnippet = showLabel
   ? figma.code`
-      <Field.Label>${labelText}</Field.Label>`
+      <Field.Label>
+        ${labelText}${tag ?? ""}
+      </Field.Label>`
   : "";
 
 const helperSnippet = showHelper
