@@ -6,7 +6,7 @@ import { Features } from "lightningcss";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const config = defineMain({
-  framework: "@storybook/react-vite",
+  framework: getAbsolutePath("@storybook/react-vite"),
   stories: [
     "../stories/**/*.mdx",
     "../../../packages/**/stories/**/*.mdx",
@@ -29,12 +29,12 @@ const config = defineMain({
   },
   addons: [
     {
-      name: "@storybook/addon-docs",
+      name: getAbsolutePath("@storybook/addon-docs"),
       options: { transcludeMarkdown: true },
     },
-    "@whitespace/storybook-addon-html",
-    "@storybook/addon-mcp",
-    "@storybook-community/storybook-addon-matomo",
+    getAbsolutePath("@whitespace/storybook-addon-html"),
+    getAbsolutePath("@storybook/addon-mcp"),
+    getAbsolutePath("@storybook-community/storybook-addon-matomo"),
   ],
   core: {
     disableTelemetry: true,
@@ -54,8 +54,54 @@ const config = defineMain({
     return config;
   },
   features: {
+    // ponytail: server docgen (SB11 default) validates URL args before prop types load,
+    // so Playwright's `&args=variant:x` gets dropped. Builder docgen is removed in SB12:
+    // before then, declare argTypes in stories or find SB's replacement.
+    docgenServer: false,
     componentsManifest: true,
   },
+  storySorts: [
+    {
+      order: [
+        "Readme",
+        "*",
+        "SD3",
+        [
+          "Readme",
+          "Design System",
+          "Design Tokens",
+          ["Readme", "Changelog", "Color", "Typography", "Size", "*"],
+          "Sikt Logo",
+          ["Readme", "Changelog"],
+          "Icons",
+          "*",
+          ["Readme", "Changelog"],
+        ],
+        "SDS",
+        [
+          "Readme",
+          "Tokens",
+          ["Readme", "Changelog", "Size", "Layout", "Color", "Typography", "*"],
+          "Core",
+          "Logo",
+          "Icons",
+          ["Readme", "Changelog", "Typography", "Grid", "*"],
+          "*",
+          ["*", ["Readme", "Changelog"]],
+          "Utils",
+          "Config",
+        ],
+      ],
+    },
+  ],
 });
 
 export default config;
+
+/**
+ * This function is used to resolve the absolute path of a package.
+ * It is needed in projects that are set up within a monorepo.
+ */
+function getAbsolutePath(value: string): string {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
+}

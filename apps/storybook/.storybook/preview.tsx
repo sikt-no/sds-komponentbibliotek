@@ -1,12 +1,15 @@
-import type { Preview } from "@storybook/react-vite";
+import addonDocs from "@storybook/addon-docs";
+import { definePreview } from "@storybook/react-vite";
+import addonMatomo from "@storybook-community/storybook-addon-matomo";
+import addonHtml from "@whitespace/storybook-addon-html";
 import "./style.css";
 
-const preview: Preview = {
+const preview = definePreview({
+  addons: [addonDocs(), addonHtml(), addonMatomo()],
   globalTypes: {
     scheme: {
       name: "Scheme",
       description: "Select light or dark scheme",
-      defaultValue: "",
       toolbar: {
         items: [
           { value: "", icon: "mirror", title: "Color scheme" },
@@ -19,7 +22,6 @@ const preview: Preview = {
     theme: {
       name: "Theme",
       description: "Select color theme",
-      defaultValue: "",
       toolbar: {
         items: [
           { value: "", icon: "switchalt", title: "Color theme" },
@@ -33,7 +35,6 @@ const preview: Preview = {
     space: {
       name: "Space",
       description: "Select space theme",
-      defaultValue: "",
       toolbar: {
         items: [
           { value: "", icon: "grow", title: "Space theme" },
@@ -87,50 +88,9 @@ const preview: Preview = {
     docs: {
       codePanel: true,
     },
-    options: {
-      storySort: {
-        order: [
-          "Readme",
-          "*",
-          "SD3",
-          [
-            "Readme",
-            "Design System",
-            "Design Tokens",
-            ["Readme", "Changelog", "Color", "Typography", "Size", "*"],
-            "Sikt Logo",
-            ["Readme", "Changelog"],
-            "Icons",
-            "*",
-            ["Readme", "Changelog"],
-          ],
-          "SDS",
-          [
-            "Readme",
-            "Tokens",
-            [
-              "Readme",
-              "Changelog",
-              "Size",
-              "Layout",
-              "Color",
-              "Typography",
-              "*",
-            ],
-            "Core",
-            "Logo",
-            "Icons",
-            ["Readme", "Changelog", "Typography", "Grid", "*"],
-            "*",
-            ["*", ["Readme", "Changelog"]],
-            "Utils",
-            "Config",
-          ],
-        ],
-      },
-    },
   },
   tags: ["autodocs"],
-};
+  initialGlobals: { scheme: "", theme: "", space: "" },
+});
 
 export default preview;
