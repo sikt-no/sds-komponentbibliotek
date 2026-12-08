@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.6.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.5.0...@sikt/sd3-design-system@0.6.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+- **sd3:** change visually-hidden focusable to use data attribute
+
+### Features
+
+- **design-system:** add sd3 table component ([45b42a0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/45b42a04a2d3ae81966142e81cb6551f1c5df210))
+- **sd3:** add sizes to textarea component ([c76e940](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/c76e940923eada5ec274803ccb7b75a34d6f3476))
+- **sd3:** change visually-hidden focusable to use data attribute ([2274a31](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/2274a3156a41b184467259dacec061b36a5eab59))
+
+### Bug Fixes
+
+- **deps:** update dependency invokers-polyfill to ^1.0.5 ([a86c132](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/a86c132be4e52d80cf536c7b53b1f3b215fc5054))
+- **popover:** hide popover until floating-ui has positioned it ([2b4101b](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/2b4101b59e9818d44ce90d4a57b85dc697a10863))
+- **sd3:** button group split removed from vertical ([669cedd](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/669ceddef14b3b597c22fd8faa43ecfa36ecb928))
+
 ## [0.5.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.4.0...@sikt/sd3-design-system@0.5.0) (2026-11-30)
 
 ### Features
