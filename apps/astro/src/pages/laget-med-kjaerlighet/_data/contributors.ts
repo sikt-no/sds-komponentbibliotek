@@ -26,12 +26,6 @@ export const team: Contributors[] = [
       team: "Designsystem",
       id: "e5aa21b0-bedb-43d0-9503-beecad3ac9c8",
     },
-    {
-      name: "Kristoffer",
-      role: "Teknologi",
-      team: "Designsystem",
-      id: "935f7afe-a5f0-46cb-8398-b6eee80ec89d",
-    },
     { name: "Andreas", role: "Sjef", team: "Designsystem" },
   ],
 ];
@@ -52,6 +46,12 @@ export const contributors: Contributors[] = [
     },
     { name: "Vegar", role: "Teknologi", team: "Designsystem" },
     { name: "Hanne", role: "Design", team: "Designsystem" },
+    {
+      name: "Kristoffer",
+      role: "Teknologi",
+      team: "Designsystem",
+      id: "935f7afe-a5f0-46cb-8398-b6eee80ec89d",
+    },
     { name: "Petter S.", role: "Design", team: "Designsystem" },
     { name: "Sondre E.", role: "Design", team: "Designsystem" },
     { name: "Kine", role: "Teknologi", team: "Designsystem" },

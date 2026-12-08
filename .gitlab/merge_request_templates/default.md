@@ -1,2 +1,2 @@
 /assign me  
-/assign_reviewer @krnor @vesve
+/assign_reviewer @vesve

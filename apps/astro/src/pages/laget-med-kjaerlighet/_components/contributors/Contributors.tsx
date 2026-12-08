@@ -16,7 +16,7 @@ export const Contributors = () => {
   const handleLaunchClick = () => {
     setDisableButton(true);
     const scalar = 2;
-    const crown = confetti.shapeFromText({ text: "🎈", scalar });
+    const crown = confetti.shapeFromText({ text: "3.0", scalar });
 
     const defaults = {
       spread: 360,
@@ -49,11 +49,10 @@ export const Contributors = () => {
         <ButtonGroup variant="right">
           <Button
             variant="strong"
-            icon="🎈"
             onClick={handleLaunchClick}
             disabled={disableButton}
           >
-            Feire designsystemet 2 år
+            Designsystem 3.0
           </Button>
         </ButtonGroup>
       )}
