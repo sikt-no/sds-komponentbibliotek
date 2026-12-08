@@ -27,14 +27,15 @@ const capitalize = (text: string) =>
 const itemData = buttons.map((btn, i) => {
   if (variant === "icon") {
     const icon = btn.getInstanceSwap("icon");
-    const iconName =
-      icon && icon.type === "INSTANCE" ? capitalize(icon.name) : "";
+    const isIcon = icon && icon.type === "INSTANCE";
+    const iconName = isIcon ? capitalize(icon.name) : "";
+    const iconCode = isIcon ? icon.executeTemplate().example : "";
     const ariaLabel = iconName || `Item ${i + 1}`;
     const value = slugify(ariaLabel);
     return {
       value,
       element: figma.code`<ToggleGroup.Item value="${value}" aria-label="${ariaLabel}">
-        <ToggleGroup.Item.Icon>${icon}</ToggleGroup.Item.Icon>
+        <ToggleGroup.Item.Icon>${iconCode}</ToggleGroup.Item.Icon>
       </ToggleGroup.Item>`,
     };
   }
