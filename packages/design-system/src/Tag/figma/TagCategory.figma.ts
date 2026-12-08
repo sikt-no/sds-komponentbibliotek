@@ -11,15 +11,19 @@ const size = instance.getEnum("size", {
 });
 
 const variant = instance.getEnum("variant", {
-  Success: "success",
-  Info: "info",
-  Warning: "warning",
-  Critical: "critical",
+  "Category 1": "1",
+  "Category 2": "2",
+  "Category 3": "3",
+  "Category 4": "4",
+  "Category 5": "5",
+  "Category 6": "6",
+  "Category 7": "7",
+  "Category 8": "8",
 });
 
-const visibility = instance.getEnum("visibility", {
-  Strong: "strong",
-  Subtle: "subtle",
+const visibility = instance.getEnum("visiblity", {
+  strong: "strong",
+  subtle: "subtle",
 });
 
 const label = instance.getString("label");
@@ -30,7 +34,7 @@ const showIcon = instance.getBoolean("showIcon");
 
 export default {
   example: figma.code`
-    <Tag variant="${variant}" size="${size}" visibility="${visibility}">
+    <Tag color="category-${variant}" size="${size}" visibility="${visibility}">
       ${showIcon ? figma.code`<Tag.Icon>${icon}</Tag.Icon>` : null}
       ${showLabel ? label : null}
     </Tag>
