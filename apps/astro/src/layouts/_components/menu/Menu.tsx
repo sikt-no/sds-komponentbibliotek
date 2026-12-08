@@ -90,8 +90,12 @@ const tilgjengelighetMenu: MenuItemType[] = [
     url: "/tilgjengelighet",
   },
   {
-    name: "Tilgjengelighetstesting",
-    url: "/tilgjengelighet/tilgjengelighetstesting",
+    name: "Testing",
+    url: "/tilgjengelighet/testing",
+  },
+  {
+    name: "Utover lovkravene",
+    url: "/tilgjengelighet/utover-lovkravene",
   },
 ];
 

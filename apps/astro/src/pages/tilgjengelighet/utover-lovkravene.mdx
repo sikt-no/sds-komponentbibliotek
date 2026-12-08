@@ -1,0 +1,117 @@
+---
+layout: "../../layouts/MdxLayout.astro"
+pageTitle: "Utover lovkravene"
+---
+
+import { Picture } from "astro:assets";
+import ImageCard from "../../components/card/ImageCard.astro";
+import { MdxComponents } from "../../layouts/_components/mdx/MdxComponents";
+export const components = {
+  ...MdxComponents,
+  img: (props) => (
+    <ImageCard>
+      <Picture formats={["avif", "webp"]} widths={[240, 540]} {...props} />
+    </ImageCard>
+  ),
+};
+
+import { Hero } from "../../components";
+
+<Hero
+  breadcrumbs={[
+    { title: "Designsystem", href: "/" },
+    { title: "Tilgjengelighet" },
+  ]}
+  heading={frontmatter.pageTitle}
+>
+  Sikt ønsker god tilgjengelighet. For å oppnå det må vi gå lenger enn
+  lovkravene. Her beskrives en del tilleggskrav og motivasjonen bak.
+</Hero>
+
+## Lovkrav
+
+[Forskrift for universell utforming](https://lovdata.no/dokument/SF/forskrift/2013-06-21-732) setter minimumskravene for universell utforming av nettsteder, apper og intranett:
+
+- WCAG versjon 2.1: kravene på nivå A og AA.
+- Tilgjengelighetserklæring.
+
+Nyutvikling bør også følge WCAG 2.2, som etter alt å dømme blir en del av loven.
+
+## Utvalgte AAA-krav
+
+Noen krav på nivå AAA er ekstra viktige for brukerne. Sikt bør i hovedsak overholde følgende krav:
+
+- **Krav 2.4.9: Lenketeksten alene beskriver lenkemålet.**  
+  Skjermleser-brukere navigerer ofte direkte til lenker uten å få med seg kontekst rundt. Derfor må lenketeksten alene beskrive hvor lenken går. Om man ikke ønsker å ha all teksten synlig kan noe skjules visuelt, men likevel leses opp i skjermleser.
+- **Krav 2.4.10: Overskrift over hver hoveddel av siden.**  
+  70 % av skjermleser-brukere bruker overskrifter for å få overblikk over siden. Derfor er det viktig at alt innhold er strukturert under en overskrift.
+- **Krav 2.4.13: Størrelse på fokusindikator.**  
+  Størrelsen på fokusindikatoren skal tilsvare minst 2px rundt elementet som har fokus. Dette er sentralt for svaksynte og tastatur-brukere.
+- **Krav 1.4.6 Forbedret tekstkontrast.**  
+  Svaksynte har bruk for bedre tekstkontrast enn minimumskravet i 1.4.3. Forbedret kontrast vil også hjelpe mange brukere uten funksjonsnedsettelser som kan eks. kan bruke liten skjerm i blendende lys. I dark mode gir det mening å kun følge 1.4.3.
+- **Krav 2.5.5 Klikkflate på minst 44\*44px.**  
+  Har man nedsatt motorikk er det vanskeligere å treffe små klikkflater. Klikkflater bør være store, ha tydelige grenser, og luft imellom hverandre. Kravet gjelder ikke lenker i inline tekst.
+
+## Overskrifter
+
+Test gjerne med headingsMap nettlesertillegg.
+
+- Èn `<h1>` på hver side. Ekstra `<h1>` kan brukes i modal-vinduer.
+- Hierarki uten hopp (eks: ikke rett fra `<h2>` til `<h4>`).
+- Ref. krav 2.4.10: Overskrift over hver hoveddel av siden
+
+## Lenker
+
+I tillegg til krav 2.4.9 om selvforklarende lenketekst, bør lenker i inline tekst alltid understrekes. Svaksynte og fargeblinde kan ellers få problemer med å se at det finnes en lenke.
+
+Lenker i inline tekst bør alltid understrekes for å hjelpe svaksynte og fargesvake.
+
+Lenketeksten alene skal beskrive lenkemålet, ref krav 2.4.9 for å hjelpe skjermleser-brukere.
+
+## Navn / tekst
+
+Talestyring, skjermleser, og alle andre har nytte av:
+
+- Felter og knapper bør ha synlig navn.
+- Synlig navn bør tilsvare tilgjengelig navn (talestyring, skjermleser). Unngå å bruke aria-label til å overstyre synlig tekst.
+- Placeholdertekst skal aldri være feltnavn, og brukes kun til eksempeldata.
+
+## Tabeller
+
+`<caption>` bekskriver innholdet i tabellen, slik at skjermlesere sier hva tabellen handler om når man kommer inn i den.
+
+Radoverskrifter `<th scope="row">` bør normalt brukes i tillegg til kolonneoverskrifter, slik at skjermlesere leser opp radoverskrift sammen med innholdet i cellen når man bytter rad.
+
+## Ekspanderbar seksjon
+
+Knapper som viser / skjuler innhold skal si om innholdet er ekspandert eller sammentrukket. Bruk attributtet aria-expanded eller tekst som endrer seg.
+
+## Modale dialogbokser
+
+Noe er allerede dekket av WCAG krav 2.1.1, 2.1.2 og 2.4.3.
+
+- Dialogboksen skal ha et navn, gjerne aria-labelledby til overskriften.
+- Fokus settes inn i dialogboksen når den åpnes (lukke-knapp, søkefelt, overskrift).
+- Fokus kan ikke komme ut før dialogboksen lukkes. Test tab og piltaster.
+- Fokus skal normalt tilbake til åpne-knappen når dialogboksen lukkes. Det finnes unntak.
+- Dialogboksen skal kunne lukkes både med escape og en egen knapp.
+
+## Tekst-zoom
+
+Sett skriftstørrelsen til «veldig stor» i nettleseren (Chrome: Innstillinger > Utseende > Skriftstørrelse). Sjekk at alt er synlig og fungerer. Man kan løse WCAG 1.4.4 på andre måter, men det er viktig for svaksynte at dette fungerer. Husk å bruke relative enheter som em og rem til å definere størrelsen på tekst og tekst-bokser, ikke px.
+
+## Disabled / inaktiv
+
+`disabled`-attributtet brukes ikke på felt eller knapper. Unntak kan begrunnes, men forsøk andre løsninger. Dersom unntak skal vi:
+
+- Beskrive hvorfor den er inaktiv – både visuelt og skjermleser-behov.
+- Varsle skjermleser når status endrer seg.
+- Elementet må kunne motta fokus, slik at skjermleser-brukere oppdager det.
+- Følge kontrast-regel i WCAG 1.4.3. WCAG 1.4.6 (forbedret) er ikke nødvendig.
+
+## Tastatur
+
+Tastatur-navigering er dekket av lovreglene. Siden det er selve fundamentet som hjelpemiddelteknologi bygger på, tar jeg det også med her. Tastatur alene skal gjennomføre alle funksjoner.
+
+- Sjekk at du kan komme til, velge og avbryte alt.
+- Er fokusindikatoren alltid synlig, stor nok og med god kontrast til bakgrunnen?
