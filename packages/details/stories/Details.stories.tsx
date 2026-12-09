@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Heading3 } from "../../core/index";
 import { Details, DetailsProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: DetailsProps }>().meta({
   title: "SDS/Components/Details",
   component: Details,
   argTypes: {
@@ -13,21 +13,17 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<DetailsProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Details",
     summary: "Summary",
     size: "large",
   },
-};
+});
 
-export const Accordion: Story = {
+export const Accordion = meta.story({
   render: () => (
     <div data-testid="test">
       <Details
@@ -53,4 +49,4 @@ export const Accordion: Story = {
       </Details>
     </div>
   ),
-};
+});

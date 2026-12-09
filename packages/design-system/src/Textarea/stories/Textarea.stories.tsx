@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Field } from "../../Field";
 import { Textarea, type TextareaProps } from "../index";
 
-const meta: Meta<TextareaProps> = {
+const meta = preview.type<{ args: TextareaProps }>().meta({
   title: "SD3/Textarea",
   component: Textarea,
   parameters: {
@@ -18,33 +18,29 @@ const meta: Meta<TextareaProps> = {
     defaultValue:
       "Sikt er en statlig IT-leverandør som leverer nasjonale tjenester til utdanning og forskning. Formålet er å sikre at både små og store institusjoner har tilgang til et godt tjenestetilbud, og å legge til rette for deling og bruk av data som styrker kunnskap og samarbeid.",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<TextareaProps>;
-
-export const Default: Story = {};
-
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
     readOnly: true,
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     "aria-invalid": true,
   },
-};
+});
 
-export const WithField: Story = {
+export const WithField = meta.story({
   render: () => (
     <Field>
       <Field.Label>Om Sikt</Field.Label>
@@ -54,4 +50,4 @@ export const WithField: Story = {
       <Textarea rows={5} />
     </Field>
   ),
-};
+});

@@ -1,8 +1,8 @@
 import { InfoIcon, BookIcon, UserProfileCircleIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { TagStatus, TagStatusProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: TagStatusProps }>().meta({
   title: "SDS/Components/Tag/Status",
   component: TagStatus,
   parameters: {
@@ -21,28 +21,24 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TagStatusProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Status",
     variant: "brand",
     visibility: "subtle",
   },
-};
+});
 
-export const IconLeft: Story = {
+export const IconLeft = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <InfoIcon />,
   },
-};
+});
 
-export const AllVariantsDefault: Story = {
+export const AllVariantsDefault = meta.story({
   render: () => (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
       <TagStatus variant="brand">brand</TagStatus>
@@ -53,9 +49,9 @@ export const AllVariantsDefault: Story = {
       <TagStatus variant="critical">critical</TagStatus>
     </div>
   ),
-};
+});
 
-export const AllVariantsStrongVisibility: Story = {
+export const AllVariantsStrongVisibility = meta.story({
   render: () => (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
       <TagStatus variant="brand" visibility="strong">
@@ -78,9 +74,9 @@ export const AllVariantsStrongVisibility: Story = {
       </TagStatus>
     </div>
   ),
-};
+});
 
-export const CustomIconsForBrandAndNeutral: Story = {
+export const CustomIconsForBrandAndNeutral = meta.story({
   render: () => (
     <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
       <TagStatus variant="brand" icon={<BookIcon />}>
@@ -91,4 +87,4 @@ export const CustomIconsForBrandAndNeutral: Story = {
       </TagStatus>
     </div>
   ),
-};
+});

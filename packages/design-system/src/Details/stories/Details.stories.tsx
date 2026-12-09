@@ -1,11 +1,12 @@
-import { Meta, StoryObj } from "@storybook/react-webpack5";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { List } from "../../List";
 import { Link } from "../../Typography";
 import { Details, DetailsProps } from "../index";
 
-const meta: Meta<DetailsProps> = {
+const meta = preview.type<{ args: DetailsProps }>().meta({
   title: "SD3/Details",
   component: Details,
+  args: { children: null },
   parameters: {
     docs: {
       description: {
@@ -31,17 +32,13 @@ const meta: Meta<DetailsProps> = {
       </Details.Content>
     </Details>
   ),
-};
+});
 
-export default meta;
-
-type Story = StoryObj<DetailsProps>;
-
-export const Standard: Story = {
+export const Standard = meta.story({
   args: { size: "standard" },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: { size: "compact" },
   parameters: {
     docs: {
@@ -51,9 +48,9 @@ export const Compact: Story = {
       },
     },
   },
-};
+});
 
-export const InitiallyOpen: Story = {
+export const InitiallyOpen = meta.story({
   args: { open: true },
   parameters: {
     docs: {
@@ -62,9 +59,9 @@ export const InitiallyOpen: Story = {
       },
     },
   },
-};
+});
 
-export const LongSummary: Story = {
+export const LongSummary = meta.story({
   args: { open: true },
   parameters: {
     docs: {
@@ -88,9 +85,9 @@ export const LongSummary: Story = {
       </Details.Content>
     </Details>
   ),
-};
+});
 
-export const RichContent: Story = {
+export const RichContent = meta.story({
   args: { open: true },
   parameters: {
     docs: {
@@ -128,9 +125,9 @@ export const RichContent: Story = {
       </Details.Content>
     </Details>
   ),
-};
+});
 
-export const Accordion: Story = {
+export const Accordion = meta.story({
   parameters: {
     docs: {
       description: {
@@ -160,4 +157,4 @@ export const Accordion: Story = {
       </Details>
     </>
   ),
-};
+});

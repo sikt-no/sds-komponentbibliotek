@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Heading1, HeadingProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: HeadingProps }>().meta({
   title: "SDS/Core/Heading",
   component: Heading1,
   argTypes: {
@@ -12,14 +12,10 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<HeadingProps>;
-
-export const Heading: Story = {
+export const Heading = meta.story({
   args: {
     children: "Heading",
   },
-};
+});

@@ -1,49 +1,45 @@
 import { AdjustSettingsIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InputProps, TelInput } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: InputProps }>().meta({
   title: "SDS/Components/Input/Tel",
   component: TelInput,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InputProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Label",
   },
-};
+});
 
-export const WithCustomIcon: Story = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <AdjustSettingsIcon />,
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-};
+});
 
-export const Readonly: Story = {
+export const Readonly = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: "012345678",
     readOnly: true,
     helpText: "Readonly",
   },
-};
+});

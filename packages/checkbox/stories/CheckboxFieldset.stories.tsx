@@ -6,18 +6,15 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Fieldset } from "../../form";
 import { CheckboxInput } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Checkbox/CheckboxFieldset",
   component: Fieldset,
-} satisfies Meta<typeof Fieldset>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const templateArgs = {
   children: [
@@ -26,27 +23,27 @@ const templateArgs = {
     <CheckboxInput key={3} checked label="Checkbox label 3" />,
   ],
   onChange: console.log,
-} satisfies Partial<Story["args"]>;
+} satisfies Partial<ComponentProps<typeof Fieldset>>;
 
-export const Default = {
+export const Default = meta.story({
   args: {
     ...templateArgs,
     legend: "Legend",
     errorText: undefined,
     helpText: undefined,
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
     ...templateArgs,
     legend: "Legend",
     errorText: undefined,
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithError = {
+export const WithError = meta.story({
   ...templateArgs,
   args: {
     children: [
@@ -62,9 +59,9 @@ export const WithError = {
     errorText: "Error: Message",
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
     ...templateArgs,
     "aria-labelledby": "rowTitle columnTitle",
@@ -93,9 +90,9 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});
 
-export const HorizontalLayout = {
+export const HorizontalLayout = meta.story({
   args: {
     ...templateArgs,
     children: (
@@ -109,4 +106,4 @@ export const HorizontalLayout = {
     errorText: undefined,
     helpText: undefined,
   },
-} satisfies Story;
+});

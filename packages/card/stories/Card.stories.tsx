@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ButtonLink } from "../../button/index";
 import { NavigateToNextCircleIcon } from "../../icons/index";
 import { Card, CardProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: CardProps }>().meta({
   title: "SDS/Components/Card",
   component: Card,
   argTypes: {
@@ -14,17 +14,13 @@ const meta: Meta = {
       },
     },
   },
+});
+
+const Template = {
+  render: (args: CardProps) => <Card {...args} style={{ maxWidth: "500px" }} />,
 };
 
-export default meta;
-
-type Story = StoryObj<CardProps>;
-
-const Template: Story = {
-  render: (args) => <Card {...args} style={{ maxWidth: "500px" }} />,
-};
-
-export const Default: Story = {
+export const Default = meta.story({
   ...Template,
   args: {
     image: (
@@ -53,4 +49,4 @@ export const Default: Story = {
       </ButtonLink>
     ),
   },
-};
+});

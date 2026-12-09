@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Link, Paragraph } from "../../Typography";
 import { ApplicationStatus, type ApplicationStatusProps } from "../index";
 
-const meta: Meta<ApplicationStatusProps> = {
+const meta = preview.type<{ args: ApplicationStatusProps }>().meta({
   title: "SD3/Application Status",
   component: ApplicationStatus,
   parameters: {
@@ -13,13 +13,9 @@ const meta: Meta<ApplicationStatusProps> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ApplicationStatusProps>;
-
-export const Info: Story = {
+export const Info = meta.story({
   args: { variant: "info" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -28,9 +24,9 @@ export const Info: Story = {
       </ApplicationStatus.Message>
     </ApplicationStatus>
   ),
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
   args: { variant: "warning" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -39,9 +35,9 @@ export const Warning: Story = {
       </ApplicationStatus.Message>
     </ApplicationStatus>
   ),
-};
+});
 
-export const Success: Story = {
+export const Success = meta.story({
   args: { variant: "success" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -50,9 +46,9 @@ export const Success: Story = {
       </ApplicationStatus.Message>
     </ApplicationStatus>
   ),
-};
+});
 
-export const Critical: Story = {
+export const Critical = meta.story({
   args: { variant: "critical", role: "alert" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -69,9 +65,9 @@ export const Critical: Story = {
       },
     },
   },
-};
+});
 
-export const Neutral: Story = {
+export const Neutral = meta.story({
   args: { variant: "neutral" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -80,9 +76,9 @@ export const Neutral: Story = {
       </ApplicationStatus.Message>
     </ApplicationStatus>
   ),
-};
+});
 
-export const WithDescription: Story = {
+export const WithDescription = meta.story({
   args: { variant: "info" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -105,9 +101,9 @@ export const WithDescription: Story = {
       },
     },
   },
-};
+});
 
-export const WithDismiss: Story = {
+export const WithDismiss = meta.story({
   args: { variant: "info" },
   render: (args) => (
     <ApplicationStatus {...args}>
@@ -125,4 +121,4 @@ export const WithDismiss: Story = {
       },
     },
   },
-};
+});

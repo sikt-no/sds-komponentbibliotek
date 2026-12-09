@@ -1,8 +1,8 @@
 import { NavigateToNextIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Link, LinkProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: LinkProps }>().meta({
   title: "SDS/Core/Link",
   component: Link,
   argTypes: {
@@ -13,57 +13,53 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<LinkProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Link",
     href: "#",
   },
-};
+});
 
-export const Navigation: Story = {
+export const Navigation = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     isNavigation: true,
   },
-};
+});
 
-export const External: Story = {
+export const External = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     target: "_blank",
   },
-};
+});
 
-export const Phone: Story = {
+export const Phone = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     href: "tel:#",
   },
-};
+});
 
-export const Mail: Story = {
+export const Mail = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     href: "mailto:#",
   },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <NavigateToNextIcon />,
   },
-};
+});
 
-export const ExternalMultiline: Story = {
+export const ExternalMultiline = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     isExternal: true,
     children: "The market fit team has been doing",
   },
@@ -78,4 +74,4 @@ export const ExternalMultiline: Story = {
       </div>
     ),
   ],
-};
+});

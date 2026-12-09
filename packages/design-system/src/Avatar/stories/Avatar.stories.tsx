@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Avatar, AvatarProps } from "../index";
 
-const meta: Meta<AvatarProps> = {
+const meta = preview.type<{ args: AvatarProps }>().meta({
   title: "SD3/Avatar",
   component: Avatar,
   parameters: {
@@ -12,13 +12,9 @@ const meta: Meta<AvatarProps> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<AvatarProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     initials: "AL",
     "aria-label": "Ada Lovelace",
@@ -31,11 +27,12 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const Photo: Story = {
+export const Photo = meta.story({
   args: {
     size: "large",
+    children: null,
   },
   render: (args: AvatarProps) => (
     <Avatar size={args.size}>
@@ -53,9 +50,9 @@ export const Photo: Story = {
       },
     },
   },
-};
+});
 
-export const Placeholder: Story = {
+export const Placeholder = meta.story({
   args: {
     "aria-label": "Ada Lovelace",
   },
@@ -67,4 +64,4 @@ export const Placeholder: Story = {
       },
     },
   },
-};
+});

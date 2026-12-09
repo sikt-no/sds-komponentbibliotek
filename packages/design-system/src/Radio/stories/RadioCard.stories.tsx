@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Fieldset } from "../../Fieldset";
 import { RadioCard, type RadioCardProps } from "../index";
 
-const meta: Meta<RadioCardProps> = {
+const meta = preview.type<{ args: RadioCardProps }>().meta({
   title: "SD3/Radio/RadioCard",
   component: RadioCard,
   parameters: {
@@ -21,15 +21,11 @@ const meta: Meta<RadioCardProps> = {
     name: "cities",
     children: "Oslo",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<RadioCardProps>;
-
-export const Default: Story = {};
-
-export const Checked: Story = {
+export const Checked = meta.story({
   args: {
     defaultChecked: true,
     children: (
@@ -39,9 +35,9 @@ export const Checked: Story = {
       </>
     ),
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
     children: (
       <>
@@ -50,9 +46,9 @@ export const WithHelpText: Story = {
       </>
     ),
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
     children: (
@@ -62,9 +58,9 @@ export const Disabled: Story = {
       </>
     ),
   },
-};
+});
 
-export const Critical: Story = {
+export const Critical = meta.story({
   args: {
     "aria-invalid": true,
     children: (
@@ -74,9 +70,9 @@ export const Critical: Story = {
       </>
     ),
   },
-};
+});
 
-export const WithFieldset: Story = {
+export const WithFieldset = meta.story({
   parameters: {
     docs: {
       description: {
@@ -126,4 +122,4 @@ export const WithFieldset: Story = {
       </Fieldset>
     );
   },
-};
+});

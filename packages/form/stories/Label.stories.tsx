@@ -1,31 +1,28 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Label, LabelProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: LabelProps }>().meta({
   title: "SDS/Components/Form/Label",
   component: Label,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<LabelProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     text: "Label",
+    htmlFor: "input",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     error: true,
   },
-};
+});
 
-export const WithChildren: Story = {
+export const WithChildren = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     children: <div>AAA</div>,
   },
-};
+});

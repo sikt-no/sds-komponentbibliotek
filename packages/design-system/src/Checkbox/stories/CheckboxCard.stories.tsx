@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Fieldset } from "../../Fieldset";
 import { CheckboxCard, type CheckboxCardProps } from "../index";
 
-const meta: Meta<CheckboxCardProps> = {
+const meta = preview.type<{ args: CheckboxCardProps }>().meta({
   title: "SD3/Checkbox/CheckboxCard",
   component: CheckboxCard,
   parameters: {
@@ -19,15 +19,11 @@ const meta: Meta<CheckboxCardProps> = {
   args: {
     children: "Godta vilkår",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<CheckboxCardProps>;
-
-export const Default: Story = {};
-
-export const Checked: Story = {
+export const Checked = meta.story({
   args: {
     defaultChecked: true,
     children: (
@@ -39,9 +35,9 @@ export const Checked: Story = {
       </>
     ),
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: {
     indeterminate: true,
     children: (
@@ -53,9 +49,9 @@ export const Indeterminate: Story = {
       </>
     ),
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
     children: (
       <>
@@ -66,9 +62,9 @@ export const WithHelpText: Story = {
       </>
     ),
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
     children: (
@@ -80,9 +76,9 @@ export const Disabled: Story = {
       </>
     ),
   },
-};
+});
 
-export const Critical: Story = {
+export const Critical = meta.story({
   args: {
     "aria-invalid": true,
     children: (
@@ -94,9 +90,9 @@ export const Critical: Story = {
       </>
     ),
   },
-};
+});
 
-export const WithFieldset: Story = {
+export const WithFieldset = meta.story({
   parameters: {
     docs: {
       description: {
@@ -127,4 +123,4 @@ export const WithFieldset: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});

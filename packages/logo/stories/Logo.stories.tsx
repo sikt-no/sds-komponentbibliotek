@@ -1,23 +1,19 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Logo } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Logo",
   component: Logo,
-} satisfies Meta<typeof Logo>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     variant: "primary",
   },
-};
+});
 
-export const Product: Story = {
+export const Product = meta.story({
   args: {
     productName: "My product",
   },
-};
+});

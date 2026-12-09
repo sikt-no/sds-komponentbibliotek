@@ -1,5 +1,5 @@
 import { clsx } from "clsx/lite";
-import { useContext, type InputHTMLAttributes } from "react";
+import { useContext, type ComponentProps } from "react";
 import type { Size } from "../../../types";
 import { FieldContext } from "../../Field/src/FieldContext";
 import "./input.css";
@@ -21,7 +21,7 @@ export type InputType =
   | "week";
 
 export interface InputProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
+  ComponentProps<"input">,
   "type" | "size"
 > {
   type?: InputType;

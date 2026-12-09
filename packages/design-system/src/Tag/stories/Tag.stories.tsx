@@ -1,8 +1,8 @@
 import { ArtificialIntelligenceIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Tag, TagProps } from "../index";
 
-const meta: Meta<TagProps> = {
+const meta = preview.type<{ args: TagProps }>().meta({
   title: "SD3/Tag",
   component: Tag,
   parameters: {
@@ -19,20 +19,17 @@ const meta: Meta<TagProps> = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TagProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: "Label" },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     color: "brand",
     visibility: "strong",
+    children: "Label",
   },
   render: (args) => (
     <Tag {...args}>
@@ -50,4 +47,4 @@ export const WithIcon: Story = {
       },
     },
   },
-};
+});

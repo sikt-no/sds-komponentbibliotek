@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   DescriptionList,
   ListProps,
@@ -6,16 +6,12 @@ import {
   DescriptionTerm,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ListProps }>().meta({
   title: "SDS/Components/List/Description",
   component: DescriptionList,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ListProps>;
-
-export const List: Story = {
+export const List = meta.story({
   args: {
     children: [
       <DescriptionTerm key={1}>First Term</DescriptionTerm>,
@@ -28,4 +24,4 @@ export const List: Story = {
       </DescriptionDetails>,
     ],
   },
-};
+});

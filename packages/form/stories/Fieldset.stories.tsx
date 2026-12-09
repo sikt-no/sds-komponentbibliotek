@@ -6,18 +6,15 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { CheckboxInput } from "../../checkbox";
 import { Fieldset } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Form/Fieldset",
   component: Fieldset,
-} satisfies Meta<typeof Fieldset>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const templateArgs = {
   children: [
@@ -28,36 +25,36 @@ const templateArgs = {
       onChange={() => null}
     />,
   ],
-} satisfies Partial<Story["args"]>;
+} satisfies Partial<ComponentProps<typeof Fieldset>>;
 
-export const Default = {
+export const Default = meta.story({
   args: {
     ...templateArgs,
     legend: "Legend",
     errorText: undefined,
     helpText: undefined,
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
     ...templateArgs,
     legend: "Legend",
     errorText: undefined,
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithError = {
+export const WithError = meta.story({
   args: {
     ...templateArgs,
     legend: "Legend",
     errorText: "Error: Message",
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
     ...templateArgs,
     "aria-labelledby": "rowTitle columnTitle",
@@ -86,4 +83,4 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});

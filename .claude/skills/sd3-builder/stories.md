@@ -32,10 +32,10 @@ A story that trips axe in the controls panel will trip axe in production.
 ## Shape
 
 ```tsx
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { <PascalCase>, <PascalCase>Props } from "../index";
+import preview from "../../../../../apps/storybook/.storybook/preview";
+import { <PascalCase> } from "../index";
 
-const meta: Meta<<PascalCase>Props> = {
+const meta = preview.meta({
   title: "SD3/<Display Name With Spaces>",
   component: <PascalCase>,
   parameters: {
@@ -45,10 +45,10 @@ const meta: Meta<<PascalCase>Props> = {
       },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<<PascalCase>Props>;
-
-export const Default: Story = { args: { children: "…" } };
+export const Default = meta.story({ args: { children: "…" } });
+export const Small = Default.extend({ args: { size: "sm" } });
 ```
+
+CSF4 (CSF factories): props are inferred from `component`. Every required prop must be set in meta or story `args`, even when `render` supplies it (use a placeholder like `children: null` in meta `args` and hide it via `argTypes`). Reuse another story with `.extend()`, or read its args with `Story.input.args`.

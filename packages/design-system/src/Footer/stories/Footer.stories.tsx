@@ -1,17 +1,13 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Link, List } from "../../../index";
 import { Footer, FooterProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: FooterProps }>().meta({
   title: "SD3/Footer",
   component: Footer,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<FooterProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: [
       <List.Unordered hideListStyle key={0}>
@@ -36,4 +32,4 @@ export const Default: Story = {
       {args.children}
     </Footer>
   ),
-};
+});

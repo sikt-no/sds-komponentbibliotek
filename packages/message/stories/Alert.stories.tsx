@@ -1,8 +1,8 @@
 import { NavigateToNextIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Alert as Component, AlertProps, MessageButton } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: AlertProps }>().meta({
   title: "SDS/Components/Message/Alert",
   component: Component,
   subcomponents: { MessageButton },
@@ -14,13 +14,9 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<AlertProps>;
-
-export const Alert: Story = {
+export const Alert = meta.story({
   args: {
     children: "Message",
     variant: "critical",
@@ -28,4 +24,4 @@ export const Alert: Story = {
       <MessageButton icon={<NavigateToNextIcon />}>Action</MessageButton>
     ),
   },
-};
+});

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   NavigateToNextIcon,
   IconProps,
@@ -7,30 +7,26 @@ import {
   SpinnerIcon,
 } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Icons/Icon",
   component: NavigateToNextIcon,
-} satisfies Meta<typeof NavigateToNextIcon>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ArrowRight: Story = {
+export const ArrowRight = meta.story({
   render: (args: IconProps) => (
     <NavigateToNextIcon {...args} style={{ fontSize: "2rem" }} />
   ),
   args: {},
-};
+});
 
-export const Spinner: Story = {
+export const Spinner = meta.story({
   render: (args: IconProps) => (
     <SpinnerIcon {...args} style={{ fontSize: "2rem" }} />
   ),
   args: {},
-};
+});
 
-export const LinkedInLogo: Story = {
+export const LinkedInLogo = meta.type<{ args: LogoIconsProps }>().story({
   argTypes: {
     color: {
       options: ["white", "black"],
@@ -43,4 +39,4 @@ export const LinkedInLogo: Story = {
       <LinkedInLogoIcon style={{ fontSize: "2rem" }} {...args} />
     </a>
   ),
-};
+});

@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { MouseEvent as ReactMouseEvent, useEffect, useState } from "react";
 import { action } from "storybook/actions";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ChipToggle, ChipToggleProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ChipToggleProps }>().meta({
   title: "SDS/Components/Chip/Toggle",
   component: ChipToggle,
   argTypes: {
@@ -14,14 +14,10 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ChipToggleProps>;
-
-const Template: Story = {
-  render: (args) => {
+const Template = {
+  render: (args: ChipToggleProps) => {
     const [isChecked, setIsChecked] = useState(args.checked);
 
     const handleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
@@ -37,10 +33,10 @@ const Template: Story = {
   },
 };
 
-export const Default: Story = {
+export const Default = meta.story({
   ...Template,
   args: {
     children: "Toggle",
     onClick: action("onClick"),
   },
-};
+});

@@ -1,18 +1,14 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button, Heading2, Paragraph } from "../../../index";
 import { Card, CardProps } from "../index";
 import image from "./sikt-table.jpg";
 
-const meta: Meta = {
+const meta = preview.type<{ args: CardProps }>().meta({
   title: "SD3/Card",
   component: Card,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<CardProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: [
       <Card.Content key={0}>
@@ -44,9 +40,9 @@ export const Default: Story = {
       </Card.Content>,
     ],
   },
-};
+});
 
-export const WithImage: Story = {
+export const WithImage = meta.story({
   args: {
     children: [
       <Card.Image key={0}>
@@ -83,9 +79,9 @@ export const WithImage: Story = {
       </Card.Content>,
     ],
   },
-};
+});
 
-export const WithImageLast: Story = {
+export const WithImageLast = meta.story({
   args: {
     children: [
       <Card.Content key={1}>
@@ -122,4 +118,4 @@ export const WithImageLast: Story = {
       </Card.Image>,
     ],
   },
-};
+});

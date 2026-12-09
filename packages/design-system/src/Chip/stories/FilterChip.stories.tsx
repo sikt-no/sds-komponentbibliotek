@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { FilterChip, FilterChipProps } from "../index";
 
-const meta: Meta<FilterChipProps> = {
+const meta = preview.type<{ args: FilterChipProps }>().meta({
   title: "SD3/Chip/FilterChip",
   component: FilterChip,
   parameters: {
@@ -15,17 +15,13 @@ const meta: Meta<FilterChipProps> = {
   argTypes: {
     children: { control: { type: "text" } },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<FilterChipProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: "Oslo" },
-};
+});
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
   render: () => {
     const [pressed, setPressed] = useState<Record<string, boolean>>({});
     const labels = ["Oslo", "Bergen", "Trondheim"];
@@ -46,4 +42,4 @@ export const Multiple: Story = {
       </div>
     );
   },
-};
+});

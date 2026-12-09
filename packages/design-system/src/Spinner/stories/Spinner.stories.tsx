@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Spinner, type SpinnerProps } from "../index";
 
-const meta: Meta<SpinnerProps> = {
+const meta = preview.type<{ args: SpinnerProps }>().meta({
   title: "SD3/Spinner",
   component: Spinner,
   parameters: {
@@ -11,15 +11,11 @@ const meta: Meta<SpinnerProps> = {
       },
     },
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<SpinnerProps>;
-
-export const Default: Story = {};
-
-export const Sizing: Story = {
+export const Sizing = meta.story({
   render: (args) => (
     <div
       style={{
@@ -46,4 +42,4 @@ export const Sizing: Story = {
       },
     },
   },
-};
+});

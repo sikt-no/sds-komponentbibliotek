@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   ProgressIndicator,
   ProgressIndicatorProps,
@@ -7,16 +7,12 @@ import {
   ProgressStepLink,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ProgressIndicatorProps }>().meta({
   title: "SDS/Components/ProgressIndicator",
   component: ProgressIndicator,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ProgressIndicatorProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     heading: <>Second step</>,
     currentIndex: 1,
@@ -37,17 +33,17 @@ export const Default: Story = {
       <ProgressStep key={4}>Fourth step</ProgressStep>,
     ],
   },
-};
+});
 
-export const WithoutDetails: Story = {
+export const WithoutDetails = meta.story({
   args: {
     heading: <>Second step</>,
     currentIndex: 1,
     count: 4,
   },
-};
+});
 
-export const Expandable: Story = {
+export const Expandable = meta.story({
   args: {
     heading: <>Second step</>,
     currentIndex: 1,
@@ -69,4 +65,4 @@ export const Expandable: Story = {
       <ProgressStep key={4}>Fourth step</ProgressStep>,
     ],
   },
-};
+});

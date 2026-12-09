@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Field } from "../../Field";
 import { Select, type SelectProps } from "../index";
 
-const meta: Meta<SelectProps> = {
+const meta = preview.type<{ args: SelectProps }>().meta({
   title: "SD3/Select",
   component: Select,
   parameters: {
@@ -36,21 +36,17 @@ const meta: Meta<SelectProps> = {
       </option>,
     ],
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<SelectProps>;
-
-export const Default: Story = {};
-
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});
 
-export const Readonly: Story = {
+export const Readonly = meta.story({
   args: {
     "aria-readonly": true,
     value: "no",
@@ -66,16 +62,16 @@ export const Readonly: Story = {
       },
     },
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     "aria-invalid": true,
     defaultValue: "no",
   },
-};
+});
 
-export const WithField: Story = {
+export const WithField = meta.story({
   render: (args) => (
     <Field>
       <Field.Label>Country</Field.Label>
@@ -83,4 +79,4 @@ export const WithField: Story = {
       <Select {...args} aria-label={undefined} />
     </Field>
   ),
-};
+});

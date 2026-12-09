@@ -1,16 +1,12 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
-import { {{pascalCase name}}, {{pascalCase name}}Props } from "../index";
+import preview from "../../../../../apps/storybook/.storybook/preview";
+import { {{pascalCase name}} } from "../index";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "SD3/{{pascalCase name}}",
   component: {{pascalCase name}},
-};
+});
 
-export default meta;
-
-type Story = StoryObj<{{pascalCase name}}Props>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
   },
-};
+});

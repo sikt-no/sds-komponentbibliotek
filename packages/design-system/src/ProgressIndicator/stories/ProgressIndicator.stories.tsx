@@ -1,12 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-has-content */
 /* eslint-disable jsx-a11y/control-has-associated-label */
 
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { ProgressIndicator, ProgressIndicatorProps } from "../index";
 
-const meta: Meta<ProgressIndicatorProps> = {
+const meta = preview.type<{ args: ProgressIndicatorProps }>().meta({
   title: "SD3/ProgressIndicator",
   component: ProgressIndicator,
+  args: { children: null },
   subcomponents: { "ProgressIndicator.Step": ProgressIndicator.Step },
   parameters: {
     docs: {
@@ -54,13 +55,9 @@ const meta: Meta<ProgressIndicatorProps> = {
       </ProgressIndicator.Step>
     </ProgressIndicator>
   ),
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ProgressIndicatorProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     "aria-label": "Søknadsprosess",
     statusLabels: {
@@ -69,30 +66,30 @@ export const Default: Story = {
       disabled: "deaktivert",
     },
   },
-};
+});
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     "aria-label": "Søknadsprosess",
     direction: "vertical",
   },
-};
+});
 
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     "aria-label": "Søknadsprosess",
     size: "compact",
   },
-};
+});
 
-export const Expanded: Story = {
+export const Expanded = meta.story({
   args: {
     "aria-label": "Søknadsprosess",
     size: "expanded",
   },
-};
+});
 
-export const AsLinks: Story = {
+export const AsLinks = meta.story({
   parameters: {
     docs: {
       description: {
@@ -120,9 +117,9 @@ export const AsLinks: Story = {
       </ProgressIndicator.Step>
     </ProgressIndicator>
   ),
-};
+});
 
-export const AllStatuses: Story = {
+export const AllStatuses = meta.story({
   parameters: {
     docs: {
       description: {
@@ -143,4 +140,4 @@ export const AllStatuses: Story = {
       <ProgressIndicator.Step status="disabled" label="Deaktivert" />
     </ProgressIndicator>
   ),
-};
+});

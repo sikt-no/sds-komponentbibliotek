@@ -1,13 +1,17 @@
 import { DeleteIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useId } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { Paragraph } from "../../Typography";
 import { Popover, type PopoverProps } from "../index";
 
-const meta: Meta<PopoverProps> = {
+const meta = preview.type<{ args: PopoverProps }>().meta({
   title: "SD3/Popover",
   component: Popover,
+  args: { id: "" },
+  argTypes: {
+    id: { control: false, table: { disable: true } },
+  },
   decorators: [
     (Story) => (
       <div
@@ -29,13 +33,9 @@ const meta: Meta<PopoverProps> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<PopoverProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => {
     const id = useId();
     return (
@@ -47,9 +47,9 @@ export const Default: Story = {
       </>
     );
   },
-};
+});
 
-export const InlineTextTrigger: Story = {
+export const InlineTextTrigger = meta.story({
   render: (args) => {
     const id = useId();
     return (
@@ -73,9 +73,9 @@ export const InlineTextTrigger: Story = {
       },
     },
   },
-};
+});
 
-export const DeleteConfirmation: Story = {
+export const DeleteConfirmation = meta.story({
   args: {
     placement: "right-center",
   },
@@ -130,4 +130,4 @@ export const DeleteConfirmation: Story = {
       },
     },
   },
-};
+});

@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Popover, PopoverProps, Tooltip as TooltipComp } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: PopoverProps }>().meta({
   title: "SDS/Components/Popover",
   component: Popover,
   argTypes: {
@@ -12,30 +12,26 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<PopoverProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Popover",
     target: "Target",
   },
-};
+});
 
-export const Abbreviation: Story = {
+export const Abbreviation = meta.story({
   args: {
     children: <abbr>SDS</abbr>,
     target: "Sikt Design System",
   },
-};
+});
 
-export const Tooltip: Story = {
+export const Tooltip = meta.story({
   args: {
     children: "Tooltip",
     target: "Target",
   },
   render: (args) => <TooltipComp {...args} />,
-};
+});

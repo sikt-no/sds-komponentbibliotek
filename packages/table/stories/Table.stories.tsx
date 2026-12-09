@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   Table,
   TableBody,
@@ -10,16 +10,12 @@ import {
   TableRow,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: TableProps }>().meta({
   title: "SDS/Components/Table",
   component: Table,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TableProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     caption: "Table caption",
     "aria-rowcount": 248,
@@ -106,11 +102,11 @@ export const Default: Story = {
       </TableBody>
     </Table>
   ),
-};
+});
 
-export const WithFooter: Story = {
+export const WithFooter = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
   },
   render: (args) => (
     <Table {...args}>
@@ -138,11 +134,11 @@ export const WithFooter: Story = {
       </TableFoot>
     </Table>
   ),
-};
+});
 
-export const WithVerticalHeader: Story = {
+export const WithVerticalHeader = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
   },
   render: (args) => (
     <Table {...args}>
@@ -160,4 +156,4 @@ export const WithVerticalHeader: Story = {
       </TableBody>
     </Table>
   ),
-};
+});

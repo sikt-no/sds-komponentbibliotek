@@ -1,12 +1,12 @@
 import { CloseIcon, SearchIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { Field } from "../../Field";
 import { List } from "../../List";
 import { SearchField, type SearchFieldProps } from "../index";
 
-const meta: Meta<SearchFieldProps> = {
+const meta = preview.type<{ args: SearchFieldProps }>().meta({
   title: "SD3/Search Field",
   component: SearchField,
   parameters: {
@@ -24,13 +24,9 @@ const meta: Meta<SearchFieldProps> = {
       // search form logic here
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<SearchFieldProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <SearchField {...args}>
       <input type="search" name="q" aria-label="Søketekst" />
@@ -53,9 +49,9 @@ export const Default: Story = {
       </Button>
     </SearchField>
   ),
-};
+});
 
-export const InField: Story = {
+export const InField = meta.story({
   args: { "aria-label": undefined },
   parameters: {
     docs: {
@@ -90,9 +86,9 @@ export const InField: Story = {
       </SearchField>
     </Field>
   ),
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   parameters: {
     docs: {
       description: {
@@ -122,7 +118,7 @@ export const Disabled: Story = {
       </Button>
     </SearchField>
   ),
-};
+});
 
 const EUROPEAN_COUNTRIES = [
   "Albania",
@@ -173,7 +169,7 @@ const EUROPEAN_COUNTRIES = [
   "Østerrike",
 ];
 
-export const SearchCountries: Story = {
+export const SearchCountries = meta.story({
   args: { "aria-label": undefined },
   parameters: {
     docs: {
@@ -254,4 +250,4 @@ export const SearchCountries: Story = {
       </div>
     );
   },
-};
+});

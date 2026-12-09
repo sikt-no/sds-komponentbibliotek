@@ -2,7 +2,7 @@ import { Fieldset } from "@sikt/sds-form";
 import { ArchiveIcon, AttachmentIcon } from "@sikt/sds-icons";
 import { RadioFieldset } from "@sikt/sds-radio";
 import { ChangeEvent, useState } from "react";
-import * as React from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   FilterList,
   FilterListItem,
@@ -15,14 +15,12 @@ import "@sikt/sds-radio/dist/index.css";
 import "@sikt/sds-notification/dist/index.css";
 import "@sikt/sds-checkbox/dist/index.css";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/FilterList",
   component: FilterList,
-};
+});
 
-export default meta;
-
-export const ItemWithCheckbox: { render: () => React.JSX.Element } = {
+export const ItemWithCheckbox = meta.story({
   render: () => {
     const [hasGoodGrades, setHasGoodGrades] = useState(false);
     const [hasBadGrades, setHasBadGrades] = useState(true);
@@ -56,9 +54,9 @@ export const ItemWithCheckbox: { render: () => React.JSX.Element } = {
       </FilterList>
     );
   },
-};
+});
 
-export const ItemWithRadio: { render: () => React.JSX.Element } = {
+export const ItemWithRadio = meta.story({
   render: () => {
     const [country, setCountry] = useState("norway");
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -94,9 +92,9 @@ export const ItemWithRadio: { render: () => React.JSX.Element } = {
       </FilterList>
     );
   },
-};
+});
 
-export const SectionExample: { render: () => React.JSX.Element } = {
+export const SectionExample = meta.story({
   render: () => {
     const [hasGoodGrades, setHasGoodGrades] = useState(true);
     const [hasBadGrades, setHasBadGrades] = useState(true);
@@ -159,11 +157,9 @@ export const SectionExample: { render: () => React.JSX.Element } = {
       </FilterList>
     );
   },
-};
+});
 
-export const CategoryExample: {
-  render: () => React.JSX.Element;
-} = {
+export const CategoryExample = meta.story({
   render: () => {
     const [hasGoodGrades, setHasGoodGrades] = useState(true);
     const [hasBadGrades, setHasBadGrades] = useState(true);
@@ -224,9 +220,9 @@ export const CategoryExample: {
       </FilterList>
     );
   },
-};
+});
 
-export const IconExample: { render: () => React.JSX.Element } = {
+export const IconExample = meta.story({
   render: () => {
     return (
       <FilterList key={0} className="sds-filter-list-max-width">
@@ -255,4 +251,4 @@ export const IconExample: { render: () => React.JSX.Element } = {
       </FilterList>
     );
   },
-};
+});

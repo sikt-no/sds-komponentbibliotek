@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
-import { Paragraph, ParagraphProps } from "../index";
+import preview from "../../../apps/storybook/.storybook/preview";
+import { Paragraph } from "../index";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "SDS/Core/Paragraph",
   component: Paragraph,
   argTypes: {
@@ -12,42 +12,38 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ParagraphProps>;
-
-export const Regular: Story = {
+export const Regular = meta.story({
   args: {
     children: "Paragraph",
   },
-};
+});
 
-export const AsSpan: Story = {
+export const AsSpan = meta.story({
   args: {
-    ...Regular.args,
+    ...Regular.input.args,
     as: "span",
   },
-};
+});
 
-export const AsHeading3: Story = {
+export const AsHeading3 = meta.story({
   args: {
-    ...Regular.args,
+    ...Regular.input.args,
     as: "h3",
   },
-};
+});
 
-export const ColorSecondary: Story = {
+export const ColorSecondary = meta.story({
   args: {
-    ...Regular.args,
+    ...Regular.input.args,
     color: "secondary",
   },
-};
+});
 
-export const ColorCritical: Story = {
+export const ColorCritical = meta.story({
   args: {
-    ...Regular.args,
+    ...Regular.input.args,
     color: "critical",
   },
-};
+});

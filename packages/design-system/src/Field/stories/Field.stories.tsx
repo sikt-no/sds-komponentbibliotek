@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Input } from "../../Input";
 import { Tag } from "../../Tag";
 import { Field, type FieldProps } from "../index";
@@ -8,9 +8,10 @@ type DefaultArgs = FieldProps & {
   validationMessage?: boolean;
 };
 
-const meta: Meta<DefaultArgs> = {
+const meta = preview.type<{ args: DefaultArgs }>().meta({
   title: "SD3/Field",
   component: Field,
+  args: { children: null },
   parameters: {
     docs: {
       description: {
@@ -20,6 +21,7 @@ const meta: Meta<DefaultArgs> = {
     },
   },
   argTypes: {
+    children: { control: false, table: { disable: true } },
     size: {
       control: { type: "radio" },
       options: ["small", "medium", "large"],
@@ -37,13 +39,9 @@ const meta: Meta<DefaultArgs> = {
       table: { category: "Composition" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<DefaultArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { description: true },
   render: ({ description, validationMessage, ...args }) => (
     <Field {...args}>
@@ -61,9 +59,9 @@ export const Default: Story = {
       ) : null}
     </Field>
   ),
-};
+});
 
-export const WithValidation: Story = {
+export const WithValidation = meta.story({
   render: (args) => (
     <Field {...args}>
       <Field.Label>Email</Field.Label>
@@ -76,9 +74,9 @@ export const WithValidation: Story = {
       </Field.ValidationMessage>
     </Field>
   ),
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: { readOnly: true },
   render: (args) => (
     <Field {...args}>
@@ -89,9 +87,9 @@ export const ReadOnly: Story = {
       <Input />
     </Field>
   ),
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   render: (args) => (
     <Field {...args}>
@@ -102,9 +100,9 @@ export const Disabled: Story = {
       <Input />
     </Field>
   ),
-};
+});
 
-export const RequiredLabelTag: Story = {
+export const RequiredLabelTag = meta.story({
   render: (args) => (
     <Field {...args}>
       <Field.Label>
@@ -119,9 +117,9 @@ export const RequiredLabelTag: Story = {
       <Input required />
     </Field>
   ),
-};
+});
 
-export const OptionalLabelTag: Story = {
+export const OptionalLabelTag = meta.story({
   render: (args) => (
     <Field {...args}>
       <Field.Label>
@@ -136,4 +134,4 @@ export const OptionalLabelTag: Story = {
       <Input />
     </Field>
   ),
-};
+});

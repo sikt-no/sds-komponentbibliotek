@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 
 import { TagStatus, TagStatusProps } from "../index";
 
-const meta: Meta<TagStatusProps> = {
+const meta = preview.type<{ args: TagStatusProps }>().meta({
   title: "SD3/TagStatus",
   component: TagStatus,
   parameters: {
@@ -19,12 +19,8 @@ const meta: Meta<TagStatusProps> = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TagStatusProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { variant: "info", children: "Info" },
-};
+});

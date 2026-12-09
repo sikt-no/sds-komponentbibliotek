@@ -7,75 +7,71 @@ import {
   TableHeader,
   TableBody,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InputDatepicker } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/InputDatepicker/InputDatepicker",
   component: InputDatepicker,
-} satisfies Meta<typeof InputDatepicker>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   args: {
     label: "Label",
     onValueChange: (e) => {
       console.log(e);
     },
   },
-} satisfies Story;
+});
 
-export const WithDate = {
+export const WithDate = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: parseDate(new Date().toISOString().substring(0, 10)),
   },
-} satisfies Story;
+});
 
-export const WithTime: Story = {
+export const WithTime = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: parseAbsoluteToLocal(new Date().toISOString()),
     granularity: "minute",
   },
-} satisfies Story;
+});
 
-export const WithMinAndMaxValue = {
+export const WithMinAndMaxValue = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     minValue: parseDate(new Date().toISOString().substring(0, 10)),
     maxValue: parseDate(new Date().toISOString().substring(0, 10)),
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-} satisfies Story;
+});
 
-export const WithCustomLocale: Story = {
+export const WithCustomLocale = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     lang: "en-GB",
   },
-} satisfies Story;
+});
 
-export const WithClearOption: Story = {
+export const WithClearOption = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     clearActionProps: {
       "aria-label": "Clear date",
       onClick: () => {
@@ -83,9 +79,9 @@ export const WithClearOption: Story = {
       },
     },
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
     "aria-labelledby": "rowTitle columnTitle",
   },
@@ -111,4 +107,4 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});

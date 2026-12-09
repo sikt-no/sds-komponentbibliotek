@@ -7,48 +7,44 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { TextInput } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Input/Text",
   component: TextInput,
-} satisfies Meta<typeof TextInput>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   args: {
     label: "Label",
     onChange: console.log,
   },
-} satisfies Story;
+});
 
-export const WithCustomIcon = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <InfoIcon />,
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithError = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
     "aria-labelledby": "rowTitle columnTitle",
     placeholder: "",
@@ -75,13 +71,13 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});
 
-export const Readonly = {
+export const Readonly = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: "Value",
     readOnly: true,
     helpText: "Readonly",
   },
-} satisfies Story;
+});

@@ -1,18 +1,14 @@
 import { InfoIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Tag } from "../../../index";
 import { NavigationCard, NavigationCardProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: NavigationCardProps }>().meta({
   title: "SD3/NavigationCard",
   component: NavigationCard,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<NavigationCardProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     href: "#route",
     children: [
@@ -25,9 +21,9 @@ export const Default: Story = {
       </NavigationCard.Content>,
     ],
   },
-};
+});
 
-export const WithTag: Story = {
+export const WithTag = meta.story({
   args: {
     href: "#route",
     children: [
@@ -43,4 +39,4 @@ export const WithTag: Story = {
       </Tag>,
     ],
   },
-};
+});

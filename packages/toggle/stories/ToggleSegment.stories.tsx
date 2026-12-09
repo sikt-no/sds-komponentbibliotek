@@ -1,21 +1,18 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   ToggleSegment,
   ToggleSegmentProps,
   ToggleSegmentOption,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ToggleSegmentProps }>().meta({
   title: "SDS/Components/Toggle/ToggleSegment",
   component: ToggleSegment,
-};
+  args: { legend: "Toggle segment", children: null },
+});
 
-export default meta;
-
-type Story = StoryObj<ToggleSegmentProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => {
     const [checkedOption, setCheckedOption] = useState("1");
 
@@ -51,20 +48,16 @@ export const Default: Story = {
       </ToggleSegment>
     );
   },
-};
+});
 
-export const WithFixedWidth: Story = {
-  ...Default,
+export const WithFixedWidth = Default.extend({
   args: {
-    ...Default.args,
     variant: "fixed",
   },
-};
+});
 
-export const WithVerticalOrientation: Story = {
-  ...Default,
+export const WithVerticalOrientation = Default.extend({
   args: {
-    ...Default.args,
     orientation: "vertical",
   },
-};
+});

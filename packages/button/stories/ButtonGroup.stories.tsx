@@ -1,17 +1,13 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { NavigateToNextIcon, NavigateToPreviousIcon } from "../../icons/index";
 import { Button, ButtonGroup, ButtonGroupProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ButtonGroupProps }>().meta({
   title: "SDS/Components/Button/ButtonGroup",
   component: ButtonGroup,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ButtonGroupProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: (
       <>
@@ -29,4 +25,4 @@ export const Default: Story = {
       </>
     ),
   },
-};
+});

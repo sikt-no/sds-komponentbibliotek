@@ -1,16 +1,12 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Pagination, PaginationProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: PaginationProps }>().meta({
   title: "SDS/Components/Pagination",
   component: Pagination,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<PaginationProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     "aria-label": "Sample pagination",
     count: 10,
@@ -19,4 +15,4 @@ export const Default: Story = {
       console.log(event, `click handler index ${index}`);
     },
   },
-};
+});

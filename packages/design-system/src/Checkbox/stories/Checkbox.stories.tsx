@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Fieldset } from "../../Fieldset";
 import { Checkbox, type CheckboxProps } from "../index";
 
-const meta: Meta<CheckboxProps> = {
+const meta = preview.type<{ args: CheckboxProps }>().meta({
   title: "SD3/Checkbox/Checkbox",
   component: Checkbox,
   parameters: {
@@ -19,21 +19,17 @@ const meta: Meta<CheckboxProps> = {
   args: {
     children: "Godta vilkår",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<CheckboxProps>;
-
-export const Default: Story = {};
-
-export const Checked: Story = {
+export const Checked = meta.story({
   args: {
     defaultChecked: true,
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: {
     indeterminate: true,
   },
@@ -45,42 +41,42 @@ export const Indeterminate: Story = {
       },
     },
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});
 
-export const DisabledChecked: Story = {
+export const DisabledChecked = meta.story({
   args: {
     disabled: true,
     defaultChecked: true,
   },
-};
+});
 
-export const DisabledIndeterminate: Story = {
+export const DisabledIndeterminate = meta.story({
   args: {
     disabled: true,
     indeterminate: true,
   },
-};
+});
 
-export const Critical: Story = {
+export const Critical = meta.story({
   args: {
     "aria-invalid": true,
   },
-};
+});
 
-export const CriticalChecked: Story = {
+export const CriticalChecked = meta.story({
   args: {
     "aria-invalid": true,
     defaultChecked: true,
   },
-};
+});
 
-export const WithFieldset: Story = {
+export const WithFieldset = meta.story({
   parameters: {
     docs: {
       description: {
@@ -108,4 +104,4 @@ export const WithFieldset: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});

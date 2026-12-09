@@ -1,16 +1,12 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ListProps, UnorderedList, ListItem } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ListProps }>().meta({
   title: "SDS/Components/List/Unordered",
   component: UnorderedList,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ListProps>;
-
-export const List: Story = {
+export const List = meta.story({
   args: {
     children: [
       <ListItem key={0}>First Item</ListItem>,
@@ -18,9 +14,9 @@ export const List: Story = {
       <ListItem key={2}>Third Item</ListItem>,
     ],
   },
-};
+});
 
-export const Nested: Story = {
+export const Nested = meta.story({
   args: {
     children: [
       <ListItem key={0}>First Item</ListItem>,
@@ -34,4 +30,4 @@ export const Nested: Story = {
       <ListItem key={3}>Third Item</ListItem>,
     ],
   },
-};
+});

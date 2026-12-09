@@ -1,17 +1,13 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { List, OrderedListProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: OrderedListProps }>().meta({
   title: "SD3/List/Ordered",
   component: List.Ordered,
   subcomponents: { "List.Item": List.Item },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<OrderedListProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: [
       <List.Item key={0}>First Item</List.Item>,
@@ -25,4 +21,4 @@ export const Default: Story = {
       <List.Item key={2}>Third Item</List.Item>,
     ],
   },
-};
+});

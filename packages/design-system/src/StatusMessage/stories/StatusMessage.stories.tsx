@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentType } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { List } from "../../List";
 import { Link } from "../../Typography";
@@ -10,7 +10,7 @@ type StoryArgs = StatusMessageProps & {
   description?: string;
 };
 
-const meta: Meta<StoryArgs> = {
+const meta = preview.type<{ args: StoryArgs }>().meta({
   title: "SD3/StatusMessage",
   component: StatusMessage as ComponentType<StoryArgs>,
   parameters: {
@@ -33,13 +33,9 @@ const meta: Meta<StoryArgs> = {
       table: { category: "Composition" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<StoryArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: "Kontaktinformasjon",
     description:
@@ -53,9 +49,9 @@ export const Default: Story = {
       )}
     </StatusMessage>
   ),
-};
+});
 
-export const DescriptionOnly: Story = {
+export const DescriptionOnly = meta.story({
   render: (args) => (
     <StatusMessage {...args}>
       <StatusMessage.Description>
@@ -65,9 +61,9 @@ export const DescriptionOnly: Story = {
       </StatusMessage.Description>
     </StatusMessage>
   ),
-};
+});
 
-export const WithLinks: Story = {
+export const WithLinks = meta.story({
   render: (args) => (
     <StatusMessage {...args}>
       <StatusMessage.Title>Trenger du hjelp?</StatusMessage.Title>
@@ -86,9 +82,9 @@ export const WithLinks: Story = {
       </StatusMessage.Body>
     </StatusMessage>
   ),
-};
+});
 
-export const ErrorSummary: Story = {
+export const ErrorSummary = meta.story({
   args: {
     variant: "critical",
     role: "alert",
@@ -122,9 +118,9 @@ export const ErrorSummary: Story = {
       },
     },
   },
-};
+});
 
-export const Alert: Story = {
+export const Alert = meta.story({
   args: {
     variant: "success",
     role: "status",
@@ -146,9 +142,9 @@ export const Alert: Story = {
       },
     },
   },
-};
+});
 
-export const GuidePanel: Story = {
+export const GuidePanel = meta.story({
   render: (args) => (
     <StatusMessage {...args}>
       <StatusMessage.Title>Automatisk henting av data</StatusMessage.Title>
@@ -171,4 +167,4 @@ export const GuidePanel: Story = {
       },
     },
   },
-};
+});

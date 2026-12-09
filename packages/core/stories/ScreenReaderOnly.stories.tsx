@@ -1,16 +1,12 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ScreenReaderOnly, ScreenReaderOnlyProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ScreenReaderOnlyProps }>().meta({
   title: "SDS/Core/ScreenReaderOnly",
   component: ScreenReaderOnly,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ScreenReaderOnlyProps>;
-
-export const Focusable: Story = {
+export const Focusable = meta.story({
   args: {
     isFocusable: true,
     children: (
@@ -19,4 +15,4 @@ export const Focusable: Story = {
       </a>
     ),
   },
-};
+});

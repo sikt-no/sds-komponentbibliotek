@@ -1,10 +1,10 @@
 import { ArchiveIcon, ConfirmIcon, EditIcon, EmailIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Paragraph } from "../../Typography";
 import { ToggleGroup, type ToggleGroupProps } from "../index";
 
-const meta: Meta<ToggleGroupProps> = {
+const meta = preview.type<{ args: ToggleGroupProps }>().meta({
   title: "SD3/Toggle Group",
   component: ToggleGroup,
   subcomponents: { "ToggleGroup.Item": ToggleGroup.Item },
@@ -26,12 +26,9 @@ const meta: Meta<ToggleGroupProps> = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<ToggleGroupProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     "aria-label": "Mail folder",
     defaultValue: "inbox",
@@ -44,9 +41,9 @@ export const Default: Story = {
       <ToggleGroup.Item value="sent">Sent</ToggleGroup.Item>
     </ToggleGroup>
   ),
-};
+});
 
-export const WithIcons: Story = {
+export const WithIcons = meta.story({
   args: {
     "aria-label": "Mail folder",
     defaultValue: "inbox",
@@ -79,7 +76,7 @@ export const WithIcons: Story = {
       </ToggleGroup.Item>
     </ToggleGroup>
   ),
-};
+});
 
 const descriptions: Record<string, string> = {
   inbox:
@@ -91,7 +88,7 @@ const descriptions: Record<string, string> = {
   sent: "Sent shows messages you've sent to others. Open one to see the history or forward it.",
 };
 
-export const SwitchingContent: Story = {
+export const SwitchingContent = meta.story({
   render: () => {
     const [value, setValue] = useState("inbox");
     return (
@@ -124,9 +121,9 @@ export const SwitchingContent: Story = {
       },
     },
   },
-};
+});
 
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   args: {
     "aria-label": "Mail folder",
     defaultValue: "inbox",
@@ -163,9 +160,9 @@ export const IconOnly: Story = {
       },
     },
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     "aria-label": "Mail folder",
     defaultValue: "inbox",
@@ -187,11 +184,11 @@ export const Disabled: Story = {
       },
     },
   },
-};
+});
 
 const themes = ["main", "neutral", "critical"] as const;
 
-export const Themes: Story = {
+export const Themes = meta.story({
   render: () => (
     <div style={{ display: "grid", gap: "1rem" }}>
       {themes.map((theme) => (
@@ -224,9 +221,9 @@ export const Themes: Story = {
       },
     },
   },
-};
+});
 
-export const ItemDisabled: Story = {
+export const ItemDisabled = meta.story({
   args: {
     "aria-label": "Mail folder",
     defaultValue: "inbox",
@@ -249,4 +246,4 @@ export const ItemDisabled: Story = {
       },
     },
   },
-};
+});

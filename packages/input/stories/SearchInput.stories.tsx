@@ -1,16 +1,12 @@
 import { LocationIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import React, { useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InputProps, SearchInput } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: InputProps }>().meta({
   title: "SDS/Components/Input/Search",
   component: SearchInput,
-};
-
-export default meta;
-
-type Story = StoryObj<InputProps>;
+});
 
 const SearchInputWrapper = (props: InputProps) => {
   const [value, setValue] = useState("");
@@ -39,7 +35,7 @@ const SearchInputWrapper = (props: InputProps) => {
   );
 };
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Label",
     actionProps: {
@@ -51,9 +47,9 @@ export const Default: Story = {
     },
   },
   render: (args) => <SearchInputWrapper {...args} />,
-};
+});
 
-export const WithClearButton: Story = {
+export const WithClearButton = meta.story({
   render: () => (
     <SearchInput
       label="Label"
@@ -67,29 +63,29 @@ export const WithClearButton: Story = {
     />
   ),
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <LocationIcon />,
   },
-};
+});
 
-export const WithCustomIcon: Story = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <LocationIcon />,
   },
   render: (args) => <SearchInputWrapper {...args} />,
-};
+});
 
-export const WithHelpText: Story = {
-  args: { ...Default.args, helpText: "Helpful text" },
+export const WithHelpText = meta.story({
+  args: { ...Default.input.args, helpText: "Helpful text" },
   render: (args) => <SearchInputWrapper {...args} />,
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
   render: (args) => <SearchInputWrapper {...args} />,
-};
+});

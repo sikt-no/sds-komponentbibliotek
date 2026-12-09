@@ -1,19 +1,15 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import {
   Paragraph as Component,
   ParagraphProps as ComponentProps,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ComponentProps }>().meta({
   title: "SD3/Typography/Paragraph",
   component: Component,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ComponentProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Typography",
     size: "md",
@@ -26,4 +22,4 @@ export const Default: Story = {
       },
     },
   },
-};
+});

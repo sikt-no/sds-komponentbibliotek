@@ -1,13 +1,12 @@
 import { Header } from "@sikt/sds-header";
+import preview from "../../../apps/storybook/.storybook/preview";
 import "@sikt/sds-header/dist/index.css";
-
-import { Meta, StoryObj } from "@storybook/react-vite";
 import {
   ApplicationStatus as Component,
   ApplicationStatusProps,
 } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ApplicationStatusProps }>().meta({
   title: "SDS/Components/Message/Application Status",
   component: Component,
   argTypes: {
@@ -18,23 +17,19 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ApplicationStatusProps>;
-
-export const ApplicationStatus: Story = {
+export const ApplicationStatus = meta.story({
   args: {
     children: "Message",
     variant: "info",
   },
-};
+});
 
-export const ApplicationStatusWithHeader: Story = {
+export const ApplicationStatusWithHeader = meta.story({
   args: {
     children: "Message",
     variant: "info",
   },
   render: (args) => <Header applicationStatus={<Component {...args} />} />,
-};
+});

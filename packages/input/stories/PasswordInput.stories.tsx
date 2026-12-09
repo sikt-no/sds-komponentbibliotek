@@ -1,40 +1,36 @@
 import { UserProfileCircleIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InputProps, PasswordInput } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: InputProps }>().meta({
   title: "SDS/Components/Input/Password",
   component: PasswordInput,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InputProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Label",
   },
-};
+});
 
-export const WithCustomIcon: Story = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <UserProfileCircleIcon />,
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-};
+});

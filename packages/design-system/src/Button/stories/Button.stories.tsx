@@ -1,6 +1,6 @@
 import { ConfirmIcon, NavigateToNextIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, ComponentType } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import {
   iconArgType,
   type IconComponent,
@@ -29,7 +29,7 @@ type StoryArgs = ComponentProps<"button"> & {
   position?: ButtonGroupProps["position"];
 };
 
-const meta: Meta<StoryArgs> = {
+const meta = preview.type<{ args: StoryArgs }>().meta({
   title: "SD3/Button",
   component: Button as ComponentType<StoryArgs>,
   parameters: {
@@ -56,13 +56,9 @@ const meta: Meta<StoryArgs> = {
       if: { arg: "icon", truthy: true },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<StoryArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Label",
     icon: null,
@@ -83,9 +79,9 @@ export const Default: Story = {
       )}
     </Button>
   ),
-};
+});
 
-export const IconLeft: Story = {
+export const IconLeft = meta.story({
   render: (args) => (
     <Button {...args}>
       <Button.Icon>
@@ -101,9 +97,9 @@ export const IconLeft: Story = {
       },
     },
   },
-};
+});
 
-export const IconRight: Story = {
+export const IconRight = meta.story({
   render: (args) => (
     <Button {...args}>
       Label
@@ -119,9 +115,9 @@ export const IconRight: Story = {
       },
     },
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
     "aria-busy": true,
   },
@@ -141,9 +137,9 @@ export const Loading: Story = {
       },
     },
   },
-};
+});
 
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   args: {
     "aria-label": "Lukk",
     icon: "close" as unknown as IconComponent,
@@ -169,9 +165,9 @@ export const IconOnly: Story = {
       },
     },
   },
-};
+});
 
-export const AsChildLink: Story = {
+export const AsChildLink = meta.story({
   args: {
     asChild: true,
   },
@@ -188,9 +184,9 @@ export const AsChildLink: Story = {
       },
     },
   },
-};
+});
 
-export const AvatarLeft: Story = {
+export const AvatarLeft = meta.story({
   render: (args) => (
     <Button {...args}>
       <Button.Avatar>
@@ -206,9 +202,9 @@ export const AvatarLeft: Story = {
       },
     },
   },
-};
+});
 
-export const AvatarRight: Story = {
+export const AvatarRight = meta.story({
   render: (args) => (
     <Button {...args}>
       Label
@@ -229,9 +225,9 @@ export const AvatarRight: Story = {
       },
     },
   },
-};
+});
 
-export const WithButtonGroup: Story = {
+export const WithButtonGroup = meta.story({
   args: {
     direction: "horizontal",
     position: "right",
@@ -274,4 +270,4 @@ export const WithButtonGroup: Story = {
       </Button>
     </Button.Group>
   ),
-};
+});

@@ -1,12 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useId } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { Heading2, Heading3, Paragraph } from "../../Typography";
 import { Dialog, type DialogProps } from "../index";
 
-const meta: Meta<DialogProps> = {
+const meta = preview.type<{ args: DialogProps }>().meta({
   title: "SD3/Dialog",
   component: Dialog,
+  args: { id: "" },
   parameters: {
     docs: {
       description: {
@@ -16,19 +17,16 @@ const meta: Meta<DialogProps> = {
     },
   },
   argTypes: {
+    id: { control: false, table: { disable: true } },
     open: { control: "boolean" },
     closedby: {
       control: { type: "inline-radio" },
       options: ["any", "closerequest", "none"],
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<DialogProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => {
     const id = useId();
     const titleId = `${id}-title`;
@@ -70,9 +68,9 @@ export const Default: Story = {
       </>
     );
   },
-};
+});
 
-export const Scrolling: Story = {
+export const Scrolling = meta.story({
   render: (args) => {
     const id = useId();
     const titleId = `${id}-title`;
@@ -217,9 +215,9 @@ export const Scrolling: Story = {
       </>
     );
   },
-};
+});
 
-export const WithCloseButton: Story = {
+export const WithCloseButton = meta.story({
   render: (args) => {
     const id = useId();
     const titleId = `${id}-title`;
@@ -250,4 +248,4 @@ export const WithCloseButton: Story = {
       </>
     );
   },
-};
+});

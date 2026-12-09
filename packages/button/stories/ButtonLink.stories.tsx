@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import {
   NavigateToNextIcon,
   NavigateToPreviousIcon,
@@ -11,7 +11,7 @@ import { Notification } from "../../notification/index";
 import { ButtonLink, ButtonLinkProps } from "../index";
 import "../../notification/dist/index.css";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ButtonLinkProps }>().meta({
   title: "SDS/Components/Button/Link",
   component: ButtonLink,
   argTypes: {
@@ -22,57 +22,53 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ButtonLinkProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: "Button Link", href: "#link" },
-};
+});
 
-export const IconRight: Story = {
+export const IconRight = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <NavigateToNextIcon />,
   },
-};
+});
 
-export const IconLeft: Story = {
+export const IconLeft = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <NavigateToPreviousIcon />,
     iconVariant: "left",
   },
-};
+});
 
-export const IconOnly: Story = {
+export const IconOnly = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <NavigateToNextIcon />,
     iconVariant: "only",
   },
-};
+});
 
-export const Small: Story = {
+export const Small = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     size: "small",
   },
-};
+});
 
-export const AsChild: Story = {
+export const AsChild = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     children: <a href="/path/to/target">Link</a>,
     asChild: true,
     icon: <NavigateToNextIcon />,
     iconVariant: "only",
   },
-};
+});
 
-export const WithNotification: Story = {
+export const WithNotification = meta.story({
   args: {
     children: "View alerts",
     href: "#alerts",
@@ -81,9 +77,9 @@ export const WithNotification: Story = {
     iconVariant: "only",
     notification: <Notification count={5} />,
   },
-};
+});
 
-export const WithNotificationMaxCount: Story = {
+export const WithNotificationMaxCount = meta.story({
   args: {
     children: "Inbox",
     href: "#inbox",
@@ -92,9 +88,9 @@ export const WithNotificationMaxCount: Story = {
     iconVariant: "only",
     notification: <Notification count={150} maxCount={99} />,
   },
-};
+});
 
-export const WithNotificationAndText: Story = {
+export const WithNotificationAndText = meta.story({
   args: {
     children: "View all messages",
     href: "#messages",
@@ -103,9 +99,9 @@ export const WithNotificationAndText: Story = {
     iconVariant: "right",
     notification: <Notification count={12} maxCount={9} />,
   },
-};
+});
 
-export const WithFeedbackNotification: Story = {
+export const WithFeedbackNotification = meta.story({
   args: {
     children: "User feedback",
     href: "#feedback",
@@ -114,4 +110,4 @@ export const WithFeedbackNotification: Story = {
     iconVariant: "left",
     notification: <Notification count={3} />,
   },
-};
+});

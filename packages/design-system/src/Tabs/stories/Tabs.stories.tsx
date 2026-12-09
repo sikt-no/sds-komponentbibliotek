@@ -1,12 +1,13 @@
 import { UserProfileIcon, SettingsIcon } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Badge } from "../../Badge";
 import { Tag } from "../../Tag";
 import { Tabs, type TabsProps } from "../index";
 
-const meta: Meta<TabsProps> = {
+const meta = preview.type<{ args: TabsProps }>().meta({
   title: "SD3/Tabs",
   component: Tabs,
+  args: { children: null },
   subcomponents: {
     "Tabs.List": Tabs.List,
     "Tabs.Tab": Tabs.Tab,
@@ -30,12 +31,9 @@ const meta: Meta<TabsProps> = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-};
-export default meta;
+});
 
-type Story = StoryObj<TabsProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     defaultValue: "account",
   },
@@ -51,9 +49,9 @@ export const Default: Story = {
       <Tabs.Panel value="language">Language preferences.</Tabs.Panel>
     </Tabs>
   ),
-};
+});
 
-export const WithIconAndSlot: Story = {
+export const WithIconAndSlot = meta.story({
   args: {
     defaultValue: "profile",
   },
@@ -97,9 +95,9 @@ export const WithIconAndSlot: Story = {
       },
     },
   },
-};
+});
 
-export const HorizontalScroll: Story = {
+export const HorizontalScroll = meta.story({
   args: {
     defaultValue: "overview",
   },
@@ -133,4 +131,4 @@ export const HorizontalScroll: Story = {
       },
     },
   },
-};
+});

@@ -1,27 +1,23 @@
 import { Button } from "@sikt/sds-button";
 import { Link, Heading3 } from "@sikt/sds-core";
 import { UnorderedList, ListItem } from "@sikt/sds-list";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Footer } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Footer",
   component: Footer,
-} satisfies Meta<typeof Footer>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     lang: "nb",
   },
-};
+});
 
-export const WithContent: Story = {
+export const WithContent = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     children: [
       <div key={0}>
         <Heading3 size="xxs">Header</Heading3>
@@ -42,4 +38,4 @@ export const WithContent: Story = {
       </div>,
     ],
   },
-};
+});

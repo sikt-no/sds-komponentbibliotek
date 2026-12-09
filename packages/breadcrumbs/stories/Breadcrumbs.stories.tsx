@@ -1,23 +1,19 @@
 import { HomeLandingIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Link } from "../../core/index";
 import type { BreadcrumbsProps } from "../index";
 import { Breadcrumbs, BreadcrumbItem } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: BreadcrumbsProps }>().meta({
   title: "SDS/Components/Breadcrumbs",
   component: Breadcrumbs,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<BreadcrumbsProps>;
-
-const Template: Story = {
+const Template = {
   args: {
     "aria-label": "Navigation path",
   },
-  render: (args) => (
+  render: (args: BreadcrumbsProps) => (
     <Breadcrumbs {...args}>
       <BreadcrumbItem>
         <Link href="/">Level 1</Link>
@@ -30,7 +26,7 @@ const Template: Story = {
   ),
 };
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     ...Template.args,
   },
@@ -47,6 +43,6 @@ export const WithIcon: Story = {
       <BreadcrumbItem>Current page</BreadcrumbItem>
     </Breadcrumbs>
   ),
-};
+});
 
-export const Default: Story = { ...Template };
+export const Default = meta.story({ ...Template });

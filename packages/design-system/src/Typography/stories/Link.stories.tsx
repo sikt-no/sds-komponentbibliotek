@@ -1,17 +1,13 @@
 import { NavigateToNextIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Link as Component, LinkProps as ComponentProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ComponentProps }>().meta({
   title: "SD3/Typography/Link",
   component: Component,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ComponentProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Typography",
     href: "#",
@@ -24,32 +20,32 @@ export const Default: Story = {
       },
     },
   },
-};
+});
 
-export const External: Story = {
+export const External = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     target: "_blank",
   },
-};
+});
 
-export const Phone: Story = {
+export const Phone = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     href: "tel:#",
   },
-};
+});
 
-export const Mail: Story = {
+export const Mail = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     href: "mailto:#",
   },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     children: (
       <>
         Typography
@@ -59,11 +55,11 @@ export const WithIcon: Story = {
       </>
     ),
   },
-};
+});
 
-export const ExternalMultiline: Story = {
+export const ExternalMultiline = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     isExternal: true,
     children: "The market fit team has been doing",
   },
@@ -78,4 +74,4 @@ export const ExternalMultiline: Story = {
       </div>
     ),
   ],
-};
+});

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { InputChip, InputChipProps } from "../index";
 
-const meta: Meta<InputChipProps> = {
+const meta = preview.type<{ args: InputChipProps }>().meta({
   title: "SD3/Chip/InputChip",
   component: InputChip,
   parameters: {
@@ -15,17 +15,13 @@ const meta: Meta<InputChipProps> = {
   argTypes: {
     children: { control: { type: "text" } },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InputChipProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: "Oslo" },
-};
+});
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
   render: () => {
     const [chips, setChips] = useState(["Oslo", "Bergen", "Trondheim"]);
     return (
@@ -44,4 +40,4 @@ export const Multiple: Story = {
       </div>
     );
   },
-};
+});

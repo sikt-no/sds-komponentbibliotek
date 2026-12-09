@@ -1,21 +1,19 @@
 import { Button } from "@sikt/sds-button";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useId } from "react";
 import { useArgs } from "storybook/preview-api";
+import { fn } from "storybook/test";
+import preview from "../../../apps/storybook/.storybook/preview";
 
 import type { DialogProps } from "../index";
 import { Dialog } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: DialogProps }>().meta({
   title: "SDS/Components/Dialog",
   component: Dialog,
-};
+  args: { open: false, onClose: fn() },
+});
 
-export default meta;
-
-type Story = StoryObj<DialogProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     heading: "Welcome to Our Newsletter",
     subheading: "Stay Informed and Inspired",
@@ -85,9 +83,9 @@ export const Default: Story = {
       </>
     );
   },
-};
+});
 
-export const NonModal: Story = {
+export const NonModal = meta.story({
   args: {
     modal: false,
     heading: "Welcome to Our Newsletter",
@@ -158,9 +156,9 @@ export const NonModal: Story = {
       </>
     );
   },
-};
+});
 
-export const Drawer: Story = {
+export const Drawer = meta.story({
   args: {
     drawer: "left",
     heading: "Filter",
@@ -210,7 +208,7 @@ export const Drawer: Story = {
       </>
     );
   },
-};
+});
 
 const shortContent = (
   <p>

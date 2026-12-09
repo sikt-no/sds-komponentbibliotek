@@ -1,8 +1,8 @@
 import { InfoIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { TagCategory, TagCategoryProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: TagCategoryProps }>().meta({
   title: "SDS/Components/Tag/Category",
   component: TagCategory,
   argTypes: {
@@ -19,22 +19,18 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TagCategoryProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Category",
     category: "1",
   },
-};
+});
 
-export const IconLeft: Story = {
+export const IconLeft = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <InfoIcon />,
   },
-};
+});

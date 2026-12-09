@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 
 import { InlineMessage, InlineMessageProps } from "../index";
 
-const meta: Meta<InlineMessageProps> = {
+const meta = preview.type<{ args: InlineMessageProps }>().meta({
   title: "SD3/InlineMessage",
   component: InlineMessage,
   parameters: {
@@ -19,17 +19,13 @@ const meta: Meta<InlineMessageProps> = {
       table: { type: { summary: "ReactNode" } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InlineMessageProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { children: "Inline message" },
-};
+});
 
-export const Wrapping: Story = {
+export const Wrapping = meta.story({
   args: {
     children:
       "Passordet må være minst 12 tegn og inneholde både store og små bokstaver, tall og et spesialtegn.",
@@ -48,4 +44,4 @@ export const Wrapping: Story = {
       },
     },
   },
-};
+});

@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { GuidePanel as Component, GuidePanelProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: GuidePanelProps }>().meta({
   title: "SDS/Components/Message/Guide Panel",
   component: Component,
   argTypes: {
@@ -12,15 +12,11 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<GuidePanelProps>;
-
-export const GuidePanel: Story = {
+export const GuidePanel = meta.story({
   args: {
     children: "Message",
     variant: "info",
   },
-};
+});

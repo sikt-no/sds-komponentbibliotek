@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ChipButton, ChipButtonProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: ChipButtonProps }>().meta({
   title: "SDS/Components/Chip/Button",
   component: ChipButton,
   argTypes: {
@@ -13,15 +13,11 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<ChipButtonProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Button",
     onClick: action("onClick"),
   },
-};
+});

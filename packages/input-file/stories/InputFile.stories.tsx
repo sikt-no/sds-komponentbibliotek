@@ -1,18 +1,14 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Popover } from "../../popover/index";
 import { InputFile, InputFileProps, FileList, FileListItem } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: InputFileProps }>().meta({
   title: "SDS/Components/InputFile",
   component: InputFile,
   subcomponents: { FileList, FileListItem },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InputFileProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Label",
     "aria-label": "Label",
@@ -53,11 +49,11 @@ export const Default: Story = {
       </FileList>
     </InputFile>
   ),
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
@@ -90,4 +86,4 @@ export const WithError: Story = {
       </FileList>
     </InputFile>
   ),
-};
+});

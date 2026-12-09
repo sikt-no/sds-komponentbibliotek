@@ -3,8 +3,8 @@ import {
   SortContentIcon,
   SortDescendingIcon,
 } from "@sikt/sds-icons";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ComponentType, useMemo, useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { Checkbox } from "../../Checkbox";
 import { Table, type TableProps } from "../index";
@@ -57,7 +57,7 @@ const groceries = [
   { navn: "Egg", pris: 31, moms: "25%", antall: 2 },
 ];
 
-const meta: Meta<StoryArgs> = {
+const meta = preview.type<{ args: StoryArgs }>().meta({
   title: "SD3/Table",
   component: Table as ComponentType<StoryArgs>,
   parameters: {
@@ -75,13 +75,9 @@ const meta: Meta<StoryArgs> = {
       table: { category: "Composition" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<StoryArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     captionText: "Kontakter",
   },
@@ -106,9 +102,9 @@ export const Default: Story = {
       </tbody>
     </Table>
   ),
-};
+});
 
-export const CaptionUnderTable: Story = {
+export const CaptionUnderTable = meta.story({
   args: {
     captionText: "Kontakter per 3. desember 2026. Kilde: internt register.",
   },
@@ -141,9 +137,9 @@ export const CaptionUnderTable: Story = {
       },
     },
   },
-};
+});
 
-export const CaptionHidden: Story = {
+export const CaptionHidden = meta.story({
   args: {
     captionText: "Kontakter",
   },
@@ -176,9 +172,9 @@ export const CaptionHidden: Story = {
       },
     },
   },
-};
+});
 
-export const RowHeadings: Story = {
+export const RowHeadings = meta.story({
   args: {
     captionText: "Kontakter",
   },
@@ -211,9 +207,9 @@ export const RowHeadings: Story = {
       },
     },
   },
-};
+});
 
-export const KeyValue: Story = {
+export const KeyValue = meta.story({
   args: {
     captionText: "Kontaktdetaljer",
   },
@@ -244,12 +240,12 @@ export const KeyValue: Story = {
       },
     },
   },
-};
+});
 
 type SortColumn = "navn" | "antall";
 type SortDirection = "ascending" | "descending";
 
-export const Sortable: Story = {
+export const Sortable = meta.story({
   args: {
     striped: true,
     captionText: "Handleliste (sorterbar)",
@@ -343,9 +339,9 @@ export const Sortable: Story = {
       },
     },
   },
-};
+});
 
-export const CheckboxColumn: Story = {
+export const CheckboxColumn = meta.story({
   args: {
     captionText: "Byer",
   },
@@ -387,9 +383,9 @@ export const CheckboxColumn: Story = {
       },
     },
   },
-};
+});
 
-export const SecondaryCellText: Story = {
+export const SecondaryCellText = meta.story({
   args: {
     captionText: "Kontakter",
   },
@@ -423,9 +419,9 @@ export const SecondaryCellText: Story = {
       },
     },
   },
-};
+});
 
-export const NumericColumns: Story = {
+export const NumericColumns = meta.story({
   args: {
     captionText: "Handleliste",
   },
@@ -460,4 +456,4 @@ export const NumericColumns: Story = {
       },
     },
   },
-};
+});

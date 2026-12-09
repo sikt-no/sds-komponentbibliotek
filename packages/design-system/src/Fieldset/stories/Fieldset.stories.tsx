@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Checkbox } from "../../Checkbox";
 import { Field } from "../../Field";
 import { Input } from "../../Input";
@@ -14,9 +14,10 @@ type DefaultArgs = FieldsetProps & {
   validationMessage?: boolean;
 };
 
-const meta: Meta<DefaultArgs> = {
+const meta = preview.type<{ args: DefaultArgs }>().meta({
   title: "SD3/Fieldset",
   component: Fieldset,
+  args: { children: null },
   parameters: {
     docs: {
       description: {
@@ -25,6 +26,7 @@ const meta: Meta<DefaultArgs> = {
     },
   },
   argTypes: {
+    children: { control: false, table: { disable: true } },
     size: {
       control: { type: "radio" },
       options: ["medium", "large"],
@@ -41,13 +43,9 @@ const meta: Meta<DefaultArgs> = {
       table: { category: "Composition" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<DefaultArgs>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { description: true },
   render: ({ description, validationMessage, ...args }) => (
     <Fieldset {...args}>
@@ -75,9 +73,9 @@ export const Default: Story = {
       ) : null}
     </Fieldset>
   ),
-};
+});
 
-export const WithCheckboxes: Story = {
+export const WithCheckboxes = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Notifications</Fieldset.Legend>
@@ -97,9 +95,9 @@ export const WithCheckboxes: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const WithRadioButtons: Story = {
+export const WithRadioButtons = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Choose a plan</Fieldset.Legend>
@@ -119,9 +117,9 @@ export const WithRadioButtons: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const HorizontalRadios: Story = {
+export const HorizontalRadios = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Choose a size</Fieldset.Legend>
@@ -141,9 +139,9 @@ export const HorizontalRadios: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const WithFields: Story = {
+export const WithFields = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Contact information</Fieldset.Legend>
@@ -174,9 +172,9 @@ export const WithFields: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const WithDateFields: Story = {
+export const WithDateFields = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Date of birth</Fieldset.Legend>
@@ -192,9 +190,9 @@ export const WithDateFields: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const WithValidation: Story = {
+export const WithValidation = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>Choose a plan</Fieldset.Legend>
@@ -214,9 +212,9 @@ export const WithValidation: Story = {
       </Fieldset.ValidationMessage>
     </Fieldset>
   ),
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: { disabled: true },
   render: (args) => (
     <Fieldset {...args}>
@@ -234,9 +232,9 @@ export const Disabled: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const LegendWithHeading: Story = {
+export const LegendWithHeading = meta.story({
   parameters: {
     docs: {
       description: {
@@ -265,9 +263,9 @@ export const LegendWithHeading: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});
 
-export const LegendWithTag: Story = {
+export const LegendWithTag = meta.story({
   render: (args) => (
     <Fieldset {...args}>
       <Fieldset.Legend>
@@ -287,4 +285,4 @@ export const LegendWithTag: Story = {
       </Fieldset.Content>
     </Fieldset>
   ),
-};
+});

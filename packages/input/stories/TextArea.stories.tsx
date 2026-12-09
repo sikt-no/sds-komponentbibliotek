@@ -1,56 +1,52 @@
 import { InfoIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { TextAreaProps, TextArea } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: TextAreaProps }>().meta({
   title: "SDS/Components/Input/TextArea",
   component: TextArea,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TextAreaProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Label",
   },
-};
+});
 
-export const WithRows: Story = {
+export const WithRows = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     rows: 10,
   },
-};
+});
 
-export const WithCustomIcon: Story = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     icon: <InfoIcon />,
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-};
+});
 
-export const Readonly: Story = {
+export const Readonly = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: "Value",
     readOnly: true,
     helpText: "Readonly",
   },
-};
+});

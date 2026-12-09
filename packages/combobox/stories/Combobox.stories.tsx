@@ -1,17 +1,13 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Combobox, type ComboboxProps, type ComboboxItem } from "../index";
 
-const meta = {
+const meta = preview.type<{ args: ComboboxProps }>().meta({
   title: "SDS/Components/Combobox",
   component: Combobox,
-} satisfies Meta<typeof Combobox>;
+});
 
-export default meta;
-
-type Story = StoryObj<ComboboxProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Choose flavor of ice cream",
     lang: "en",
@@ -27,13 +23,13 @@ export const Default: Story = {
       { label: "Hazelnut", value: "8" },
     ],
     defaultSelected: { label: "Vanilla", value: "4" },
-    onSelectedChange: (value) => {
+    onSelectedChange: (value: ComboboxItem | null) => {
       console.log("Selected:", value);
     },
   },
-};
+});
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
   args: {
     label: "Choose flavors of ice cream",
     lang: "en",
@@ -57,31 +53,31 @@ export const Multiple: Story = {
       console.log("Selected:", value);
     },
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-};
+});
 
-export const NoChips: Story = {
+export const NoChips = meta.story({
   args: {
-    ...Multiple.args,
+    ...Multiple.input.args,
     noChips: true,
   },
-};
+});
 
-export const WithGroupedOptions: Story = {
+export const WithGroupedOptions = meta.story({
   args: {
     label: "Choose a food item",
     lang: "en",
@@ -109,20 +105,23 @@ export const WithGroupedOptions: Story = {
         options: [{ label: "Pizza", value: "pizza" }],
       },
     ],
-    onSelectedChange: (value) => {
+    onSelectedChange: (value: ComboboxItem | null) => {
       console.log("Selected:", value);
     },
   },
-};
+});
 
-export const WithGroupedOptionsMultiple: Story = {
+export const WithGroupedOptionsMultiple = meta.story({
   args: {
-    ...WithGroupedOptions.args,
+    ...WithGroupedOptions.input.args,
     multiple: true,
+    onSelectedChange: (value: ComboboxItem[]) => {
+      console.log("Selected:", value);
+    },
   },
-};
+});
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: () => {
     const [selected, setSelected] = useState<ComboboxItem | null>({
       label: "Vanilla",
@@ -171,9 +170,9 @@ export const Controlled: Story = {
       </>
     );
   },
-};
+});
 
-export const ControlledMultiple: Story = {
+export const ControlledMultiple = meta.story({
   render: () => {
     const [selected, setSelected] = useState([
       { label: "Vanilla", value: "4" },
@@ -226,8 +225,8 @@ export const ControlledMultiple: Story = {
       </>
     );
   },
-};
-export const InForm: Story = {
+});
+export const InForm = meta.story({
   render: () => {
     const [submittedData, setSubmittedData] = useState("");
 
@@ -285,9 +284,9 @@ export const InForm: Story = {
       </div>
     );
   },
-};
+});
 
-export const InFormMultiple: Story = {
+export const InFormMultiple = meta.story({
   render: () => {
     const [submittedData, setSubmittedData] = useState("");
 
@@ -366,4 +365,4 @@ export const InFormMultiple: Story = {
       </div>
     );
   },
-};
+});

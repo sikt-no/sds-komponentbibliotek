@@ -1,20 +1,16 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InfoIcon } from "../../icons/index";
 import { TagStatus } from "../../tag/index";
 import { Tab, TabList, TabPanel, Tabs, TabsProps } from "../index";
 import "@sikt/sds-popover/dist/index.css";
 
-const meta: Meta = {
+const meta = preview.type<{ args: TabsProps }>().meta({
   title: "SDS/Components/Tabs",
   component: Tabs,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<TabsProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: [
       <TabList key={0} aria-label="Sample Tabs">
@@ -29,9 +25,9 @@ export const Default: Story = {
       <TabPanel key={4}>Fourth Content</TabPanel>,
     ],
   },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     children: [
       <TabList key={0} aria-label="Sample Tabs">
@@ -42,9 +38,9 @@ export const WithIcon: Story = {
       <TabPanel key={2}>Second Content</TabPanel>,
     ],
   },
-};
+});
 
-export const WithTag: Story = {
+export const WithTag = meta.story({
   args: {
     children: [
       <TabList key={0} aria-label="Sample Tabs">
@@ -57,11 +53,11 @@ export const WithTag: Story = {
       <TabPanel key={2}>Second Content</TabPanel>,
     ],
   },
-};
+});
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
   },
   render: (args) => {
     const [controlledIndex, setControlledIndex] = useState(0);
@@ -85,9 +81,9 @@ export const Controlled: Story = {
       </>
     );
   },
-};
+});
 
-export const TooManyTabsOnTheDancefloor: Story = {
+export const TooManyTabsOnTheDancefloor = meta.story({
   args: {
     children: [
       <TabList key={0} aria-label="Sample Tabs">
@@ -110,4 +106,4 @@ export const TooManyTabsOnTheDancefloor: Story = {
       <TabPanel key={8}>8 Content</TabPanel>,
     ],
   },
-};
+});

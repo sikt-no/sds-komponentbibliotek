@@ -1,36 +1,32 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Input, type InputProps } from "../index";
 
-const meta: Meta<InputProps> = {
+const meta = preview.type<{ args: InputProps }>().meta({
   title: "SD3/Input",
   component: Input,
   args: {
     "aria-label": "Organization",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<InputProps>;
-
-export const Default: Story = {};
-
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
     readOnly: true,
     defaultValue: "Sikt",
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     "aria-invalid": true,
     defaultValue: "Sikt",
   },
-};
+});

@@ -6,24 +6,20 @@ import {
   SearchIcon,
   LanguageIcon,
 } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { ApplicationStatus, Badge, Button, Field, Input } from "../../../index";
 import { Avatar } from "../../../index";
 import { Header, HeaderProps } from "../index";
 
 import "./story.css";
 
-const meta: Meta = {
+const meta = preview.type<{ args: HeaderProps }>().meta({
   title: "SD3/Header",
   component: Header,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<HeaderProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
   render: ({ ...args }) => (
     <Header {...args}>
@@ -35,9 +31,9 @@ export const Default: Story = {
       </Header.Content>
     </Header>
   ),
-};
+});
 
-export const ProductName: Story = {
+export const ProductName = meta.story({
   args: {},
   render: ({ ...args }) => (
     <Header {...args}>
@@ -49,9 +45,9 @@ export const ProductName: Story = {
       </Header.Content>
     </Header>
   ),
-};
+});
 
-export const WithMenu: Story = {
+export const WithMenu = meta.story({
   args: {},
   render: ({ ...args }) => {
     const [isLanguageOpen, setIsLanguageOpen] = useState(false);
@@ -59,7 +55,7 @@ export const WithMenu: Story = {
       setIsLanguageOpen(!isLanguageOpen);
     };
 
-    const inputRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const toggleSearchOpen = () => {
       setIsSearchOpen(!isSearchOpen);
@@ -376,9 +372,9 @@ export const WithMenu: Story = {
       </>
     );
   },
-};
+});
 
-export const WithLefthandMenu: Story = {
+export const WithLefthandMenu = meta.story({
   args: {},
   render: ({ ...args }) => {
     return (
@@ -418,9 +414,9 @@ export const WithLefthandMenu: Story = {
       </Header>
     );
   },
-};
+});
 
-export const WithApplicationStatus: Story = {
+export const WithApplicationStatus = meta.story({
   args: {},
   render: ({ ...args }) => (
     <Header {...args}>
@@ -438,4 +434,4 @@ export const WithApplicationStatus: Story = {
       </ApplicationStatus>
     </Header>
   ),
-};
+});

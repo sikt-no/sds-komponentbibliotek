@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ButtonLink } from "../../button/index";
 import { NavigateToNextCircleIcon } from "../../icons/index";
 import { Section, SectionProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: SectionProps }>().meta({
   title: "SDS/Components/Section",
   component: Section,
   argTypes: {
@@ -14,20 +14,16 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<SectionProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     headingText: "Header",
     children: "Section content",
   },
-};
+});
 
-export const WithCallToAction: Story = {
+export const WithCallToAction = meta.story({
   args: {
     headingText: "Header",
     callToAction: (
@@ -36,4 +32,4 @@ export const WithCallToAction: Story = {
       </ButtonLink>
     ),
   },
-};
+});

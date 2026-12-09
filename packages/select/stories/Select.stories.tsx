@@ -6,20 +6,16 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { Select } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Select",
   component: Select,
-} satisfies Meta<typeof Select>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   args: {
     label: "Label",
     options: [
@@ -41,9 +37,9 @@ export const Default = {
       />
     );
   },
-} satisfies Story;
+});
 
-export const Group = {
+export const Group = meta.story({
   args: {
     label: "Label",
     options: [
@@ -78,26 +74,26 @@ export const Group = {
       />
     );
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
-} satisfies Story;
+});
 
-export const WithError = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
-    options: Default.args.options,
+    options: Default.input.args.options,
     "aria-labelledby": "rowTitle columnTitle",
   },
   render: (args) => {
@@ -122,4 +118,4 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});

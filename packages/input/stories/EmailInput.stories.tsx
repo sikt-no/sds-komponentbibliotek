@@ -1,49 +1,45 @@
 import { SettingsIcon } from "@sikt/sds-icons";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { EmailInput, InputProps } from "../index";
 
-const meta: Meta = {
+const meta = preview.type<{ args: InputProps }>().meta({
   title: "SDS/Components/Input/Email",
   component: EmailInput,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<InputProps>;
-
-export const Input: Story = {
+export const Input = meta.story({
   args: {
     label: "Label",
   },
-};
+});
 
-export const WithCustomIcon: Story = {
+export const WithCustomIcon = meta.story({
   args: {
-    ...Input.args,
+    ...Input.input.args,
     icon: <SettingsIcon />,
   },
-};
+});
 
-export const WithHelpText: Story = {
+export const WithHelpText = meta.story({
   args: {
-    ...Input.args,
+    ...Input.input.args,
     helpText: "Helpful text",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Input.args,
+    ...Input.input.args,
     helpText: "Helpful text",
     errorText: "Error: Message",
   },
-};
+});
 
-export const Readonly: Story = {
+export const Readonly = meta.story({
   args: {
-    ...Input.args,
+    ...Input.input.args,
     value: "example@sikt.no",
     readOnly: true,
     helpText: "Readonly",
   },
-};
+});

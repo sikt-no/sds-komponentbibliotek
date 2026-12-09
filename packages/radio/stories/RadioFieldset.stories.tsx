@@ -6,20 +6,16 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { RadioFieldset, RadioInput } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Radio/RadioFieldset",
   component: RadioFieldset,
-} satisfies Meta<typeof RadioFieldset>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   args: {
     children: [
       <RadioInput key={1} label="Radio 1" value="1" />,
@@ -43,11 +39,11 @@ export const Default = {
       </RadioFieldset>
     );
   },
-} satisfies Story;
+});
 
-export const WithHelpText = {
+export const WithHelpText = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     helpText: "Helpful text",
   },
   render: (args) => {
@@ -65,11 +61,11 @@ export const WithHelpText = {
       </RadioFieldset>
     );
   },
-} satisfies Story;
+});
 
-export const WithError = {
+export const WithError = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     errorText: "Error: Message",
     helpText: "Helpful text",
   },
@@ -88,11 +84,11 @@ export const WithError = {
       </RadioFieldset>
     );
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
-    children: Default.args.children,
+    children: Default.input.args.children,
     "aria-labelledby": "rowTitle columnTitle",
   },
   render: (args) => {
@@ -129,9 +125,9 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});
 
-export const HorizontalLayout = {
+export const HorizontalLayout = meta.story({
   args: {
     children: (
       <div style={{ display: "flex" }}>
@@ -157,4 +153,4 @@ export const HorizontalLayout = {
       </RadioFieldset>
     );
   },
-} satisfies Story;
+});

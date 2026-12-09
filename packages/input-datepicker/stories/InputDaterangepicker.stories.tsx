@@ -1,41 +1,37 @@
 import { parseDate } from "@internationalized/date";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { InputDaterangepicker } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/InputDatepicker/InputDaterangepicker",
   component: InputDaterangepicker,
-} satisfies Meta<typeof InputDaterangepicker>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default = {
+export const Default = meta.story({
   args: {
     label: "Label",
     onValueChange: (e) => {
       console.log(e);
     },
   },
-} satisfies Story;
+});
 
 const yesterday = new Date();
 yesterday.setDate(yesterday.getDate() - 1);
 
-export const WithDate = {
+export const WithDate = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     value: {
       start: parseDate(yesterday.toISOString().substring(0, 10)),
       end: parseDate(new Date().toISOString().substring(0, 10)),
     },
   },
-} satisfies Story;
+});
 
-export const WithClearOption: Story = {
+export const WithClearOption = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     clearActionProps: {
       "aria-label": "Clear date",
       onClick: () => {
@@ -43,4 +39,4 @@ export const WithClearOption: Story = {
       },
     },
   },
-} satisfies Story;
+});

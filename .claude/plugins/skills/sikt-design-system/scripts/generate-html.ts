@@ -98,7 +98,27 @@ function buildIconShimSource(): string {
 const STORYBOOK_SHIM_SOURCE = `
 export const useArgs = () => [{}, () => {}, () => {}];
 export const action = (name) => () => {};
-export default { useArgs, action };
+export const fn = () => () => {};
+export default { useArgs, action, fn };
+`;
+
+// CSF4 stories import the real `.storybook/preview`, which pulls in browser-only
+// addons. Stub just the factory API they use: preview.meta/type, meta.story/type,
+// story.extend, story.input.
+const PREVIEW_SHIM_SOURCE = `
+const story = (meta, input = {}) => ({
+  meta,
+  input,
+  extend: (more = {}) =>
+    story(meta, { ...input, ...more, args: { ...input.args, ...more.args } }),
+});
+const makeMeta = (input) => ({
+  input,
+  story: (s) => story(input, s),
+  type: () => makeMeta(input),
+});
+const preview = { meta: makeMeta, type: () => preview };
+export default preview;
 `;
 
 // SVGR normally turns `import Logo from '../Logo.svg'` into a React component.
@@ -193,6 +213,15 @@ async function bundleStoryFile(storyPath: string): Promise<string> {
             loader: "js",
             resolveDir: REPO_ROOT,
           }));
+          build.onResolve({ filter: /\/\.storybook\/preview$/ }, () => ({
+            path: "virtual:preview-shim",
+            namespace: "previewshim",
+          }));
+          build.onLoad({ filter: /.*/, namespace: "previewshim" }, () => ({
+            contents: PREVIEW_SHIM_SOURCE,
+            loader: "js",
+            resolveDir: REPO_ROOT,
+          }));
         },
       },
       {
@@ -228,10 +257,18 @@ interface RenderedStory {
   html: string;
 }
 
-function isStoryObject(v: unknown): v is { args?: unknown; render?: unknown } {
-  if (!v || typeof v !== "object") return false;
-  const o = v as Record<string, unknown>;
-  return "args" in o || "render" in o || "play" in o;
+type StoryRender = (args: unknown, ctx: unknown) => React.ReactElement;
+interface StoryAnnotations {
+  component?: React.ComponentType;
+  args?: Record<string, unknown>;
+  render?: StoryRender;
+}
+
+/** A CSF4 story built by the preview shim: `meta.story({...})`. */
+function isStoryObject(
+  v: unknown,
+): v is { input: StoryAnnotations; meta: StoryAnnotations } {
+  return !!v && typeof v === "object" && "input" in v && "meta" in v;
 }
 
 async function renderStoryFile(storyPath: string): Promise<RenderedStory[]> {
@@ -249,19 +286,13 @@ async function renderStoryFile(storyPath: string): Promise<RenderedStory[]> {
     fs.unlinkSync(tmp);
   }
 
-  const meta = mod.default as { component?: React.ComponentType } | undefined;
-  const Component = meta?.component;
-
   const rendered: RenderedStory[] = [];
   for (const [name, value] of Object.entries(mod)) {
-    if (name === "default") continue;
     if (!isStoryObject(value)) continue;
-    const story = value as {
-      args?: Record<string, unknown>;
-      render?: (args: unknown, ctx: unknown) => React.ReactElement;
-    };
-    const args = story.args ?? {};
-    const render = story.render;
+    const { input, meta } = value;
+    const Component = meta.component;
+    const args = { ...meta.args, ...input.args };
+    const render = input.render ?? meta.render;
     let element: React.ReactElement;
     if (typeof render === "function") {
       // Wrap in a component so hooks inside `render` have a proper React ctx.

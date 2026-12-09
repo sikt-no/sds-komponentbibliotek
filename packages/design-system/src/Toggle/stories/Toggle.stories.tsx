@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Fieldset } from "../../Fieldset";
 import { Toggle, type ToggleProps } from "../index";
 
-const meta: Meta<ToggleProps> = {
+const meta = preview.type<{ args: ToggleProps }>().meta({
   title: "SD3/Toggle",
   component: Toggle,
   parameters: {
@@ -24,27 +24,23 @@ const meta: Meta<ToggleProps> = {
   args: {
     children: "Varslinger",
   },
-};
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<ToggleProps>;
-
-export const Default: Story = {};
-
-export const Checked: Story = {
+export const Checked = meta.story({
   args: {
     defaultChecked: true,
   },
-};
+});
 
-export const LabelOnRight: Story = {
+export const LabelOnRight = meta.story({
   args: {
     labelPosition: "right",
   },
-};
+});
 
-export const Standalone: Story = {
+export const Standalone = meta.story({
   parameters: {
     docs: {
       description: {
@@ -57,9 +53,9 @@ export const Standalone: Story = {
     children: undefined,
     "aria-label": "Varslinger",
   },
-};
+});
 
-export const WithFieldset: Story = {
+export const WithFieldset = meta.story({
   parameters: {
     docs: {
       description: {
@@ -109,4 +105,4 @@ export const WithFieldset: Story = {
       </Fieldset>
     );
   },
-};
+});

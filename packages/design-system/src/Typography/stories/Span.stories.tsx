@@ -1,16 +1,24 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
-import { Span as Component, SpanProps as ComponentProps } from "../index";
+import preview from "../../../../../apps/storybook/.storybook/preview";
+import { Span as Component } from "../index";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "SD3/Typography/Span",
   component: Component,
-};
+  args: { variant: undefined },
+  argTypes: {
+    variant: {
+      control: { type: "inline-radio" },
+      options: ["helper", "overline", "interaction"],
+    },
+    size: {
+      control: { type: "inline-radio" },
+      options: ["sm", "md", "lg"],
+      if: { arg: "variant", eq: "interaction" },
+    },
+  },
+});
 
-export default meta;
-
-type Story = StoryObj<ComponentProps>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Typography",
   },
@@ -22,4 +30,4 @@ export const Default: Story = {
       },
     },
   },
-};
+});

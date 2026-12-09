@@ -6,48 +6,44 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { CheckboxInput } from "../index";
 
-const meta: Meta<typeof CheckboxInput> = {
+const meta = preview.meta({
   title: "SDS/Components/Checkbox/Checkbox",
   component: CheckboxInput,
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CheckboxInput>;
-
-export const Checked: Story = {
+export const Checked = meta.story({
   args: {
     checked: true,
     label: "Checked checkbox",
     onChange: console.log,
   },
-};
+});
 
-export const Unchecked: Story = {
+export const Unchecked = meta.story({
   args: {
     checked: false,
     label: "Unchecked checkbox",
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: {
     indeterminate: true,
     label: "Indeterminate checkbox",
   },
-};
+});
 
-export const WithAriaLabel: Story = {
+export const WithAriaLabel = meta.story({
   args: {
     checked: true,
     "aria-label": "Label",
   },
-};
+});
 
-export const WithAriaLabelledby: Story = {
+export const WithAriaLabelledby = meta.story({
   args: {
     checked: true,
     "aria-labelledby": "rowTitle columnTitle",
@@ -74,4 +70,4 @@ export const WithAriaLabelledby: Story = {
       </Table>
     );
   },
-};
+});

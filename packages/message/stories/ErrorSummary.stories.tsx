@@ -1,19 +1,15 @@
 import { Link } from "@sikt/sds-core";
 import { UnorderedList, ListItem } from "@sikt/sds-list";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ErrorSummary as Component } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Message/Error Summary",
   component: Component,
   subcomponents: { Link, ListItem, UnorderedList },
-} satisfies Meta<typeof Component>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const ErrorSummary: Story = {
+export const ErrorSummary = meta.story({
   args: {
     children: (
       <>
@@ -30,11 +26,11 @@ export const ErrorSummary: Story = {
       </>
     ),
   },
-};
+});
 
-export const ErrorSummaryWithSubmit: Story = {
+export const ErrorSummaryWithSubmit = meta.story({
   args: {
-    ...ErrorSummary.args,
+    ...ErrorSummary.input.args,
   },
   render: (args) => {
     return (
@@ -50,4 +46,4 @@ export const ErrorSummaryWithSubmit: Story = {
       </>
     );
   },
-};
+});

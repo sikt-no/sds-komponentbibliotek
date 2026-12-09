@@ -6,21 +6,17 @@ import {
   TableBody,
   TableCell,
 } from "@sikt/sds-table";
-import { Meta, StoryObj } from "@storybook/react-vite";
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, ComponentProps, useEffect, useState } from "react";
+import preview from "../../../apps/storybook/.storybook/preview";
 import { ToggleSwitch } from "../index";
 
-const meta = {
+const meta = preview.meta({
   title: "SDS/Components/Toggle/ToggleSwitch",
   component: ToggleSwitch,
-} satisfies Meta<typeof ToggleSwitch>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+});
 
 const Template = {
-  render: (args) => {
+  render: (args: ComponentProps<typeof ToggleSwitch>) => {
     const [isChecked, setIsChecked] = useState(args.checked);
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -37,34 +33,34 @@ const Template = {
       <ToggleSwitch {...args} onChange={handleChange} checked={isChecked} />
     );
   },
-} satisfies Partial<Story>;
+};
 
-export const Default = {
+export const Default = meta.story({
   ...Template,
   args: {
     label: "Label",
     checked: true,
   },
-} satisfies Story;
+});
 
-export const WithoutIcon = {
+export const WithoutIcon = meta.story({
   ...Template,
   args: {
-    ...Default.args,
+    ...Default.input.args,
     showIcons: false,
   },
-} satisfies Story;
+});
 
-export const WithLabelFirst = {
+export const WithLabelFirst = meta.story({
   ...Template,
   args: {
     label: "Label",
     checked: true,
     labelFirst: true,
   },
-} satisfies Story;
+});
 
-export const WithAriaLabelledby = {
+export const WithAriaLabelledby = meta.story({
   args: {
     "aria-labelledby": "rowTitle columnTitle",
     checked: true,
@@ -91,4 +87,4 @@ export const WithAriaLabelledby = {
       </Table>
     );
   },
-} satisfies Story;
+});
