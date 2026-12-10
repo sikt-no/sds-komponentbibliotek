@@ -6,7 +6,7 @@ Package slug: `button` (under `packages/button`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-button
+npm i @sikt/sds-button
 ```
 
 ```ts

@@ -637,7 +637,7 @@ function renderComponentMd(meta: ComponentPackageMeta): string {
   parts.push("## Install");
   parts.push("");
   parts.push("```sh");
-  parts.push(`npm i -s ${meta.packageName}`);
+  parts.push(`npm i ${meta.packageName}`);
   parts.push("```");
   parts.push("");
   parts.push("```ts");
@@ -971,7 +971,7 @@ function renderIconsMd(): string {
   parts.push("## Install");
   parts.push("");
   parts.push("```sh");
-  parts.push("npm i -s @sikt/sds-icons");
+  parts.push("npm i @sikt/sds-icons");
   parts.push("```");
   parts.push("");
   parts.push("```ts");
@@ -1068,7 +1068,7 @@ function renderHooksMd(): string {
   parts.push("## Install");
   parts.push("");
   parts.push("```sh");
-  parts.push(`npm i -s ${pkg.name}`);
+  parts.push(`npm i ${pkg.name}`);
   parts.push("```");
   parts.push("");
   parts.push("## Hooks");

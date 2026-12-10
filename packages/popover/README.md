@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-popover
+npm i @sikt/sds-popover
 ```
 
 ### React

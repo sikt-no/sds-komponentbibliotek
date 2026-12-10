@@ -6,7 +6,7 @@ Package slug: `popover` (under `packages/popover`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-popover
+npm i @sikt/sds-popover
 ```
 
 ```ts

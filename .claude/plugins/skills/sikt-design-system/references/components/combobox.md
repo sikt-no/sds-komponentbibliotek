@@ -6,7 +6,7 @@ Package slug: `combobox` (under `packages/combobox`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-combobox
+npm i @sikt/sds-combobox
 ```
 
 ```ts

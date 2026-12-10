@@ -6,7 +6,7 @@ Package slug: `footer` (under `packages/footer`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-footer
+npm i @sikt/sds-footer
 ```
 
 ```ts

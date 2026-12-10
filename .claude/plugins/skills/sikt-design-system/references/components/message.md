@@ -8,7 +8,7 @@ Message component, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-message
+npm i @sikt/sds-message
 ```
 
 ```ts

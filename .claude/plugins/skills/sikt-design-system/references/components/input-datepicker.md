@@ -6,7 +6,7 @@ Package slug: `input-datepicker` (under `packages/input-datepicker`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-input-datepicker
+npm i @sikt/sds-input-datepicker
 ```
 
 ```ts

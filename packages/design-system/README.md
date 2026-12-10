@@ -19,7 +19,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sd3-design-system
+npm i @sikt/sd3-design-system
 ```
 
 ### Stylesheet

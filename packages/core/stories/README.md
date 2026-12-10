@@ -25,7 +25,7 @@
 Install package to be consumed:
 
 ```sh
-npm i -s @sikt/sds-{core,<package-name>}
+npm i @sikt/sds-{core,<package-name>}
 ```
 
 ### Core & Design Tokens

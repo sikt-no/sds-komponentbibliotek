@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-core
+npm i @sikt/sds-core
 ```
 
 ### Stylesheet

@@ -6,7 +6,7 @@ Package slug: `section` (under `packages/section`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-section
+npm i @sikt/sds-section
 ```
 
 ```ts

@@ -7,7 +7,7 @@ React Hooks, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-hooks
+npm i @sikt/sds-hooks
 ```
 
 ## Hooks

@@ -21,7 +21,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sd3-design-tokens
+npm i @sikt/sd3-design-tokens
 ```
 
 ### Stylesheet

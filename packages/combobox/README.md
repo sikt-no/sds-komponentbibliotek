@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-{combobox,form,icons}
+npm i @sikt/sds-{combobox,form,icons}
 ```
 
 ### React

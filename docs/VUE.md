@@ -5,7 +5,7 @@
 Install package dependencies:
 
 ```sh
-npm i -s @sikt/sds-core @sikt/sds-button
+npm i @sikt/sds-core @sikt/sds-button
 ```
 
 Import [@sikt/sds-core](./packages/core/) package in `main.css`:
@@ -46,7 +46,7 @@ export default {
 Install package dependencies:
 
 ```sh
-npm i -s @sikt/sd3-design-system
+npm i @sikt/sd3-design-system
 ```
 
 Import CSS in `main.css`:

@@ -6,7 +6,7 @@ Package slug: `form` (under `packages/form`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-form
+npm i @sikt/sds-form
 ```
 
 ```ts

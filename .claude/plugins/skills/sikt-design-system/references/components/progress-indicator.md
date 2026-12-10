@@ -6,7 +6,7 @@ Package slug: `progress-indicator` (under `packages/progress-indicator`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-progress-indicator
+npm i @sikt/sds-progress-indicator
 ```
 
 ```ts

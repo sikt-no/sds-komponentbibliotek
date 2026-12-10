@@ -6,7 +6,7 @@ Package slug: `header` (under `packages/header`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-header
+npm i @sikt/sds-header
 ```
 
 ```ts

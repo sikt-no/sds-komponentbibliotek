@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-progress-indicator
+npm i @sikt/sds-progress-indicator
 ```
 
 ### React

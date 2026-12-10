@@ -8,7 +8,7 @@ Dialog component, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-dialog
+npm i @sikt/sds-dialog
 ```
 
 ```ts

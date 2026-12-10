@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-table
+npm i @sikt/sds-table
 ```
 
 ### React

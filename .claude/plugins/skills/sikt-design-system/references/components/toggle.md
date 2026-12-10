@@ -6,7 +6,7 @@ Package slug: `toggle` (under `packages/toggle`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-toggle
+npm i @sikt/sds-toggle
 ```
 
 ```ts

@@ -5,7 +5,7 @@ Version: `4.3.0`
 ## Install
 
 ```sh
-npm i -s @sikt/sds-icons
+npm i @sikt/sds-icons
 ```
 
 ```ts

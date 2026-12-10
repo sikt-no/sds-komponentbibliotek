@@ -6,7 +6,7 @@ Package slug: `input-file` (under `packages/input-file`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-input-file
+npm i @sikt/sds-input-file
 ```
 
 ```ts

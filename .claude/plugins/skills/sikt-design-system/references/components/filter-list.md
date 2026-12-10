@@ -6,7 +6,7 @@ Package slug: `filter-list` (under `packages/filter-list`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-filter-list
+npm i @sikt/sds-filter-list
 ```
 
 ```ts

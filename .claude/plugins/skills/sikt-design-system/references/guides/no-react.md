@@ -47,7 +47,7 @@ The snippets show a single point-in-time render — usually the "open" or
 1. Install the packages you need, plus `@sikt/sds-core`:
 
    ```sh
-   npm i -s @sikt/sds-core @sikt/sds-button @sikt/sds-input
+   npm i @sikt/sds-core @sikt/sds-button @sikt/sds-input
    ```
 
 2. Import the CSS in a global stylesheet (never per-component). `@sikt/sds-core`

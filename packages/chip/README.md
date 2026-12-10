@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-chip
+npm i @sikt/sds-chip
 ```
 
 ### React

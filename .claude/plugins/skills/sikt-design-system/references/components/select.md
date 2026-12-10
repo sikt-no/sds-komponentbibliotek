@@ -6,7 +6,7 @@ Package slug: `select` (under `packages/select`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-select
+npm i @sikt/sds-select
 ```
 
 ```ts

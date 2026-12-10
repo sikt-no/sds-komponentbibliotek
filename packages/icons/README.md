@@ -5,7 +5,7 @@ Sikt designsystem uses [Phosphor Icons](https://phosphoricons.com/).
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-icons
+npm i @sikt/sds-icons
 ```
 
 ### React

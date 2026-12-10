@@ -8,7 +8,7 @@ Notification component, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-notification
+npm i @sikt/sds-notification
 ```
 
 ```ts

@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-{form,input,input-datepicker} @internationalized/date
+npm i @sikt/sds-{form,input,input-datepicker} @internationalized/date
 ```
 
 ### React

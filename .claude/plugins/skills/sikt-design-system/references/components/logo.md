@@ -6,7 +6,7 @@ Package slug: `logo` (under `packages/logo`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-logo
+npm i @sikt/sds-logo
 ```
 
 ```ts

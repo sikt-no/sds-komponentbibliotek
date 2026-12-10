@@ -8,7 +8,7 @@ Chip component, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-chip
+npm i @sikt/sds-chip
 ```
 
 ```ts

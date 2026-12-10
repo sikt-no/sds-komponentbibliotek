@@ -6,7 +6,7 @@ Package slug: `list` (under `packages/list`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-list
+npm i @sikt/sds-list
 ```
 
 ```ts

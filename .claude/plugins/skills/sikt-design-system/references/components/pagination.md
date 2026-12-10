@@ -6,7 +6,7 @@ Package slug: `pagination` (under `packages/pagination`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-pagination
+npm i @sikt/sds-pagination
 ```
 
 ```ts

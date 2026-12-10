@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sds-pagination
+npm i @sikt/sds-pagination
 ```
 
 ### React

@@ -29,7 +29,7 @@
 Fast setup with the packages you probably need:
 
 ```sh
-npm i -s @sikt/sd3-design-system @sikt/sd3-design-tokens @sikt/sd3-sikt-logo @sikt/sds-icons
+npm i @sikt/sd3-design-system @sikt/sd3-design-tokens @sikt/sd3-sikt-logo @sikt/sds-icons
 ```
 
 ### Stylesheets, Design Tokens & React
@@ -37,7 +37,7 @@ npm i -s @sikt/sd3-design-system @sikt/sd3-design-tokens @sikt/sd3-sikt-logo @si
 See [@sikt/sd3-design-system](./packages/design-system/README.md)
 
 ```sh
-npm i -s @sikt/sd3-design-system
+npm i @sikt/sd3-design-system
 ```
 
 #### Stylesheets & Design Tokens
@@ -70,7 +70,7 @@ return (
 See [@sikt/sd3-design-tokens](./packages/design-tokens/README.md)
 
 ```sh
-npm i -s @sikt/sd3-design-tokens
+npm i @sikt/sd3-design-tokens
 ```
 
 This package may be needed to import Design Tokens into JavaScript files, like a `manifest.webmanifest`.
@@ -80,7 +80,7 @@ This package may be needed to import Design Tokens into JavaScript files, like a
 See [@sikt/sds-icons](./packages/icons/README.md)
 
 ```sh
-npm i -s @sikt/sds-icons
+npm i @sikt/sds-icons
 ```
 
 ### Font

@@ -6,7 +6,7 @@ Package slug: `card` (under `packages/card`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-card
+npm i @sikt/sds-card
 ```
 
 ```ts

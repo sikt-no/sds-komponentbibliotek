@@ -6,7 +6,7 @@ Package slug: `breadcrumbs` (under `packages/breadcrumbs`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-breadcrumbs
+npm i @sikt/sds-breadcrumbs
 ```
 
 ```ts

@@ -8,7 +8,7 @@ Tag component, Sikt component library
 ## Install
 
 ```sh
-npm i -s @sikt/sds-tag
+npm i @sikt/sds-tag
 ```
 
 ```ts

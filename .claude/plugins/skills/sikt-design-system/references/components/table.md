@@ -6,7 +6,7 @@ Package slug: `table` (under `packages/table`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-table
+npm i @sikt/sds-table
 ```
 
 ```ts

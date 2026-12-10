@@ -6,7 +6,7 @@ Package slug: `checkbox` (under `packages/checkbox`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-checkbox
+npm i @sikt/sds-checkbox
 ```
 
 ```ts

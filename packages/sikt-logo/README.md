@@ -3,7 +3,7 @@
 ## Consume
 
 ```sh
-npm i -s @sikt/sd3-sikt-logo
+npm i @sikt/sd3-sikt-logo
 ```
 
 ### Logo

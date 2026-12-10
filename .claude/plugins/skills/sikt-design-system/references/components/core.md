@@ -6,7 +6,7 @@ Package slug: `core` (under `packages/core`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-core
+npm i @sikt/sds-core
 ```
 
 ```ts

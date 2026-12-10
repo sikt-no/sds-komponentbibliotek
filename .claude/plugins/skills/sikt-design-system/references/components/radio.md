@@ -6,7 +6,7 @@ Package slug: `radio` (under `packages/radio`)
 ## Install
 
 ```sh
-npm i -s @sikt/sds-radio
+npm i @sikt/sds-radio
 ```
 
 ```ts
