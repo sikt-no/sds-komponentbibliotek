@@ -11,5 +11,6 @@ addons.setConfig({
     baseUrl: process.env.STORYBOOK_MATOMO_URL,
     siteId: process.env.STORYBOOK_MATOMO_SITE_ID,
     // TODO: disableCookies: true,
+    // Pushed onto window._paq in manager-head.html until the addon exposes this.
   },
 });

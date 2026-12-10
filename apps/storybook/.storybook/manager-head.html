@@ -1,5 +1,12 @@
 <title>Storybook | Sikt designsystem</title>
 
+<!-- Workaround until @storybook-community/storybook-addon-matomo exposes
+     a disableCookies option. See manager.ts. -->
+<script>
+  window._paq = window._paq || [];
+  window._paq.push(["disableCookies"]);
+</script>
+
 <style>
   @import url("dist/core.css") layer(sds);
   @import url("dist/header.css") layer(sds);
