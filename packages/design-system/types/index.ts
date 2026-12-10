@@ -30,6 +30,9 @@ export type Size = "small" | "medium" | "large";
 /** @default "default" */
 export type State = "default" | "disabled" | "busy";
 
+/** @default undefined */
+export type SurfaceVariant = "default" | "brand";
+
 /** @default "main" */
 export type ThemeButton = "main" | "neutral" | "critical";
 

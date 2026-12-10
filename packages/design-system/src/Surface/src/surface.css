@@ -1,0 +1,102 @@
+/*
+ * Surface
+ *
+ * Nested surfaces alternate `surface-1 ↔ surface-2` of the active palette.
+ * The chain is detected purely in CSS via descendant selectors, so SSR
+ * renders the correct background on the first paint.
+ *
+ * `--sd3-surface-next-bg` is a public custom property. Any component that
+ * wants to auto-match "the next level" (e.g. a FileList row) can read it
+ * with a `--sd3-color-surface-default-1` fallback for when it's used
+ * outside any Surface.
+ */
+
+.sd3-surface {
+  background-color: var(--sd3-color-surface-default-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-2);
+}
+
+/* Default palette — auto chain (any Surface without explicit variant inside
+   another auto/default Surface). Capped at five levels; deeper nesting
+   repeats the deepest rule. */
+.sd3-surface:is(:not([data-variant]), [data-variant="default"])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-default-2);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-1);
+}
+
+.sd3-surface:is(:not([data-variant]), [data-variant="default"])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-default-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-2);
+}
+
+.sd3-surface:is(:not([data-variant]), [data-variant="default"])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-default-2);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-1);
+}
+
+.sd3-surface:is(:not([data-variant]), [data-variant="default"])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-default-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-2);
+}
+
+/* Explicit variant resets the chain to level 1 of the chosen palette. */
+.sd3-surface[data-variant="default"] {
+  background-color: var(--sd3-color-surface-default-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-default-2);
+}
+
+.sd3-surface[data-variant="brand"] {
+  background-color: var(--sd3-color-surface-brand-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-brand-2);
+}
+
+/* Brand palette — chain continues for auto descendants under a brand reset. */
+.sd3-surface[data-variant="brand"] .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-brand-2);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-brand-1);
+}
+
+.sd3-surface[data-variant="brand"]
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-brand-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-brand-2);
+}
+
+.sd3-surface[data-variant="brand"]
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-brand-2);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-brand-1);
+}
+
+.sd3-surface[data-variant="brand"]
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant])
+  .sd3-surface:not([data-variant]) {
+  background-color: var(--sd3-color-surface-brand-1);
+
+  --sd3-surface-next-bg: var(--sd3-color-surface-brand-2);
+}
