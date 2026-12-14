@@ -1,6 +1,6 @@
 import { AddCircleIcon, FailedIcon } from "@sikt/sds-icons";
 import { clsx } from "clsx/lite";
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, Ref } from "react";
 import type { SizeDensity } from "../../../types";
 import "./chip.css";
 
@@ -10,12 +10,14 @@ export interface FilterChipProps extends Omit<
 > {
   size?: SizeDensity;
   pressed?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 const addIcon = <AddCircleIcon />;
 const removeIcon = <FailedIcon />;
 
 export const FilterChip = ({
+  ref,
   size = "standard",
   pressed = false,
   className,
@@ -29,6 +31,7 @@ export const FilterChip = ({
     data-size={size}
     type="button"
     {...rest}
+    ref={ref}
   >
     <span data-part="label">{children}</span>
     <span data-part="icon">{pressed ? removeIcon : addIcon}</span>

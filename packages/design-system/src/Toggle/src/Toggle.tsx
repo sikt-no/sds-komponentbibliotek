@@ -1,5 +1,5 @@
 import { clsx } from "clsx/lite";
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import "./toggle.css";
 
 export interface ToggleProps extends Omit<
@@ -10,9 +10,11 @@ export interface ToggleProps extends Omit<
   children?: ReactNode;
   /** Visual position of the label relative to the switch. Defaults to `"left"`. Ignored when no `children` is provided. */
   labelPosition?: "left" | "right";
+  ref?: Ref<HTMLInputElement>;
 }
 
 export const Toggle = ({
+  ref,
   className,
   children,
   style,
@@ -22,6 +24,7 @@ export const Toggle = ({
   children == null ? (
     <input
       {...rest}
+      ref={ref}
       className={clsx("sd3-toggle", className)}
       style={style}
       type="checkbox"
@@ -35,7 +38,13 @@ export const Toggle = ({
       data-label-position={labelPosition}
     >
       {children}
-      <input {...rest} type="checkbox" role="switch" data-part="control" />
+      <input
+        {...rest}
+        ref={ref}
+        type="checkbox"
+        role="switch"
+        data-part="control"
+      />
     </label>
   );
 Toggle.displayName = "Toggle";

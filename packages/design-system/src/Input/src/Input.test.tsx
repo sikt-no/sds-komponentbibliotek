@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
+import { createRef } from "react";
 import type { Size } from "../../../types";
 import { Field } from "../../Field";
 import { Input } from "./Input";
@@ -54,6 +55,15 @@ describe("Input", () => {
           <Input aria-label="Passord" type="password" data-testid="input" />,
         );
         expect(screen.getByTestId("input")).toHaveAttribute("type", "password");
+      });
+    });
+
+    describe("ref", () => {
+      it("should forward ref to the underlying input element", () => {
+        const ref = createRef<HTMLInputElement>();
+        render(<Input aria-label="Fornavn" ref={ref} />);
+        expect(ref.current).toBe(screen.getByRole("textbox"));
+        expect(ref.current).toBeInstanceOf(HTMLInputElement);
       });
     });
 

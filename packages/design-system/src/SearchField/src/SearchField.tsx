@@ -1,5 +1,5 @@
 import { clsx } from "clsx/lite";
-import { useContext, type FormHTMLAttributes } from "react";
+import { useContext, type FormHTMLAttributes, type Ref } from "react";
 import type { Size } from "../../../types";
 import { FieldContext } from "../../Field/src/FieldContext";
 import "./searchField.css";
@@ -14,9 +14,11 @@ export interface SearchFieldProps extends Omit<
   "aria-label"?: string;
   /** Labels the `<search>` landmark. */
   "aria-labelledby"?: string;
+  ref?: Ref<HTMLFormElement>;
 }
 
 const SearchFieldRoot = ({
+  ref,
   size,
   className,
   children,
@@ -33,6 +35,7 @@ const SearchFieldRoot = ({
     >
       <form
         {...formProps}
+        ref={ref}
         className={clsx("sd3-search-field", className)}
         data-size={size ?? field?.size ?? "medium"}
       >

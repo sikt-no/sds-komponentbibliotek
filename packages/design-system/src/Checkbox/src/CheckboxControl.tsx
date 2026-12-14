@@ -1,14 +1,16 @@
 import { ConfirmIcon, SubtractIcon } from "@sikt/sds-icons";
-import { type InputHTMLAttributes, useEffect, useRef } from "react";
+import { type InputHTMLAttributes, type Ref, useEffect, useRef } from "react";
 
 export interface CheckboxControlProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "type"
 > {
   indeterminate?: boolean;
+  ref?: Ref<HTMLInputElement>;
 }
 
 export const CheckboxControl = ({
+  ref,
   indeterminate,
   ...rest
 }: CheckboxControlProps) => {
@@ -21,9 +23,15 @@ export const CheckboxControl = ({
     }
   }, [indeterminate]);
 
+  const setRefs = (node: HTMLInputElement | null) => {
+    inputRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
+
   return (
     <span data-part="indicator">
-      <input {...rest} ref={inputRef} type="checkbox" data-part="control" />
+      <input {...rest} ref={setRefs} type="checkbox" data-part="control" />
       <span data-part="mark" data-mark="check">
         <ConfirmIcon />
       </span>

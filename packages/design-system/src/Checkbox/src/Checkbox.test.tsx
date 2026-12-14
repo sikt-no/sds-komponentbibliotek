@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { axe } from "jest-axe";
+import { createRef } from "react";
 import { Checkbox } from "./Checkbox";
 
 describe("Checkbox", () => {
@@ -91,6 +92,24 @@ describe("Checkbox", () => {
         name: "Delvis",
       });
       expect(input.indeterminate).toBe(false);
+    });
+
+    describe("ref", () => {
+      it("should forward an object ref to the underlying input element", () => {
+        const ref = createRef<HTMLInputElement>();
+        render(<Checkbox ref={ref}>Godta vilkår</Checkbox>);
+        expect(ref.current).toBe(
+          screen.getByRole("checkbox", { name: "Godta vilkår" }),
+        );
+      });
+
+      it("should call a function ref with the underlying input element", () => {
+        const ref = jest.fn();
+        render(<Checkbox ref={ref}>Godta vilkår</Checkbox>);
+        expect(ref).toHaveBeenCalledWith(
+          screen.getByRole("checkbox", { name: "Godta vilkår" }),
+        );
+      });
     });
   });
 });

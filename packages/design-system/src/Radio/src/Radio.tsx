@@ -1,5 +1,5 @@
 import { clsx } from "clsx/lite";
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import "./radio.css";
 
 export interface RadioProps extends Omit<
@@ -8,11 +8,18 @@ export interface RadioProps extends Omit<
 > {
   /** Label text. */
   children: ReactNode;
+  ref?: Ref<HTMLInputElement>;
 }
 
-export const Radio = ({ className, children, style, ...rest }: RadioProps) => (
+export const Radio = ({
+  ref,
+  className,
+  children,
+  style,
+  ...rest
+}: RadioProps) => (
   <label className={clsx("sd3-radio", className)} style={style}>
-    <input {...rest} type="radio" data-part="control" />
+    <input {...rest} ref={ref} type="radio" data-part="control" />
     {children}
   </label>
 );

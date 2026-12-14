@@ -1,12 +1,13 @@
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { clsx } from "clsx/lite";
-import { AnchorHTMLAttributes, ReactNode } from "react";
+import { AnchorHTMLAttributes, ReactNode, Ref } from "react";
 import { SizeDensity } from "../../../../types";
 import "./link.css";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   className?: string;
   children: ReactNode;
+  ref?: Ref<HTMLAnchorElement>;
   /**
    * NOTE: You should probably not use this but let the link inherit it's size from the surrounding text.
    * Override `font-size` inheritance.
@@ -50,6 +51,7 @@ const dataIsValue = (isExternal, hideIcon) => {
 };
 
 const LinkBase = ({
+  ref,
   children,
   className,
   size,
@@ -67,6 +69,7 @@ const LinkBase = ({
       data-size={size}
       data-is={dataIsValue(isExternal, hideIcon)}
       {...rest}
+      ref={ref}
     >
       <Slottable>{children}</Slottable>
     </Comp>

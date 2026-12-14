@@ -1,6 +1,6 @@
 import { Slot } from "@radix-ui/react-slot";
 import { clsx } from "clsx/lite";
-import { HTMLAttributes } from "react";
+import { HTMLAttributes, Ref } from "react";
 import "./label.css";
 
 export interface LabelProps extends HTMLAttributes<HTMLLabelElement> {
@@ -14,9 +14,11 @@ export interface LabelProps extends HTMLAttributes<HTMLLabelElement> {
   asChild?: boolean;
   className?: string;
   size?: "lg";
+  ref?: Ref<HTMLLabelElement>;
 }
 
 export const Label = ({
+  ref,
   asChild = false,
   className,
   size,
@@ -30,6 +32,7 @@ export const Label = ({
       data-variant="label"
       data-size={size}
       {...rest}
+      ref={ref}
     />
   );
 };

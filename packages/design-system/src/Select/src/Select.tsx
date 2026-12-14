@@ -1,6 +1,6 @@
 import { ExpandShowIcon } from "@sikt/sds-icons";
 import { clsx } from "clsx/lite";
-import { useContext, type SelectHTMLAttributes } from "react";
+import { useContext, type Ref, type SelectHTMLAttributes } from "react";
 import type { Size } from "../../../types";
 import { FieldContext } from "../../Field/src/FieldContext";
 import "./select.css";
@@ -10,6 +10,7 @@ export interface SelectProps extends Omit<
   "size"
 > {
   size?: Size;
+  ref?: Ref<HTMLSelectElement>;
 }
 
 const caret = (
@@ -18,7 +19,13 @@ const caret = (
   </span>
 );
 
-export const Select = ({ size, className, children, ...rest }: SelectProps) => {
+export const Select = ({
+  ref,
+  size,
+  className,
+  children,
+  ...rest
+}: SelectProps) => {
   const field = useContext(FieldContext);
   const { size: fieldSize, readOnly, ...fieldAttrs } = field ?? {};
 
@@ -31,6 +38,7 @@ export const Select = ({ size, className, children, ...rest }: SelectProps) => {
         {...fieldAttrs}
         aria-readonly={readOnly ? true : undefined}
         {...rest}
+        ref={ref}
         data-part="control"
       >
         {children}
