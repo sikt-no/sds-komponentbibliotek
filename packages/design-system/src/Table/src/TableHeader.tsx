@@ -1,7 +1,6 @@
 import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode, ThHTMLAttributes } from "react";
 import { SizeDensity, TextAlign } from "../../../types";
-import { useTableContext } from "./TableContext";
 
 export type TableHeaderScope = "col" | "row";
 
@@ -27,27 +26,22 @@ export interface TableHeaderProps extends ThHTMLAttributes<HTMLTableCellElement>
 
 export const TableHeader = ({
   align = "left",
-  size: sizeProp,
+  size,
   scope = "col",
   className,
   children,
   ...rest
-}: TableHeaderProps) => {
-  const { size: contextSize } = useTableContext();
-  const size = sizeProp ?? contextSize;
-
-  return (
-    <th
-      scope={scope}
-      data-align={align}
-      data-size={size}
-      className={clsx("sd3-table-header", className)}
-      {...rest}
-    >
-      <span data-part="inner">{children}</span>
-    </th>
-  );
-};
+}: TableHeaderProps) => (
+  <th
+    scope={scope}
+    data-align={align}
+    data-size={size}
+    className={clsx("sd3-table-header", className)}
+    {...rest}
+  >
+    <span data-part="inner">{children}</span>
+  </th>
+);
 
 TableHeader.displayName = "Table.Header";
 

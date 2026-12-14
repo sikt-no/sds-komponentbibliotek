@@ -1,7 +1,6 @@
 import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes } from "react";
 import { SizeDensity, TextAlign } from "../../../types";
-import { useTableContext } from "./TableContext";
 
 export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
   /**
@@ -18,25 +17,20 @@ export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
 
 export const TableCell = ({
   align = "left",
-  size: sizeProp,
+  size,
   className,
   children,
   ...rest
-}: TableCellProps) => {
-  const { size: contextSize } = useTableContext();
-  const size = sizeProp ?? contextSize;
-
-  return (
-    <td
-      data-align={align}
-      data-size={size}
-      className={clsx("sd3-table-cell", className)}
-      {...rest}
-    >
-      {children}
-    </td>
-  );
-};
+}: TableCellProps) => (
+  <td
+    data-align={align}
+    data-size={size}
+    className={clsx("sd3-table-cell", className)}
+    {...rest}
+  >
+    {children}
+  </td>
+);
 
 TableCell.displayName = "Table.Cell";
 

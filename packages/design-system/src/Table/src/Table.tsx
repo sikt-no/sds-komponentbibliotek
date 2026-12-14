@@ -3,7 +3,6 @@ import { TableHTMLAttributes } from "react";
 import { SizeDensity } from "../../../types";
 import { TableCaption } from "./TableCaption";
 import { TableCell, TableCellLabel, TableCellText } from "./TableCell";
-import { TableContext } from "./TableContext";
 import { TableHeader, TableHeaderIcon } from "./TableHeader";
 import "./table.css";
 
@@ -28,7 +27,7 @@ const TableRoot = ({
     className={clsx("sd3-table", className)}
     {...rest}
   >
-    <TableContext.Provider value={{ size }}>{children}</TableContext.Provider>
+    {children}
   </table>
 );
 

@@ -181,27 +181,7 @@ describe("Table.Header", () => {
       expect(th).toHaveClass("sd3-table-header");
       expect(th).toHaveAttribute("scope", "col");
       expect(th).toHaveAttribute("data-align", "left");
-      expect(th).toHaveAttribute("data-size", "standard");
-    });
-
-    it("should throw when rendered outside a <Table>", () => {
-      const consoleError = jest
-        .spyOn(console, "error")
-        .mockImplementation(jest.fn());
-
-      expect(() =>
-        render(
-          <table>
-            <thead>
-              <tr>
-                <Table.Header>col</Table.Header>
-              </tr>
-            </thead>
-          </table>,
-        ),
-      ).toThrow(/inside a <Table>/);
-
-      consoleError.mockRestore();
+      expect(th).not.toHaveAttribute("data-size");
     });
 
     it.each(["left", "center", "right"] as const)(
@@ -225,13 +205,13 @@ describe("Table.Header", () => {
       expect(ths[ths.length - 1]).toHaveAttribute("scope", scope);
     });
 
-    it("should inherit size from the Table context", () => {
+    it("should omit data-size so the <Table> size cascades via CSS", () => {
       const { container } = renderTable(<Table.Header>col</Table.Header>, {
         size: "compact",
       });
 
       const ths = container.querySelectorAll("th");
-      expect(ths[ths.length - 1]).toHaveAttribute("data-size", "compact");
+      expect(ths[ths.length - 1]).not.toHaveAttribute("data-size");
     });
 
     it("should allow per-cell size override", () => {
@@ -296,27 +276,7 @@ describe("Table.Cell", () => {
       expect(td?.tagName).toBe("TD");
       expect(td).toHaveClass("sd3-table-cell");
       expect(td).toHaveAttribute("data-align", "left");
-      expect(td).toHaveAttribute("data-size", "standard");
-    });
-
-    it("should throw when rendered outside a <Table>", () => {
-      const consoleError = jest
-        .spyOn(console, "error")
-        .mockImplementation(jest.fn());
-
-      expect(() =>
-        render(
-          <table>
-            <tbody>
-              <tr>
-                <Table.Cell>cell</Table.Cell>
-              </tr>
-            </tbody>
-          </table>,
-        ),
-      ).toThrow(/inside a <Table>/);
-
-      consoleError.mockRestore();
+      expect(td).not.toHaveAttribute("data-size");
     });
 
     it.each(["left", "center", "right"] as const)(
@@ -333,15 +293,12 @@ describe("Table.Cell", () => {
       },
     );
 
-    it("should inherit size from the Table context", () => {
+    it("should omit data-size so the <Table> size cascades via CSS", () => {
       const { container } = renderTable(<Table.Cell>cell</Table.Cell>, {
         size: "compact",
       });
 
-      expect(container.querySelector("td")).toHaveAttribute(
-        "data-size",
-        "compact",
-      );
+      expect(container.querySelector("td")).not.toHaveAttribute("data-size");
     });
 
     it("should allow per-cell size override", () => {

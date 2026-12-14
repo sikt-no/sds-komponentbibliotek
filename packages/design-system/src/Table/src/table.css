@@ -1,9 +1,15 @@
 @scope (.sd3-table) to ([class^="sds-"], [class^="sd3-"]) {
   :scope {
+    --table-cell-padding-block: var(--sd3-space-component-200);
+
     border-collapse: separate;
     border-spacing: 0;
     width: 100%;
     color: var(--sd3-color-text-primary);
+
+    &[data-size="compact"] {
+      --table-cell-padding-block: var(--sd3-space-component-100);
+    }
 
     /* stylelint-disable selector-max-type -- tbody/thead/tr are consumer-written native table elements */
     &[data-striped] > tbody > tr:nth-child(even) {
@@ -49,7 +55,10 @@
 @scope (.sd3-table-header) to ([class^="sds-"], [class^="sd3-"]) {
   :scope {
     padding-inline: var(--sd3-space-component-300);
-    padding-block: var(--sd3-space-component-200);
+    padding-block: var(
+      --table-cell-padding-block,
+      var(--sd3-space-component-200)
+    );
     font-size: var(--sd3-typography-size-text-body-lg);
     line-height: var(--sd3-typography-line-height-text-body-lg);
     font-weight: var(--sd3-typography-weight-semibold);
@@ -87,7 +96,11 @@
     }
 
     &[data-size="compact"] {
-      padding-block: var(--sd3-space-component-100);
+      --table-cell-padding-block: var(--sd3-space-component-100);
+    }
+
+    &[data-size="standard"] {
+      --table-cell-padding-block: var(--sd3-space-component-200);
     }
   }
 }
@@ -95,7 +108,10 @@
 @scope (.sd3-table-cell) to ([class^="sds-"], [class^="sd3-"]) {
   :scope {
     padding-inline: var(--sd3-space-component-300);
-    padding-block: var(--sd3-space-component-200);
+    padding-block: var(
+      --table-cell-padding-block,
+      var(--sd3-space-component-200)
+    );
     font-size: var(--sd3-typography-size-text-body-md);
     line-height: var(--sd3-typography-line-height-text-body-md);
     font-weight: var(--sd3-typography-weight-regular);
@@ -124,7 +140,11 @@
     }
 
     &[data-size="compact"] {
-      padding-block: var(--sd3-space-component-100);
+      --table-cell-padding-block: var(--sd3-space-component-100);
+    }
+
+    &[data-size="standard"] {
+      --table-cell-padding-block: var(--sd3-space-component-200);
     }
   }
 }
