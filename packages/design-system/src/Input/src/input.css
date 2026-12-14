@@ -58,7 +58,7 @@
 
     &[aria-invalid="true"] {
       --input-background: var(--sd3-color-support-critical-subtle);
-      --input-border-color: var(--sd3-color-interaction-critical-border);
+      --input-border-color: var(--sd3-color-border-critical);
     }
 
     &[data-size="large"] {
