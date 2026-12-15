@@ -38,7 +38,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@sikt/sds-core": "^5.3.0",
+    "@sikt/sds-core": "^6.1.0",
     "@sikt/sds-icons": "^5.2.0"
   },
   "peerDependencies": {
