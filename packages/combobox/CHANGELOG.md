@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.4.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-combobox@5.3.2...@sikt/sds-combobox@5.4.0) (2026-12-15)
+
+### Features
+
+- **deps:** update @sikt/sds-hooks ([63d6a0b](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/63d6a0b25fb555d38ca4c7e612d01d3bbd414eb2))
+
+### Bug Fixes
+
+- **combobox:** update from del to reset button ([78e6b4f](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/78e6b4f86ab70d5e1ce9dfd28d4f10659c281af0))
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update @sikt/sds-hooks@1.1.1 ([d507a1c](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/d507a1c84c89e04c62c572bc231ea794965cc61c))
+- **deps:** update @sikt/sds-icons@5.2.0 ([1b89931](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/1b8993183049a6959216c610a83fca6dc661151f))
+- **deps:** update dependency @u-elements/u-combobox to ^2.1.4 ([aabddba](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/aabddba4d4a6c9e54a51dd09b0bbea14513d04f0))
+- **deps:** update dependency @u-elements/u-combobox to ^2.1.5 ([5f70363](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/5f703634906388ca30ca4b55a4c297e44e260697))
+
 ## [5.3.2](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-combobox@5.3.1...@sikt/sds-combobox@5.3.2) (2026-08-27)
 
 ### Bug Fixes
