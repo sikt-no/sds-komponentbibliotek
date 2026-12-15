@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [5.0.2](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-radio@5.0.1...@sikt/sds-radio@5.0.2) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+
 ## [5.0.1](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-radio@5.0.0...@sikt/sds-radio@5.0.1) (2026-08-27)
 
 ### Bug Fixes
