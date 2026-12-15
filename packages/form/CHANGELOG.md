@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.2.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-form@4.1.1...@sikt/sds-form@4.2.0) (2026-12-15)
+
+### ⚠ BREAKING CHANGES
+
+- **checkbox:** rename isChecked prop to checked
+
+### Features
+
+- **checkbox:** rename isChecked prop to checked ([a86f10c](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/a86f10c1bf44257bc806670b0ff72dc60a0974a4))
+- **deps:** update @sikt/sds-hooks ([63d6a0b](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/63d6a0b25fb555d38ca4c7e612d01d3bbd414eb2))
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update @sikt/sds-hooks@1.1.1 ([d507a1c](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/d507a1c84c89e04c62c572bc231ea794965cc61c))
+- **deps:** update eslint ([a7e8284](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/a7e828486c7a9a74495ec1fc4e26f3ac69845030))
+- update @sikt/sds packages ([cf35fab](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/cf35fabce72896bf98f10e2dc13c2c8015e239e7))
+
 ## [4.1.1](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-form@4.1.0...@sikt/sds-form@4.1.1) (2026-01-20)
 
 ## [4.1.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-form@4.0.2...@sikt/sds-form@4.1.0) (2025-09-09)
