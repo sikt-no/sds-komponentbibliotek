@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { type ComponentType, useState } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview";
 import { Button } from "../../Button";
 import { List } from "../../List";
@@ -61,6 +61,37 @@ export const DescriptionOnly = meta.story({
       </StatusMessage.Description>
     </StatusMessage>
   ),
+});
+
+export const WithDismiss = meta.story({
+  args: {
+    title: "Kontaktinformasjon",
+    description:
+      "Ved endringer i kontaktinformasjon, oppdater dette så snart som mulig.",
+  },
+  render: ({ title, description, ...args }) => {
+    const [isOpen, setIsOpen] = useState(true);
+    return (
+      <div>
+        {isOpen && (
+          <StatusMessage {...args}>
+            {title && <StatusMessage.Title>{title}</StatusMessage.Title>}
+            {description && (
+              <StatusMessage.Description>
+                {description}
+              </StatusMessage.Description>
+            )}
+            <StatusMessage.Dismiss
+              label="Lukk"
+              onClick={() => {
+                setIsOpen(false);
+              }}
+            />
+          </StatusMessage>
+        )}
+      </div>
+    );
+  },
 });
 
 export const WithLinks = meta.story({

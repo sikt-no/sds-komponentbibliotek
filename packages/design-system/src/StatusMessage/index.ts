@@ -1,3 +1,4 @@
+export type { StatusMessageDismissProps } from "./src/StatusMessageDismiss";
 export type {
   StatusMessageBodyProps,
   StatusMessageDescriptionProps,

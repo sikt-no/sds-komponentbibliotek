@@ -2,6 +2,7 @@ import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { SizeDensity } from "../../../types";
 import { StatusIcon } from "../../_internal/StatusIcon/StatusIcon";
+import { StatusMessageDismiss } from "./StatusMessageDismiss";
 import "./status-message.css";
 
 export type StatusMessageVariant =
@@ -83,4 +84,5 @@ export const StatusMessage = Object.assign(StatusMessageRoot, {
   Title: StatusMessageTitle,
   Description: StatusMessageDescription,
   Body: StatusMessageBody,
+  Dismiss: StatusMessageDismiss,
 });

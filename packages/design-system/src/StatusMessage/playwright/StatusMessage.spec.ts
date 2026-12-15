@@ -56,6 +56,13 @@ test.describe("StatusMessage", () => {
       await expect(page.locator(componentSelector)).toHaveScreenshot();
     });
 
+    test("with-dismiss screenshot", async ({ page }) => {
+      await page.goto(
+        "/iframe.html?viewMode=story&id=sd3-statusmessage--with-dismiss",
+      );
+      await expect(page.locator(componentSelector)).toHaveScreenshot();
+    });
+
     test("with-links screenshot", async ({ page }) => {
       await page.goto(
         "/iframe.html?viewMode=story&id=sd3-statusmessage--with-links",

@@ -1,7 +1,8 @@
-@scope (.sd3-status-message) {
+@scope (.sd3-status-message) to ([class^="sds-"], [class^="sd3-"]) {
   :scope {
     --status-message-background: var(--sd3-color-support-info-subtle);
     --status-message-accent: var(--sd3-color-support-info-strong);
+    --dismiss-button-accent: var(--status-message-accent);
     --status-message-border-color: var(--status-message-accent);
     --status-message-font-size: var(--sd3-typography-size-text-body-lg);
     --status-message-line-height: var(
@@ -22,6 +23,10 @@
     font-size: var(--status-message-font-size);
     line-height: var(--status-message-line-height);
     box-sizing: border-box;
+
+    &:has([data-part="dismiss"]) {
+      grid-template-columns: auto 1fr auto;
+    }
 
     &[data-variant="success"] {
       --status-message-background: var(--sd3-color-support-success-subtle);
@@ -60,7 +65,7 @@
       padding: var(--sd3-space-component-200) var(--sd3-space-component-400);
     }
 
-    & [data-part="icon"] {
+    & > [data-part="icon"] {
       grid-column: 1;
       display: inline-flex;
       align-items: center;
@@ -84,6 +89,12 @@
       margin-top: calc(
         var(--sd3-space-component-200) - var(--sd3-space-component-050)
       );
+    }
+
+    & [data-part="dismiss"] {
+      grid-column: 3;
+      grid-row: 1;
+      display: inline-flex;
     }
   }
 }

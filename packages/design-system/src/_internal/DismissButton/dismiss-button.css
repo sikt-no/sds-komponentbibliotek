@@ -1,0 +1,17 @@
+/* Consumers set --dismiss-button-accent on their root. */
+.sd3-button[data-variant="tertiary"].sd3-dismiss-button {
+  --button-background-hover: color-mix(
+    in srgb,
+    var(--dismiss-button-accent) 12%,
+    transparent
+  );
+  --button-background-pressed: color-mix(
+    in srgb,
+    var(--dismiss-button-accent) 24%,
+    transparent
+  );
+  --button-icon-color: var(--sd3-color-icon-primary);
+  --button-icon-color-hover: var(--sd3-color-icon-primary);
+  --button-icon-color-pressed: var(--sd3-color-icon-primary);
+  --button-icon-size: var(--sd3-typography-size-application-sm);
+}

@@ -2,6 +2,7 @@
   :scope {
     --application-status-background: var(--sd3-color-support-info-subtle);
     --application-status-accent: var(--sd3-color-support-info-strong);
+    --dismiss-button-accent: var(--application-status-accent);
 
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -78,22 +79,4 @@
       box-sizing: border-box;
     }
   }
-}
-
-/* Outside @scope above — the scope cuts off at any sd3-* descendant. */
-.sd3-button[data-variant="tertiary"].sd3-application-status__dismiss {
-  --button-background-hover: color-mix(
-    in srgb,
-    var(--application-status-accent) 12%,
-    transparent
-  );
-  --button-background-pressed: color-mix(
-    in srgb,
-    var(--application-status-accent) 24%,
-    transparent
-  );
-  --button-icon-color: var(--sd3-color-icon-primary);
-  --button-icon-color-hover: var(--sd3-color-icon-primary);
-  --button-icon-color-pressed: var(--sd3-color-icon-primary);
-  --button-icon-size: var(--sd3-typography-size-application-sm);
 }

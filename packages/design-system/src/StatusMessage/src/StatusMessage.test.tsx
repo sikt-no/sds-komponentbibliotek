@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { StatusMessage, type StatusMessageVariant } from "./StatusMessage";
 
@@ -136,6 +137,20 @@ describe("StatusMessage", () => {
         expect(
           screen.getByRole("link", { name: "Handling" }).parentElement,
         ).toHaveAttribute("data-part", "body");
+      });
+
+      it("should render Dismiss with data-part='dismiss' and call onClick", async () => {
+        const onDismiss = jest.fn();
+        const user = userEvent.setup();
+        render(
+          <StatusMessage>
+            <StatusMessage.Dismiss label="Lukk melding" onClick={onDismiss} />
+          </StatusMessage>,
+        );
+        const button = screen.getByRole("button", { name: "Lukk melding" });
+        expect(button.parentElement).toHaveAttribute("data-part", "dismiss");
+        await user.click(button);
+        expect(onDismiss).toHaveBeenCalledTimes(1);
       });
     });
 
