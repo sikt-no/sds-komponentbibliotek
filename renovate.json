@@ -16,6 +16,7 @@
     "platformAutomerge": false
   },
   "updateLockFiles": true,
+  "updateInternalDeps": true,
   "rangeStrategy": "bump",
   "minimumReleaseAge": "7 days",
   "ignorePaths": ["**/node_modules/**", "**/__example__/**", "turbo/**"],
