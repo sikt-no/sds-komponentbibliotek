@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.1.4](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-section@3.1.3...@sikt/sds-section@3.1.4) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- update @sikt/sds packages ([cf35fab](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/cf35fabce72896bf98f10e2dc13c2c8015e239e7))
+
 ## [3.1.3](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-section@3.1.2...@sikt/sds-section@3.1.3) (2025-07-03)
 
 ### Bug Fixes
