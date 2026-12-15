@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.6.5](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-filter-list@0.6.4...@sikt/sds-filter-list@0.6.5) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update @sikt/sds-icons@5.2.0 ([1b89931](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/1b8993183049a6959216c610a83fca6dc661151f))
+
 ## [0.6.4](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-filter-list@0.6.3...@sikt/sds-filter-list@0.6.4) (2026-09-10)
 
 ### Bug Fixes
