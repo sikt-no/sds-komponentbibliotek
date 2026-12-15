@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.3.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-logo@2.2.3...@sikt/sds-logo@2.3.0) (2026-12-15)
+
+### Features
+
+- **logo:** add hasSymbol prop ([6701aa8](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/6701aa87ae89cd1e20e10faa17c53c992e3da4ae))
+- rename and change meaning of prop hasSymbol to hideSymbol ([61be8ff](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/61be8ff7c2cdc120dfefa345982ec72fa0e425ee))
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update eslint ([a7e8284](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/a7e828486c7a9a74495ec1fc4e26f3ac69845030))
+- update @sikt/sds packages ([cf35fab](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/cf35fabce72896bf98f10e2dc13c2c8015e239e7))
+
 ## [2.2.3](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-logo@2.2.2...@sikt/sds-logo@2.2.3) (2025-11-18)
 
 ### Bug Fixes
