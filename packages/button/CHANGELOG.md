@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.6.3](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-button@4.6.2...@sikt/sds-button@4.6.3) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update radix-ui ([1941804](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/1941804c7f01439186cc6d5f7ded332213b16cbc))
+- **deps:** update react ([d07f210](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/d07f210f5d38322432776e90a3b0dbe18898ad8d))
+
 ## [4.6.2](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-button@4.6.1...@sikt/sds-button@4.6.2) (2026-07-31)
 
 ### Bug Fixes
