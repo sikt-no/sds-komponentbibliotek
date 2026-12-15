@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.2](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-popover@1.4.1...@sikt/sds-popover@1.4.2) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update @sikt/sds-core@6 ([0987102](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/098710265648cc2134f61c3b0b15207548ab9b30))
+- **deps:** update react ([14a7307](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/14a73071d76151447b11a09ba5c3a2153f4cd25f))
+- **deps:** update react ([d07f210](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/d07f210f5d38322432776e90a3b0dbe18898ad8d))
+- **deps:** update react ([77a5210](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/77a521046706baad8e472dab7c1a29299018d402))
+- **deps:** update react ([48bb189](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/48bb1892252e1d9af43d8cdf408bc6a0c45a9d32))
+- **deps:** update react ([341fcaa](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/341fcaa4b8e0a282f74c7b4aabefbf4e2e306627))
+- **deps:** update react ([6d1e15a](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/6d1e15aec3fcc756272dd8a6945098ff651c1e05))
+
 ## [1.4.1](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sds-popover@1.4.0...@sikt/sds-popover@1.4.1) (2026-05-12)
 
 ### Bug Fixes
