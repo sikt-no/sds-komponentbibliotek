@@ -251,6 +251,22 @@ describe("Combobox", () => {
       expect(container.querySelector("[data-multiple]")).toBeInTheDocument();
     });
 
+    it("should render datalist as popover when anchor positioning is supported", async () => {
+      CSS.supports = jest.fn(() => true);
+      try {
+        const { container } = render(
+          <Combobox label="Foo" options={options} />,
+        );
+
+        expect(
+          container.querySelector(".sds-combobox__datalist"),
+        ).toHaveAttribute("popover", "manual");
+      } finally {
+        // @ts-expect-error jsdom has no CSS.supports
+        delete CSS.supports;
+      }
+    });
+
     it("should handle function ref", async () => {
       let refValue: UHTMLComboboxElement | null = null;
       const ref = (element: UHTMLComboboxElement | null) => {

@@ -150,6 +150,7 @@ export const Combobox = forwardRef<UHTMLComboboxElement, ComboboxProps>(
     const onSelectedChangeRef = useRef(onSelectedChange);
     const selectedItemsRef = useRef<ComboboxItem[]>([]);
     const [isMounted, setIsMounted] = useState(false);
+    const [supportsAnchor, setSupportsAnchor] = useState(false);
 
     const [defaultItems, setDefaultItems] = useState<ComboboxItem[]>(() => {
       // Priority: defaultSelected prop > selected options in options array
@@ -178,6 +179,11 @@ export const Combobox = forwardRef<UHTMLComboboxElement, ComboboxProps>(
     // Set mounted state after hydration
     useEffect(() => {
       setIsMounted(true);
+      setSupportsAnchor(
+        typeof CSS !== "undefined" &&
+          typeof CSS.supports === "function" &&
+          CSS.supports("anchor-scope: --x"),
+      );
     }, []);
 
     useEffect(() => {
@@ -278,6 +284,7 @@ export const Combobox = forwardRef<UHTMLComboboxElement, ComboboxProps>(
               className="sds-combobox__datalist"
               id={listId}
               hidden
+              popover={supportsAnchor ? "manual" : undefined}
               data-sr-singular={textProps["data-sr-singular"]}
               data-sr-plural={textProps["data-sr-plural"]}
             >

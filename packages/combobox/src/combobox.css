@@ -1,4 +1,8 @@
 .sds-combobox {
+  /* Confine the anchor name below to this instance — stops sibling Comboboxes
+     from stealing each other's anchors. */
+  anchor-scope: --sds-combobox;
+
   --combobox-border-color: var(--sds-color-layout-divider-strong);
   --combobox-border-width: var(--sds-space-border-weight-regular);
   --combobox-button-color: var(--sds-color-text-primary);
@@ -87,6 +91,7 @@
   /* stylelint-enable selector-max-type */
 
   &__combobox {
+    anchor-name: --sds-combobox;
     display: flex;
     flex-wrap: wrap;
     pointer-events: none;
@@ -323,6 +328,24 @@
       &[selected] {
         background-color: var(--sds-color-interaction-primary-subtle-pressed);
       }
+    }
+  }
+
+  /*
+   * Escape ancestor overflow via the Popover API + CSS anchor positioning.
+   * Falls back to position: absolute above in browsers without anchor support.
+   */
+  @supports (anchor-scope: --x) {
+    &__datalist:popover-open {
+      position: fixed;
+      position-anchor: --sds-combobox;
+      inset: auto;
+      top: calc(anchor(bottom) + var(--sds-space-gap-small));
+      left: anchor(left);
+      min-width: anchor-size(width);
+      margin: 0;
+      border: 0;
+      color: inherit;
     }
   }
 

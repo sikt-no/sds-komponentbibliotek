@@ -77,6 +77,44 @@ export const NoChips = meta.story({
   },
 });
 
+export const InOverflowHiddenCard = meta.story({
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Reproduces a bug where the dropdown list gets clipped when the Combobox is placed inside an ancestor with `overflow: hidden` (e.g. a card with rounded corners).",
+      },
+    },
+  },
+  render: () => (
+    <div
+      style={{
+        border: "1px solid #ccc",
+        borderRadius: 8,
+        overflow: "hidden",
+        padding: 16,
+        maxWidth: 320,
+      }}
+    >
+      <Combobox
+        label="Choose flavor of ice cream"
+        lang="en"
+        name="icecream"
+        options={[
+          { label: "Coconut", value: "1" },
+          { label: "Strawberries", value: "2" },
+          { label: "Chocolate", value: "3" },
+          { label: "Vanilla", value: "4" },
+          { label: "Licorice", value: "5" },
+          { label: "Pistachios", value: "6" },
+          { label: "Mango", value: "7" },
+          { label: "Hazelnut", value: "8" },
+        ]}
+      />
+    </div>
+  ),
+});
+
 export const WithGroupedOptions = meta.story({
   args: {
     label: "Choose a food item",
