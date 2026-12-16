@@ -1,3 +1,4 @@
+import { ArchiveIcon } from "@sikt/sds-icons";
 import { RadioFieldset } from "@sikt/sds-radio";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
@@ -67,6 +68,23 @@ describe("FilterListItem", () => {
       expect(value).toBe("sweden");
       await user.click(screen.getByLabelText("Norway (0)"));
       expect(value).toBe("norway");
+    });
+
+    it("should render icon with label and count", () => {
+      const { container } = render(
+        <FilterListItem
+          type="checkbox"
+          label="Archived"
+          value="archived"
+          icon={<ArchiveIcon />}
+          count={3}
+        />,
+      );
+
+      expect(screen.getByLabelText("Archived (3)")).toBeInTheDocument();
+      expect(
+        container.querySelector(".sds-filter-list-icon-label__icon svg"),
+      ).toBeInTheDocument();
     });
   });
 });

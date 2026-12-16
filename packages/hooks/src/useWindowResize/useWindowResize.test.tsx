@@ -56,4 +56,16 @@ describe("useWindowResize", () => {
       expect.any(Function),
     );
   });
+
+  test("should not add event listener when callback is undefined", () => {
+    const addEventListenerSpy = jest.spyOn(window, "addEventListener");
+    renderHook(() => {
+      useWindowResize(undefined);
+    });
+
+    expect(addEventListenerSpy).not.toHaveBeenCalledWith(
+      "resize",
+      expect.any(Function),
+    );
+  });
 });

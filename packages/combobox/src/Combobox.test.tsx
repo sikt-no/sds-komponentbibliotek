@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type { UHTMLComboboxElement } from "@u-elements/u-combobox";
 import { axe } from "jest-axe";
-import type { OptionHTMLAttributes } from "react";
+import { createRef, type OptionHTMLAttributes } from "react";
 import { Combobox } from "./Combobox";
 
 const options = [
@@ -260,6 +260,67 @@ describe("Combobox", () => {
       render(<Combobox label="Test" options={options} ref={ref} />);
       expect(refValue).toBeTruthy();
     });
+
+    it("should handle object ref", async () => {
+      const ref = createRef<UHTMLComboboxElement>();
+
+      render(<Combobox label="Test" options={options} ref={ref} />);
+      expect(ref.current).toBeTruthy();
+    });
+
+    it("should fall back to value or empty string for selected options without label", async () => {
+      const { container } = render(
+        <Combobox
+          label="Test"
+          multiple
+          options={[{ value: "3", selected: true }, { selected: true }]}
+        />,
+      );
+
+      const dataElements = container.querySelectorAll("data");
+      expect(dataElements[0]).toHaveTextContent("3");
+      expect(dataElements[0]).toHaveAttribute("value", "3");
+    });
+
+    it("should call onSelectedChange with null when deselecting in single mode", async () => {
+      const handleChange = jest.fn();
+      render(
+        <Combobox
+          label="Test"
+          options={options}
+          defaultSelected={{ label: "Bar", value: "1" }}
+          onSelectedChange={handleChange}
+        />,
+      );
+
+      const user = userEvent.setup();
+      await user.click(screen.getByText("Bar", { selector: "data" }));
+
+      expect(handleChange).toHaveBeenCalledWith(null);
+    });
+
+    it.each([false, true])(
+      "should not update internal state in controlled mode (multiple: %s)",
+      async (multiple) => {
+        const handleChange = jest.fn();
+        const { container } = render(
+          <Combobox
+            label="Test"
+            options={options}
+            selected={multiple ? [] : null}
+            multiple={multiple}
+            onSelectedChange={handleChange}
+          />,
+        );
+
+        const user = userEvent.setup();
+        await user.click(screen.getByRole("combobox"));
+        await user.click(screen.getByText("Bar", { selector: "u-option" }));
+
+        expect(handleChange).toHaveBeenCalled();
+        expect(container.querySelectorAll("data")).toHaveLength(0);
+      },
+    );
 
     it("should handle no name prop (no hidden select)", async () => {
       const { container } = render(<Combobox label="Test" options={options} />);

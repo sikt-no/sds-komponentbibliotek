@@ -171,6 +171,30 @@ describe("Tabs", () => {
       });
     });
 
+    it("does not select a tab when its onClick prevents default", async () => {
+      const user = userEvent.setup();
+      const onValueChange = jest.fn();
+      render(
+        <Tabs defaultValue="a" onValueChange={onValueChange}>
+          <Tabs.List aria-label="Innstillinger">
+            <Tabs.Tab value="a">Konto</Tabs.Tab>
+            <Tabs.Tab
+              value="b"
+              onClick={(event) => {
+                event.preventDefault();
+              }}
+            >
+              Varsler
+            </Tabs.Tab>
+          </Tabs.List>
+        </Tabs>,
+      );
+      const varsler = screen.getByRole("tab", { name: "Varsler" });
+      await user.click(varsler);
+      expect(onValueChange).not.toHaveBeenCalled();
+      expect(varsler).toHaveAttribute("aria-selected", "false");
+    });
+
     describe("keyboard", () => {
       it("ArrowRight moves focus (manual activation — selection stays)", async () => {
         const user = userEvent.setup();
@@ -196,6 +220,14 @@ describe("Tabs", () => {
         screen.getByRole("tab", { name: "Konto" }).focus();
         await user.keyboard("{ArrowLeft}");
         expect(screen.getByRole("tab", { name: "Språk" })).toHaveFocus();
+      });
+
+      it("ArrowLeft moves focus to the previous tab", async () => {
+        const user = userEvent.setup();
+        renderTabs({ defaultValue: "b" });
+        screen.getByRole("tab", { name: "Varsler" }).focus();
+        await user.keyboard("{ArrowLeft}");
+        expect(screen.getByRole("tab", { name: "Konto" })).toHaveFocus();
       });
 
       it("Home focuses the first tab", async () => {
@@ -224,6 +256,50 @@ describe("Tabs", () => {
         expect(varsler).toHaveFocus();
         expect(varsler).toHaveAttribute("aria-selected", "true");
         expect(konto).toHaveAttribute("aria-selected", "false");
+      });
+
+      it("ignores unrelated keys", async () => {
+        const user = userEvent.setup();
+        renderTabs();
+        const konto = screen.getByRole("tab", { name: "Konto" });
+        konto.focus();
+        await user.keyboard("{ArrowDown}");
+        expect(konto).toHaveFocus();
+      });
+
+      it("skips navigation when the consumer onKeyDown prevents default", async () => {
+        const user = userEvent.setup();
+        const onKeyDown = jest.fn((event: React.KeyboardEvent) => {
+          event.preventDefault();
+        });
+        render(
+          <Tabs defaultValue="a">
+            <Tabs.List aria-label="Innstillinger">
+              <Tabs.Tab value="a" onKeyDown={onKeyDown}>
+                Konto
+              </Tabs.Tab>
+              <Tabs.Tab value="b">Varsler</Tabs.Tab>
+            </Tabs.List>
+          </Tabs>,
+        );
+        const konto = screen.getByRole("tab", { name: "Konto" });
+        konto.focus();
+        await user.keyboard("{ArrowRight}");
+        expect(onKeyDown).toHaveBeenCalled();
+        expect(konto).toHaveFocus();
+      });
+
+      it("does nothing when the tab is not inside a tablist", async () => {
+        const user = userEvent.setup();
+        render(
+          <Tabs defaultValue="a">
+            <Tabs.Tab value="a">Konto</Tabs.Tab>
+          </Tabs>,
+        );
+        const konto = screen.getByRole("tab", { name: "Konto" });
+        konto.focus();
+        await user.keyboard("{ArrowRight}");
+        expect(konto).toHaveFocus();
       });
     });
 

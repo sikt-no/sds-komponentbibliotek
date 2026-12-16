@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
+import { createRef } from "react";
 import { Dialog } from "./Dialog";
 
 describe("Dialog", () => {
@@ -371,5 +372,115 @@ describe("Dialog", () => {
     await user.click(document.body);
 
     expect(handleClose).toHaveBeenCalledTimes(0);
+  });
+
+  it("forwards ref to the dialog element", () => {
+    const ref = createRef<HTMLDialogElement>();
+    render(
+      <Dialog
+        ref={ref}
+        open
+        onClose={jest.fn()}
+        heading="Test heading"
+        closeButtonLabel="Close dialog"
+      >
+        <p>Dialog Content</p>
+      </Dialog>,
+    );
+
+    expect(ref.current).toBe(screen.getByRole("dialog"));
+  });
+
+  it("does not close when user onKeyDown prevents default on escape", async () => {
+    const user = userEvent.setup();
+    const handleClose = jest.fn();
+    render(
+      <Dialog
+        footer={<button>Click me!</button>}
+        open
+        onClose={handleClose}
+        onKeyDown={(event) => {
+          event.preventDefault();
+        }}
+        heading="Test heading"
+        closeButtonLabel="Close dialog"
+      >
+        <p>Dialog Content</p>
+      </Dialog>,
+    );
+
+    screen.getByRole("button", { name: "Click me!" }).focus();
+    await user.keyboard("[Escape]");
+    expect(handleClose).toHaveBeenCalledTimes(0);
+  });
+
+  it("does not close non-modal dialog on escape keydown but still prevents default", () => {
+    const handleClose = jest.fn();
+    render(
+      <Dialog
+        footer={<button>Click me!</button>}
+        open
+        modal={false}
+        onClose={handleClose}
+        heading="Test heading"
+        closeButtonLabel="Close dialog"
+      >
+        <p>Dialog Content</p>
+      </Dialog>,
+    );
+
+    const event = new KeyboardEvent("keydown", {
+      key: "Escape",
+      cancelable: true,
+      bubbles: true,
+    });
+    screen.getByRole("button", { name: "Click me!" }).dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(handleClose).toHaveBeenCalledTimes(0);
+  });
+
+  it("should have drawer class names", () => {
+    render(
+      <Dialog
+        open
+        drawer="left"
+        onClose={jest.fn()}
+        heading="Test heading"
+        closeButtonLabel="Close dialog"
+      >
+        <p>Dialog Content</p>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole("dialog")).toHaveClass(
+      "sds-dialog--drawer",
+      "sds-dialog--drawer-left",
+    );
+  });
+
+  it("adds scrollable class when content overflows", () => {
+    const props = {
+      open: true,
+      onClose: jest.fn(),
+      heading: "Test heading",
+      closeButtonLabel: "Close dialog",
+    };
+    const { rerender } = render(
+      <Dialog {...props}>
+        <p>Short</p>
+      </Dialog>,
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).not.toHaveClass("sds-dialog--scrollable");
+
+    Object.defineProperty(dialog, "clientHeight", { value: 100 });
+    Object.defineProperty(dialog, "scrollHeight", { value: 500 });
+    rerender(
+      <Dialog {...props}>
+        <p>Long</p>
+      </Dialog>,
+    );
+
+    expect(dialog).toHaveClass("sds-dialog--scrollable");
   });
 });

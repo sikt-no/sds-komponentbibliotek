@@ -69,6 +69,26 @@ describe("TabList", () => {
       expect(screen.getAllByRole("tab").length).toBeGreaterThan(3);
     });
 
+    it("skips non-element children in overflow popover", () => {
+      mockUseTabOverflow.mockReturnValue({
+        containerRef: { current: null },
+        cutIndex: 0,
+      });
+
+      const { container } = render(
+        <Tabs>
+          <TabList aria-label="tabs">
+            <Tab>Tab 1</Tab>
+            text node
+          </TabList>
+        </Tabs>,
+      );
+
+      const overflow = container.querySelector(".sds-tabs__popover-target");
+      expect(overflow?.children).toHaveLength(1);
+      expect(overflow).not.toHaveTextContent("text node");
+    });
+
     it("calls handleTogglePopover when an overflow tab is clicked", async () => {
       const user = userEvent.setup();
       mockUseTabOverflow.mockReturnValue({

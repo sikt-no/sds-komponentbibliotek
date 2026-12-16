@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { ToggleGroup } from "./ToggleGroup";
@@ -174,6 +174,33 @@ describe("ToggleGroup", () => {
           "true",
         );
       });
+
+      it("should not change selection when an item onClick prevents default", async () => {
+        const onChange = jest.fn();
+        render(
+          <ToggleGroup
+            aria-label="Vis"
+            defaultValue="inbox"
+            onChange={onChange}
+          >
+            <ToggleGroup.Item value="inbox">Innboks</ToggleGroup.Item>
+            <ToggleGroup.Item
+              value="draft"
+              onClick={(event) => {
+                event.preventDefault();
+              }}
+            >
+              Utkast
+            </ToggleGroup.Item>
+          </ToggleGroup>,
+        );
+        await userEvent.click(screen.getByRole("radio", { name: "Utkast" }));
+        expect(onChange).not.toHaveBeenCalled();
+        expect(screen.getByRole("radio", { name: "Utkast" })).toHaveAttribute(
+          "aria-checked",
+          "false",
+        );
+      });
     });
 
     describe("keyboard", () => {
@@ -254,6 +281,36 @@ describe("ToggleGroup", () => {
         screen.getByRole("radio", { name: "Innboks" }).focus();
         await user.keyboard("{ArrowRight}");
         expect(screen.getByRole("radio", { name: "Sendt" })).toHaveFocus();
+      });
+
+      it("should call onKeyDown and skip navigation when it prevents default", async () => {
+        const user = userEvent.setup();
+        const onKeyDown = jest.fn((event: React.KeyboardEvent) => {
+          event.preventDefault();
+        });
+        renderGroup({ defaultValue: "inbox", onKeyDown });
+        screen.getByRole("radio", { name: "Innboks" }).focus();
+        await user.keyboard("{ArrowRight}");
+        expect(onKeyDown).toHaveBeenCalled();
+        expect(screen.getByRole("radio", { name: "Innboks" })).toHaveFocus();
+      });
+
+      it("should focus the first/last item when focus is outside the items", () => {
+        renderGroup();
+        const group = screen.getByRole("radiogroup");
+        fireEvent.keyDown(group, { key: "ArrowRight" });
+        expect(screen.getByRole("radio", { name: "Innboks" })).toHaveFocus();
+        (document.activeElement as HTMLElement).blur();
+        fireEvent.keyDown(group, { key: "ArrowLeft" });
+        expect(screen.getByRole("radio", { name: "Sendt" })).toHaveFocus();
+      });
+
+      it("should do nothing when every item is disabled", () => {
+        renderGroup({ disabled: true });
+        fireEvent.keyDown(screen.getByRole("radiogroup"), {
+          key: "ArrowRight",
+        });
+        expect(document.body).toHaveFocus();
       });
     });
 

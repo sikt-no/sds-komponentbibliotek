@@ -223,4 +223,41 @@ describe("ProgressIndicator", () => {
       );
     });
   });
+
+  describe("status icons", () => {
+    it("renders the status icon in the marker when not expanded", () => {
+      render(
+        <ProgressIndicator aria-label="Flyt">
+          <ProgressIndicator.Step status="completed" label="Konto" />
+          <ProgressIndicator.Step status="critical" label="Profil" />
+          <ProgressIndicator.Step status="current" label="Bekreft" />
+        </ProgressIndicator>,
+      );
+      const [completed, critical, current] = screen.getAllByRole("listitem");
+      expect(
+        completed.querySelector('[data-part="marker"] svg'),
+      ).not.toBeNull();
+      expect(critical.querySelector('[data-part="marker"] svg')).not.toBeNull();
+      expect(current.querySelector('[data-part="marker"] svg')).toBeNull();
+      expect(completed.querySelector('[data-part="status-icon"]')).toBeNull();
+    });
+
+    it("moves the status icon to a trailing icon when expanded", () => {
+      render(
+        <ProgressIndicator size="expanded" aria-label="Flyt">
+          <ProgressIndicator.Step status="completed" label="Konto" />
+          <ProgressIndicator.Step status="critical" label="Profil" />
+          <ProgressIndicator.Step status="current" label="Bekreft" />
+        </ProgressIndicator>,
+      );
+      const [completed, critical, current] = screen.getAllByRole("listitem");
+      for (const item of [completed, critical]) {
+        expect(item.querySelector('[data-part="marker"] svg')).toBeNull();
+        expect(
+          item.querySelector('[data-part="status-icon"] svg'),
+        ).not.toBeNull();
+      }
+      expect(current.querySelector('[data-part="status-icon"]')).toBeNull();
+    });
+  });
 });

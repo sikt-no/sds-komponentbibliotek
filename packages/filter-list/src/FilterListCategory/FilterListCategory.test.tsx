@@ -111,5 +111,26 @@ describe("FilterListCategory", () => {
       );
       expect(checked).toBeTruthy();
     });
+
+    it("should not throw when toggled without onCategoryToggle", async () => {
+      const user = userEvent.setup();
+
+      render(
+        <FilterListCategory
+          label="Grade filters"
+          ariaLabelExpandToggle="Toggle grade filters"
+          checked={false}
+          indeterminate={false}
+        >
+          Content
+        </FilterListCategory>,
+      );
+
+      const checkbox = screen.getByLabelText("Grade filters", {
+        selector: "input",
+      });
+      await user.click(checkbox);
+      expect(checkbox).not.toBeChecked();
+    });
   });
 });

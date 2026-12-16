@@ -2,7 +2,7 @@ import { parseDate } from "@internationalized/date";
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
-import { InputDaterangepicker } from "./InputDaterangepicker";
+import { ClearButton, InputDaterangepicker } from "./InputDaterangepicker";
 
 describe("InputDaterangepicker", () => {
   describe("a11y", () => {
@@ -220,6 +220,89 @@ describe("InputDaterangepicker", () => {
       expect(
         screen.getByRole("spinbutton", { name: "dag, Startdato, Foo" }),
       ).toHaveFocus();
+    });
+    it("should not render clear button without value", () => {
+      render(<InputDaterangepicker label="Foo" clearActionProps={{}} />);
+
+      expect(screen.queryByLabelText("Tøm datofelt")).not.toBeInTheDocument();
+    });
+
+    it("should clear value and focus input without click handler", async () => {
+      const user = userEvent.setup();
+      const valueChangeHandler = jest.fn();
+      const dateString = new Date().toISOString().substring(0, 10);
+      render(
+        <InputDaterangepicker
+          label="Foo"
+          value={{
+            start: parseDate(dateString),
+            end: parseDate(dateString),
+          }}
+          onValueChange={valueChangeHandler}
+          clearActionProps={{}}
+        />,
+      );
+
+      const clearButton = screen.getByLabelText("Tøm datofelt");
+      expect(clearButton).toHaveAttribute("type", "button");
+
+      await user.click(clearButton);
+
+      expect(valueChangeHandler).toHaveBeenCalledWith(null);
+      expect(
+        screen.getByRole("spinbutton", { name: "dag, Startdato, Foo" }),
+      ).toHaveFocus();
+    });
+
+    it("should not clear on other keys", async () => {
+      const user = userEvent.setup();
+      const clickHandler = jest.fn();
+      const dateString = new Date().toISOString().substring(0, 10);
+      render(
+        <InputDaterangepicker
+          label="Foo"
+          value={{
+            start: parseDate(dateString),
+            end: parseDate(dateString),
+          }}
+          clearActionProps={{ "aria-label": "Bar", onClick: clickHandler }}
+        />,
+      );
+
+      await act(async () => {
+        screen.getByLabelText("Bar").focus();
+      });
+      await user.keyboard("a");
+
+      expect(clickHandler).not.toHaveBeenCalled();
+    });
+
+    it("should not open calendar on other keys", async () => {
+      const user = userEvent.setup();
+      render(<InputDaterangepicker label="Foo" data-testid="test" />);
+
+      await act(async () => {
+        screen.getByRole("button").focus();
+      });
+      await user.keyboard("a");
+
+      expect(screen.queryByTestId("test-calendar")).not.toBeInTheDocument();
+    });
+
+    it("should handle click and keydown without picker context or click handler", async () => {
+      const user = userEvent.setup();
+      render(<ClearButton />);
+
+      const clearButton = screen.getByLabelText("Tøm datofelt");
+      expect(clearButton).toHaveAttribute("type", "button");
+
+      await user.click(clearButton);
+      await act(async () => {
+        clearButton.focus();
+      });
+      await user.keyboard("[Enter]");
+
+      expect(clearButton).toBeInTheDocument();
     });
   });
 });

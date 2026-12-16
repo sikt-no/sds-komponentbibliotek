@@ -1,6 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { axe } from "jest-axe";
+import { createRef } from "react";
 import { Popover, Tooltip } from "./Popover";
 
 describe("Popover", () => {
@@ -75,6 +76,18 @@ describe("Popover", () => {
       await user.click(screen.getByText("Foo"));
 
       expect(clickHandler).not.toHaveBeenCalled();
+    });
+
+    it("should assign target element to targetRef", () => {
+      const targetRef = createRef<HTMLElement>();
+      render(
+        <Popover target="Bar" targetRef={targetRef}>
+          Foo
+        </Popover>,
+      );
+
+      expect(targetRef.current).toBe(screen.getByText("Bar"));
+      expect(targetRef.current).toHaveClass("sds-popover__target");
     });
 
     it("should be correct positioned", async () => {

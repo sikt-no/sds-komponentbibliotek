@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { Pagination } from "./Pagination";
-import { type PaginationSize } from "./PaginationContext";
+import { PaginationContext, type PaginationSize } from "./PaginationContext";
+import { PaginationNext } from "./PaginationNext";
+import { PaginationPrevious } from "./PaginationPrevious";
 
 const sizes: PaginationSize[] = ["standard", "compact"];
 
@@ -304,6 +306,86 @@ describe("Pagination", () => {
         />,
       );
       expect(screen.getByText("…")).toBeVisible();
+    });
+  });
+
+  describe("Pagination.Previous / Pagination.Next", () => {
+    const renderInSize = (size: PaginationSize, ui: React.ReactNode) =>
+      render(
+        <PaginationContext.Provider value={{ size }}>
+          {ui}
+        </PaginationContext.Provider>,
+      );
+
+    it("defaults to 'Forrige' and 'Neste' labels", () => {
+      renderInSize(
+        "standard",
+        <>
+          <PaginationPrevious />
+          <PaginationNext />
+        </>,
+      );
+      expect(screen.getByRole("button", { name: "Forrige" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Neste" })).toBeVisible();
+    });
+
+    it("compact: uses string children as the accessible name", () => {
+      renderInSize(
+        "compact",
+        <>
+          <PaginationPrevious />
+          <PaginationNext />
+        </>,
+      );
+      expect(screen.getByRole("button", { name: "Forrige" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Neste" })).toBeVisible();
+    });
+
+    it("compact: aria-label overrides children", () => {
+      renderInSize(
+        "compact",
+        <>
+          <PaginationPrevious aria-label="Tilbake">Forrige</PaginationPrevious>
+          <PaginationNext aria-label="Fram">Neste</PaginationNext>
+        </>,
+      );
+      expect(screen.getByRole("button", { name: "Tilbake" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Fram" })).toBeVisible();
+    });
+
+    it("compact: does not derive aria-label from non-string children", () => {
+      renderInSize(
+        "compact",
+        <>
+          <PaginationPrevious>
+            <span>Forrige</span>
+          </PaginationPrevious>
+          <PaginationNext>
+            <span>Neste</span>
+          </PaginationNext>
+        </>,
+      );
+      screen.getAllByRole("button").forEach((button) => {
+        expect(button).not.toHaveAttribute("aria-label");
+      });
+    });
+
+    it("compact: sets aria-disabled and ignores clicks when disabled", async () => {
+      const onClick = jest.fn();
+      const user = userEvent.setup();
+      renderInSize(
+        "compact",
+        <>
+          <PaginationPrevious disabled onClick={onClick} />
+          <PaginationNext disabled onClick={onClick} />
+        </>,
+      );
+      for (const name of ["Forrige", "Neste"]) {
+        const button = screen.getByRole("button", { name });
+        expect(button).toHaveAttribute("aria-disabled", "true");
+        await user.click(button);
+      }
+      expect(onClick).not.toHaveBeenCalled();
     });
   });
 });

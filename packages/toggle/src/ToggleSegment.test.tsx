@@ -110,6 +110,14 @@ describe("Toggle Segment", () => {
       expect(screen.getAllByRole("radio")[0]).toHaveAttribute("id", htmlFor);
     });
 
+    it("should not have a name outside ToggleSegment", () => {
+      render(
+        <ToggleSegmentOption value={0} onChange={jest.fn()} label="Label" />,
+      );
+
+      expect(screen.getByRole("radio")).not.toHaveAttribute("name");
+    });
+
     it("should use specified input id", () => {
       const label = "Label";
       const inputId = "input-id";

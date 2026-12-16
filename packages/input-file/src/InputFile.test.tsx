@@ -286,5 +286,23 @@ describe("InputFile", () => {
       expect(changeHandler).toHaveBeenCalledTimes(1);
       expect(file).not.toHaveProperty("error", ["type"]);
     });
+    it("should ignore empty file selection", async () => {
+      const changeHandler = jest.fn();
+      const { container } = render(
+        <InputFile
+          label="Foo"
+          aria-label="Foo"
+          accept=".bar"
+          onValueChange={changeHandler}
+        />,
+      );
+
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      const input = container.querySelector("input")!;
+      Object.defineProperty(input, "files", { value: null });
+      fireEvent.change(input);
+
+      expect(changeHandler).not.toHaveBeenCalled();
+    });
   });
 });

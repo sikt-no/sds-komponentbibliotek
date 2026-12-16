@@ -82,5 +82,10 @@ describe("FileList", () => {
 
       expect(screen.getByText("54%")).toBeInTheDocument();
     });
+    it("should default to decimal file sizes", async () => {
+      render(<FileListItem fileSize={1500}>Foo</FileListItem>);
+
+      expect(screen.getByText("1.5KB")).toBeInTheDocument();
+    });
   });
 });

@@ -29,6 +29,16 @@ describe("Progress indicator", () => {
   });
 
   describe("api", () => {
+    it("should number standalone step as first when index is missing", () => {
+      render(
+        <ol>
+          <ProgressStep>Only step</ProgressStep>
+        </ol>,
+      );
+
+      expect(screen.getByText(/Only step/)).toHaveTextContent("1. Only step");
+    });
+
     it("should render", async () => {
       const { container } = render(
         <ProgressIndicator

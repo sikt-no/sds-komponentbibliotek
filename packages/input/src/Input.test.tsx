@@ -4,6 +4,7 @@ import { axe } from "jest-axe";
 import { createRef, forwardRef, useState } from "react";
 import {
   EmailInput,
+  Input,
   NumberInput,
   PasswordInput,
   SearchInput,
@@ -59,6 +60,15 @@ describe("Input", () => {
 
       expect(changeHandler).toHaveBeenCalledWith("t");
       expect(changeHandler).toHaveBeenCalledWith("text");
+    });
+
+    it("should render generic Input with given type", async () => {
+      const { container } = render(<Input type="url" label="Foo" />);
+
+      expect(screen.getByLabelText("Foo")).toHaveAttribute("type", "url");
+      expect(
+        container.getElementsByClassName("sds-input--url")[0],
+      ).toBeInTheDocument();
     });
 
     it("should have class name", async () => {
@@ -192,6 +202,53 @@ describe("Input", () => {
       );
 
       expect(screen.getByLabelText("Tøm søketekst")).toBeInTheDocument();
+    });
+
+    it("should clear SearchInput value via ref without clear action props", async () => {
+      const user = userEvent.setup();
+      const ref = createRef<HTMLInputElement>();
+      render(
+        <SearchInput
+          ref={ref}
+          label="Foo"
+          value="bar"
+          onChange={() => jest.fn()}
+        />,
+      );
+
+      const clearButton = screen.getByLabelText("Tøm søketekst");
+      expect(clearButton).toHaveAttribute("type", "button");
+
+      await user.click(clearButton);
+
+      expect(ref.current).toHaveValue("");
+      expect(ref.current).toHaveFocus();
+    });
+
+    it("should call clear handler with function ref", async () => {
+      const user = userEvent.setup();
+      const clickHandler = jest.fn();
+      const ref = jest.fn();
+      render(
+        <SearchInput
+          ref={ref}
+          label="Foo"
+          value="bar"
+          onChange={() => jest.fn()}
+          clearActionProps={{ "aria-label": "Clear", onClick: clickHandler }}
+        />,
+      );
+
+      await user.click(screen.getByLabelText("Clear"));
+
+      expect(clickHandler).toHaveBeenCalled();
+      expect(ref).toHaveBeenCalledWith(screen.getByLabelText("Foo"));
+    });
+
+    it("should have critical action button on error", async () => {
+      render(<SearchInput label="Foo" errorText="Bar" />);
+
+      expect(screen.getByLabelText("Søk")).toHaveClass("sds-button--critical");
     });
 
     it("blurs input on mouse wheel", async () => {

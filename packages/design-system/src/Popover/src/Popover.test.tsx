@@ -35,4 +35,23 @@ describe("Popover", () => {
       expect(ref).toHaveBeenCalledWith(expect.any(HTMLDivElement));
     });
   });
+
+  describe("Popover.InlineTextButton", () => {
+    it("should render a type='button' with the class by default", () => {
+      render(<Popover.InlineTextButton>Mer info</Popover.InlineTextButton>);
+      const button = screen.getByRole("button", { name: "Mer info" });
+      expect(button).toHaveAttribute("type", "button");
+      expect(button).toHaveClass("sd3-popover-inline-text-button");
+    });
+
+    it("should allow overriding type", () => {
+      render(
+        <Popover.InlineTextButton type="submit">Send</Popover.InlineTextButton>,
+      );
+      expect(screen.getByRole("button", { name: "Send" })).toHaveAttribute(
+        "type",
+        "submit",
+      );
+    });
+  });
 });
