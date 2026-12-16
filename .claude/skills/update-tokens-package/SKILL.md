@@ -98,6 +98,8 @@ Summarize for the user:
 
 Do not commit — let the user choose scope and message. Suggested conventional-commit form: `chore(design-tokens): sync <collection(s)> from Figma`.
 
+**If any token was removed or renamed, this is a breaking change.** Use the `!` marker: `chore(design-tokens)!: sync <collection(s)> from Figma`, and mention the removed/renamed tokens in the body. Also tell the user not to squash on merge — downstream packages that reference the removed token need the breaking commit preserved so their own release bumps correctly.
+
 ---
 
 ## Notes
