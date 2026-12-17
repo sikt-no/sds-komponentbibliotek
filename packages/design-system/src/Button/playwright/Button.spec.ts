@@ -138,13 +138,16 @@ test.describe("Button", () => {
   });
 
   test.describe("color theme", () => {
-    test("primary follows data-color-theme=feide", async ({ page }) => {
+    test("primary light mode follows data-color-theme=feide", async ({
+      page,
+      colorScheme,
+    }) => {
+      test.skip(colorScheme !== "light", "Light mode only");
+
       await page.goto("/iframe.html?viewMode=story&id=sd3-button--default");
       await page.locator(componentSelector).waitFor();
 
-      // Pin color-scheme to light so `light-dark()` resolves deterministically.
       await page.evaluate(() => {
-        document.documentElement.style.colorScheme = "only light";
         document.documentElement.setAttribute("data-color-theme", "feide");
       });
 
