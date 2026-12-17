@@ -2,7 +2,7 @@ import "./src/css/index.css";
 
 export type {
   Category,
-  IconPosition,
+  HorizontalPosition,
   SurfaceVariant,
   Variant,
   VariantButton,

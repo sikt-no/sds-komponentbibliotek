@@ -1,5 +1,6 @@
 import { clsx } from "clsx/lite";
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
+import type { HorizontalPosition } from "../../../types";
 import "./toggle.css";
 
 export interface ToggleProps extends Omit<
@@ -9,7 +10,7 @@ export interface ToggleProps extends Omit<
   /** Label text. If omitted, Toggle renders only the switch control; the consumer must provide an accessible name (e.g. `aria-label` or an external `<label htmlFor>`). */
   children?: ReactNode;
   /** Visual position of the label relative to the switch. Defaults to `"left"`. Ignored when no `children` is provided. */
-  labelPosition?: "left" | "right";
+  labelPosition?: HorizontalPosition;
   ref?: Ref<HTMLInputElement>;
 }
 

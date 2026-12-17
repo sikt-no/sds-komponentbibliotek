@@ -9,13 +9,12 @@ import { Avatar, Spinner } from "../../../index";
 import type {
   VariantButton,
   Direction,
+  HorizontalPosition,
   Size,
   ThemeButton,
 } from "../../../types";
 import { Button } from "../index";
 import type { ButtonGroupProps } from "../src/Button";
-
-type IconPosition = "left" | "right";
 
 /** Button props plus story-only icon pickers. */
 type StoryArgs = ComponentProps<"button"> & {
@@ -24,7 +23,7 @@ type StoryArgs = ComponentProps<"button"> & {
   size?: Size;
   asChild?: boolean;
   icon?: IconComponent | null;
-  iconPosition?: IconPosition;
+  iconPosition?: HorizontalPosition;
   direction?: Direction;
   position?: ButtonGroupProps["position"];
 };
@@ -49,7 +48,7 @@ const meta = preview.type<{ args: StoryArgs }>().meta({
     iconPosition: {
       name: "Icon position",
       control: { type: "inline-radio" },
-      options: ["left", "right"] satisfies IconPosition[],
+      options: ["left", "right"] satisfies HorizontalPosition[],
       description:
         "Story-only picker: places the selected icon before or after the label.",
       table: { category: "Composition" },

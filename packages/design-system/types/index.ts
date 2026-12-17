@@ -2,7 +2,7 @@
 export type Category = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8";
 
 /** @default "right" */
-export type IconPosition = "right" | "left";
+export type HorizontalPosition = "right" | "left";
 
 /** @default "horizontal" */
 export type Direction = "horizontal" | "vertical";
