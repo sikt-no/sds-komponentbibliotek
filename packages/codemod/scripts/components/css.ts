@@ -5,6 +5,7 @@ import { lineAt, removeStylesheets, warn } from "../shared.ts";
 
 /** Packages per `component` param. */
 const PACKAGES: Record<string, string[]> = {
+  breadcrumbs: ["breadcrumbs"],
   button: ["button"],
   card: ["card"],
   checkbox: ["checkbox"],
@@ -77,6 +78,7 @@ const searchImports = (file: string, name: string) => {
  */
 const codemod: Codemod<TypesMap> = (root, options) => {
   const packages = PACKAGES[options.params.component] ?? [
+    "breadcrumbs",
     "button",
     "card",
     "checkbox",

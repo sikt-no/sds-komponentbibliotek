@@ -15,6 +15,7 @@ export const PACKAGES = {
   },
   components: {
     from: [
+      "@sikt/sds-breadcrumbs",
       "@sikt/sds-button",
       "@sikt/sds-card",
       "@sikt/sds-checkbox",

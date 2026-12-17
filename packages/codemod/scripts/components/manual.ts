@@ -3,7 +3,6 @@ import { lineAt, warn } from "../shared.ts";
 
 /** SDS component packages without a codemod, by package name. `true`: no SD3 equivalent yet. */
 const MANUAL: Record<string, [name: string, noSd3?: true]> = {
-  breadcrumbs: ["Breadcrumbs", true],
   combobox: ["Combobox", true],
   dialog: ["Dialog"],
   "filter-list": ["FilterList", true],

@@ -16,6 +16,7 @@
   - [`icons`](#icons)
   - [`logo`](#logo)
   - [`components`](#components)
+    - [Breadcrumbs (`@sikt/sds-breadcrumbs`)](#breadcrumbs-siktsds-breadcrumbs)
     - [Button (`@sikt/sds-button`)](#button-siktsds-button)
     - [Card (`@sikt/sds-card`)](#card-siktsds-card)
     - [Checkbox (`@sikt/sds-checkbox`)](#checkbox-siktsds-checkbox)
@@ -98,12 +99,12 @@ To run the jobs one at a time with [`--param job=<name>`](#options), for example
 
 The `tokens`, `icons`, `logo` and `components` jobs end by swapping their SDS packages for the SD3 package in every `package.json`, in the same section (`dependencies`, `devDependencies` and so on):
 
-| Job          | Removes                                                                                                                                                                                                                                                                                                                                                                                                    | Adds                      |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                                                         | `@sikt/sd3-design-tokens` |
-| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                                                          | `@sikt/sd3-design-system` |
-| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                                                           | `@sikt/sd3-sikt-logo`     |
-| `components` | `@sikt/sds-button`, `@sikt/sds-card`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-table`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
+| Job          | Removes                                                                                                                                                                                                                                                                                                                                                                                                                             | Adds                      |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `tokens`     | `@sikt/sds-tokens`                                                                                                                                                                                                                                                                                                                                                                                                                  | `@sikt/sd3-design-tokens` |
+| `icons`      | `@sikt/sds-icons`                                                                                                                                                                                                                                                                                                                                                                                                                   | `@sikt/sd3-design-system` |
+| `logo`       | `@sikt/sds-logo`                                                                                                                                                                                                                                                                                                                                                                                                                    | `@sikt/sd3-sikt-logo`     |
+| `components` | `@sikt/sds-breadcrumbs`, `@sikt/sds-button`, `@sikt/sds-card`, `@sikt/sds-checkbox`, `@sikt/sds-chip`, `@sikt/sds-core`, `@sikt/sds-details`, `@sikt/sds-footer`, `@sikt/sds-form`, `@sikt/sds-header`, `@sikt/sds-input`, `@sikt/sds-list`, `@sikt/sds-message`, `@sikt/sds-notification`, `@sikt/sds-pagination`, `@sikt/sds-radio`, `@sikt/sds-select`, `@sikt/sds-table`, `@sikt/sds-tabs`, `@sikt/sds-tag`, `@sikt/sds-toggle` | `@sikt/sd3-design-system` |
 
 An SDS package that's still used by a source file next to that `package.json` stays, with a warning. That's typically something the job told you to migrate manually. Run `npm install` (or your package manager's install) afterwards. A `--dry-run` shows the swap as if every use was migrated, because it doesn't write the migrated files first.
 
@@ -190,7 +191,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each import from a migrated SDS package there (see the list below) so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no SD3 migration yet: Breadcrumbs, Combobox, FilterList and Section. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
+These SDS components have no SD3 migration yet: Combobox, FilterList and Section. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 
@@ -199,6 +200,44 @@ npx codemod workflow run -w node_modules/@sikt/sd3-codemod --param job=component
 ```
 
 Several components change their API, not just their name, so each one needs a review: go through the warnings, check the diff, run Prettier, your type checker and tests, and commit before you run the next one. That keeps each change small enough to review, and easy to revert on its own.
+
+#### Breadcrumbs (`@sikt/sds-breadcrumbs`)
+
+SDS `BreadcrumbItem` becomes SD3 `Breadcrumbs.Item`, which renders the link itself. If the file already has a `Breadcrumbs` that isn't an SDS one, SD3 `Breadcrumbs` is imported as `Sd3Breadcrumbs`.
+
+```tsx
+<Breadcrumbs aria-label="Navigasjonssti">
+  <BreadcrumbItem>
+    <a href="/1">Level 1</a>
+  </BreadcrumbItem>
+  <BreadcrumbItem>
+    <NextLink href="/2">Level 2</NextLink>
+  </BreadcrumbItem>
+  <BreadcrumbItem>Current page</BreadcrumbItem>
+</Breadcrumbs>
+// →
+<Breadcrumbs aria-label="Navigasjonssti">
+  <Breadcrumbs.Item href="/1">Level 1</Breadcrumbs.Item>
+  <Breadcrumbs.Item asChild>
+    <NextLink href="/2">Level 2</NextLink>
+  </Breadcrumbs.Item>
+  <Breadcrumbs.Item>Current page</Breadcrumbs.Item>
+</Breadcrumbs>
+```
+
+| SDS                                       | SD3                                                       |
+| ----------------------------------------- | --------------------------------------------------------- |
+| `Breadcrumbs`                             | `Breadcrumbs`                                             |
+| `<BreadcrumbItem><a …>`                   | `<Breadcrumbs.Item …>`, the `<a>` props move to the item  |
+| `<BreadcrumbItem><Component …>`           | `<Breadcrumbs.Item asChild><Component …>`, with a warning |
+| `<BreadcrumbItem>text</BreadcrumbItem>`   | `<Breadcrumbs.Item>text</Breadcrumbs.Item>`               |
+| `BreadcrumbsProps`, `BreadcrumbItemProps` | `BreadcrumbsProps`, `BreadcrumbsItemProps`                |
+
+- SD3 sets `aria-current="page"` on the last item, so `aria-current="page"` is removed from the links.
+- Props on `BreadcrumbItem` were on the `<li>`, they're now on the link or text, with a warning. `BreadcrumbItemProps` gets a warning for the same reason.
+- An item with more than one link or text, or whose `<a>` sets a prop the item also sets, is renamed and flagged.
+
+The `@sikt/sds-breadcrumbs` stylesheet import is removed.
 
 #### Button (`@sikt/sds-button`)
 

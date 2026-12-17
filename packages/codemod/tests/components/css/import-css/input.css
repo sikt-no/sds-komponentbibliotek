@@ -5,6 +5,7 @@
 @import "@sikt/sds-button";
 @import url(@sikt/sds-notification) layer(sds);
 @import "@sikt/sds-table/dist/index.css";
+@import "@sikt/sds-breadcrumbs/dist/index.css";
 @import "@sikt/sds-button-group/dist/index.css";
 
 .a {
