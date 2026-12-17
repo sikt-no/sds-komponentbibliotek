@@ -1,6 +1,8 @@
 const packageName = process.env.npm_config_package;
 const isSd3 =
-  packageName.startsWith("design-") || packageName.startsWith("sikt-");
+  packageName.startsWith("design-") ||
+  packageName.startsWith("sikt-") ||
+  packageName.startsWith("codemod");
 const isConfig = packageName.includes("config");
 const packageSuffix = isConfig ? "-sds" : "";
 let packagePrefix = "";
