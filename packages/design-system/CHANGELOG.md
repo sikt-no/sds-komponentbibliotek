@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.7.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.6.0...@sikt/sd3-design-system@0.7.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+- **design-system:** rename IconPosition to HorizontalPosition
+
+- **design-system:** rename IconPosition to HorizontalPosition ([9e964c8](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/9e964c878ef4aa4849cc0f85d6476c32eddeeee7))
+
+### Features
+
+- **design-system:** add Breadcrumb component ([9d27f1a](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/9d27f1ae84bd7d5fbc36e152b4764b7e09a1b4e1))
+- **design-system:** add sd3 surface component ([d3e1966](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/d3e19668252066ee10632cb03d630f819a7b9f6e))
+- **design-system:** form primitives accept and forward ref ([af592bd](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/af592bdc4d743f76ef5ecb7977562b4ed0e729b0))
+- **design-system:** re-export all shared types from root ([163de29](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/163de2984aa5e697e3c2271f049fe6f62e87287e))
+- **sd3:** status message dismissable ([4b85551](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/4b85551ff9eff6ff78845eb2382206d42a504144))
+
+### Bug Fixes
+
+- **deps:** update radix-ui ([1941804](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/1941804c7f01439186cc6d5f7ded332213b16cbc))
+- **design-system:** make Table usable in server components ([6c8d82a](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/6c8d82abb83990299567e629013b473fca345362))
+- **sd3:** status icons color in forced-colors mode ([4a6666a](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/4a6666a21a6fea7c78610304b33cf9aa84b5a0c6))
+- **tag-status:** restore white text on warning strong variant ([2f36054](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/2f360540ac463ebc54a9168907816c343d08563d))
+
 ## [0.6.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.5.0...@sikt/sd3-design-system@0.6.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
