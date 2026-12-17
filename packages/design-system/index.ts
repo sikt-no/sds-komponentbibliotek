@@ -1,15 +1,6 @@
 import "./src/css/index.css";
 
-export type {
-  Category,
-  HorizontalPosition,
-  SurfaceVariant,
-  Variant,
-  VariantButton,
-  Size,
-  SizeDensity,
-  State,
-} from "./types";
+export type * from "./types";
 
 export * from "./src/ApplicationStatus";
 export * from "./src/Avatar";
