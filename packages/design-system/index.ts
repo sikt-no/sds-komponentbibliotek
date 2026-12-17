@@ -14,6 +14,7 @@ export type {
 export * from "./src/ApplicationStatus";
 export * from "./src/Avatar";
 export * from "./src/Badge";
+export * from "./src/Breadcrumbs";
 export * from "./src/Button";
 export * from "./src/Card";
 export * from "./src/Checkbox";

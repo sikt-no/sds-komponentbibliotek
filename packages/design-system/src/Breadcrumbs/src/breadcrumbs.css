@@ -1,0 +1,44 @@
+@scope (.sd3-breadcrumbs) to ([class^="sds-"], [class^="sd3-"]) {
+  :scope {
+    font-weight: var(--sd3-typography-weight-regular);
+
+    &[data-size="standard"] {
+      font-size: var(--sd3-typography-size-text-interaction-lg);
+    }
+
+    &[data-size="compact"] {
+      font-size: var(--sd3-typography-size-text-interaction-md);
+    }
+  }
+
+  [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sd3-space-component-100);
+  }
+
+  [data-part="item"] {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  [data-part="separator"] {
+    color: var(--sd3-color-icon-primary);
+    margin-inline-start: var(--sd3-space-component-100);
+  }
+
+  [data-part="item"]:last-child [data-part="separator"] {
+    display: none;
+  }
+}
+
+@scope (.sd3-breadcrumbs) {
+  :scope {
+    [aria-current="page"],
+    [aria-current="page"].sd3-typography[data-variant="link"] {
+      color: var(--sd3-color-text-secondary);
+      text-decoration: none;
+    }
+  }
+}
