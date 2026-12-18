@@ -191,7 +191,7 @@ You get a warning for `<Logo productName="…">` with `variant` or `lang`. SDS i
 
 Rewrites SDS component usage in `js`, `jsx`, `mjs`, `cjs`, `ts` and `tsx` files to `@sikt/sd3-design-system`. It also removes the SDS component stylesheet imports (`import`, `@import`/`@use` and `<link>` in CSS, HTML, Vue, Astro and Svelte), because SD3 styles come with the design system. Components imported in those markup files, such as React islands in Astro, are not rewritten: it warns about each import from a migrated SDS package there (see the list below) so you can migrate them by hand. Run Prettier afterwards: rewritten tags are put on one line.
 
-These SDS components have no SD3 migration yet: Combobox, FilterList and Section. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, InputFile, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
+These SDS components have no SD3 migration yet: Combobox, FilterList, InputFile and Section. These have no codemod yet, so migrate them manually: Dialog, InputDatepicker, InputDaterangepicker, Popover and ProgressIndicator. The job warns about every import or path of their packages in JS/TS, CSS and markup files. Their packages are left in `package.json`.
 
 We recommend migrating one component at a time, with `--param component=<name>`:
 

@@ -7,7 +7,7 @@ const MANUAL: Record<string, [name: string, noSd3?: true]> = {
   dialog: ["Dialog"],
   "filter-list": ["FilterList", true],
   "input-datepicker": ["InputDatepicker and InputDaterangepicker"],
-  "input-file": ["InputFile"],
+  "input-file": ["InputFile", true],
   popover: ["Popover"],
   "progress-indicator": ["ProgressIndicator"],
   section: ["Section", true],
