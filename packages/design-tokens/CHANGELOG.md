@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-tokens@1.0.0...@sikt/sd3-design-tokens@2.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+- **design-tokens:** sync from Figma
+
+- **design-tokens:** sync from Figma ([bbd4cb6](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/bbd4cb652f9f6753aef882542de0a383abd3eded))
+
 ## [1.0.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-tokens@0.4.1...@sikt/sd3-design-tokens@1.0.0) (2026-12-10)
 
 ## [0.4.1](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-tokens@0.4.0...@sikt/sd3-design-tokens@0.4.1) (2026-11-16)
