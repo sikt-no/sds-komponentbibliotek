@@ -809,10 +809,9 @@
           "alpha": 1,
           "hex": "#959595"
         },
-        "$description": "Brukes denne?",
+        "$description": "Brukes for caret i breadcrumb.",
         "$extensions": {
           "com.figma.variableId": "VariableID:28020:873",
-          "com.figma.hiddenFromPublishing": true,
           "com.figma.scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE"],
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:2fc4fe480db47af25efd3eaeffb69c52e47fb0e2/-1:-1",
