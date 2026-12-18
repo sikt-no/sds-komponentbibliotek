@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.7.0...@sikt/sd3-design-system@1.0.0) (2026-12-18)
+
+First stable release of `@sikt/sd3-design-system`. SD3 is now the recommended design system for Sikt products.
+
+### Dependencies
+
+- **deps:** bump `@sikt/sd3-design-tokens` to `^2.0.0`
+- **deps:** bump `@sikt/sd3-sikt-logo` to `^1.0.1` (via `^1.0.0` caret range)
+
 ## [0.7.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-design-system@0.6.0...@sikt/sd3-design-system@0.7.0) (2026-12-17)
 
 ### ⚠ BREAKING CHANGES
