@@ -1,6 +1,6 @@
 # Sikt designsystem
 
-> ℹ️ This is the current, production ready, latest version of Sikt designsystem. It is currently in Long-Term Support (LTS) with no new features being added since we are migrating to the new version SD3.
+> ℹ️ This is the legacy version of Sikt designsystem. It is currently in Long-Term Support (LTS) with no new features being added since you should be migrating to the new version SD3.
 
 <details>
   <summary>Table of Contents</summary>
