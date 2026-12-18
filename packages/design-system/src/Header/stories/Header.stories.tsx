@@ -383,7 +383,7 @@ export const WithLefthandMenu = meta.story({
         <Header.Content>
           <Button
             variant="secondary"
-            aria-label="Nye notifikasjoner"
+            aria-label="Meny"
             onClick={() => {
               console.log("Hello, FS Admin!");
             }}
