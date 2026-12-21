@@ -38,7 +38,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.2",
+    "@radix-ui/react-slot": "^1.5.3",
     "@sikt/sds-core": "^6.1.0"
   },
   "peerDependencies": {
