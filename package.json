@@ -13,7 +13,7 @@
     "url": "git+https://gitlab.sikt.no/designsystem/sds-komponentbibliotek.git"
   },
   "engines": {
-    "node": "24.22.3"
+    "node": "24.24.0"
   },
   "devEngines": {
     "packageManager": {
@@ -86,7 +86,7 @@
     "@turbo/gen": "^2.11.14",
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
