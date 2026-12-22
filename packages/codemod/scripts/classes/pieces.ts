@@ -177,7 +177,7 @@ function constValue(identifier: SgNode): SgNode | null {
 export function returnExpression(fn: SgNode): SgNode | null {
   if (
     !["arrow_function", "function_expression", "function_declaration"].includes(
-      fn.kind() as string,
+      fn.kind(),
     )
   )
     return null;
