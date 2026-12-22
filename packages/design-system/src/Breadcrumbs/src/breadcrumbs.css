@@ -24,7 +24,7 @@
   }
 
   [data-part="separator"] {
-    color: var(--sd3-color-icon-primary);
+    color: var(--sd3-color-icon-subtle);
     margin-inline-start: var(--sd3-space-component-100);
   }
 
