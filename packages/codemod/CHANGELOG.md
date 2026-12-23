@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/compare/@sikt/sd3-codemod@1.0.0...@sikt/sd3-codemod@1.1.0) (2026-12-23)
+
+### Features
+
+- **codemod:** add the breadcrumbs component ([a67ae94](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/a67ae949b2d3f8230732d4c25189a8b6cb12beed))
+
+### Bug Fixes
+
+- **codemod:** update to current sd3 package versions ([7f681b5](https://gitlab.sikt.no/designsystem/sds-komponentbibliotek/commit/7f681b5ecfcf4fb9bcbb69de4d68c54e6ddc0590))
+
 ## 1.0.0 (2026-12-17)
 
 ### Features

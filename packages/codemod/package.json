@@ -1,6 +1,6 @@
 {
   "name": "@sikt/sd3-codemod",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "UNLICENSED",
   "description": "Codemods migrating SDS to SD3, Sikt design system",
   "homepage": "https://designsystem.sikt.no/",
