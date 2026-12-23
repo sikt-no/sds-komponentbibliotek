@@ -122,7 +122,7 @@ An SDS package that's still used by a source file next to that `package.json` st
 
 You get a warning for:
 
-- Tokens without an SD3 equivalent (`null` in [`src/tokens.ts`](./src/tokens.ts)), such as the raw `fontsize-*` and `lineheight-*` scales. Use an SD3 role token instead.
+- Tokens without an SD3 equivalent (`null` in [`src/tokens.ts`](./src/tokens.ts)), such as some of the raw `fontsize-*` and `lineheight-*` scales. Use an SD3 role token instead.
 - `tokens.tablet.css`, `tokens.desktop.css` and `color.dark` imports. SD3 isn't split by breakpoint or color scheme.
 - Any other use of the JS tokens object: destructuring, passing it around, `keyof typeof tokens…`.
 

@@ -96,8 +96,8 @@ const map: Record<string, string | null> = {
   "typography-lineheight-xs": null, // SD3 has no raw line height scale, use a role token
   "typography-lineheight-s": null,
   "typography-lineheight-m": null,
-  "typography-lineheight-l": "typography.line-height.text.body.md",
-  "typography-lineheight-xl": "typography.line-height.text.body.xl",
+  "typography-lineheight-l": "typography.line-height.text.body-md",
+  "typography-lineheight-xl": "typography.line-height.text.body-xl",
   "typography-letterspacing-wide": null,
 
   // Typography roles: body

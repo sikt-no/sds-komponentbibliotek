@@ -6,7 +6,7 @@
   padding: var(--sd3-space-component-300) calc(var(--sd3-space-component-400) * 2);
   color: var(--sd3-color-text-primary, black);
   border-radius: var(--sd3-space-border-radius-300);
-  font-size: var(--sds-typography-fontsize-300);
+  font-size: var(--sd3-typography-size-text-body-md);
 }
 
 @media (--sd3-breakpoint-md) {

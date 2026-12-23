@@ -11,7 +11,7 @@ export const PACKAGES = {
   tokens: {
     from: ["@sikt/sds-tokens"],
     to: "@sikt/sd3-design-tokens",
-    version: "^0.4.1",
+    version: "^2.0.0",
   },
   components: {
     from: [
@@ -38,17 +38,17 @@ export const PACKAGES = {
       "@sikt/sds-toggle",
     ],
     to: "@sikt/sd3-design-system",
-    version: "^0.5.0",
+    version: "^1.0.0",
   },
   icons: {
     from: ["@sikt/sds-icons"],
     to: "@sikt/sd3-design-system",
-    version: "^0.5.0",
+    version: "^1.0.0",
   },
   logo: {
     from: ["@sikt/sds-logo"],
     to: "@sikt/sd3-sikt-logo",
-    version: "^0.1.2",
+    version: "^1.0.1",
   },
 };
 

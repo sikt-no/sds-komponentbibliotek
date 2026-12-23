@@ -42,7 +42,7 @@ test("swaps a job's SDS packages for SD3, keeps others, indent and sorting", () 
     `{
     "name": "app",
     "dependencies": {
-        "@sikt/sd3-design-system": "^0.5.0",
+        "@sikt/sd3-design-system": "^1.0.0",
         "@sikt/sds-logo": "^2.2.3",
         "react": "^19.0.0"
     }
@@ -59,7 +59,7 @@ test("keeps a package that is still used, still adds SD3", () => {
   const deps = JSON.parse(text).dependencies;
   assert.ok("@sikt/sds-button" in deps);
   assert.ok(!("@sikt/sds-notification" in deps));
-  assert.equal(deps["@sikt/sd3-design-system"], "^0.5.0");
+  assert.equal(deps["@sikt/sd3-design-system"], "^1.0.0");
   assert.equal(deps["@sikt/sds-logo"], "^2.2.3", "other jobs untouched");
 });
 
