@@ -39,7 +39,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@sikt/sds-button": "^4.6.0",
+    "@sikt/sds-button": "^4.6.3",
     "@sikt/sds-core": "^6.1.0",
     "@sikt/sds-icons": "^5.2.0"
   },
