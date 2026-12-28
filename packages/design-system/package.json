@@ -42,7 +42,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@floating-ui/dom": "^1.8.0",
+    "@floating-ui/dom": "^1.8.1",
     "@radix-ui/react-slot": "^1.5.3",
     "@sikt/sd3-design-tokens": "^2.0.0",
     "@sikt/sd3-sikt-logo": "^1.0.0",
