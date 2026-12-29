@@ -13,14 +13,14 @@
   "devDependencies": {
     "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",
     "@storybook-community/storybook-addon-matomo": "^4.0.1",
-    "@storybook/addon-docs": "11.0.7",
-    "@storybook/addon-mcp": "11.0.7",
-    "@storybook/react-vite": "11.0.7",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/addon-mcp": "11.1.0",
+    "@storybook/react-vite": "11.1.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
     "@whitespace/storybook-addon-html": "^9.1.0",
     "cpy-cli": "^7.0.0",
     "react-docgen-typescript": "^2.4.0",
-    "storybook": "11.0.7",
+    "storybook": "11.1.0",
     "vite": "^8.4.5",
     "vite-plugin-svgr": "^5.2.0"
   }
