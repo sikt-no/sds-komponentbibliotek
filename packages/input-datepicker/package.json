@@ -43,7 +43,7 @@
     "@sikt/sds-form": "^4.2.0",
     "@sikt/sds-hooks": "^2.0.0",
     "@sikt/sds-icons": "^5.2.0",
-    "react-aria-components": "^1.22.1"
+    "react-aria-components": "^1.23.0"
   },
   "devDependencies": {
     "@internationalized/date": "^3.12.4"
